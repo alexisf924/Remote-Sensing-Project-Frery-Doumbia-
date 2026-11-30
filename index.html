@@ -261,6 +261,71 @@
       font-size: 0.9rem;
     }
 
+    /* ===== Section Sites à fossés ===== */
+    .layer-toggle {
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--bg-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .layer-toggle:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .layer-toggle.active {
+      color: #06121f;
+    }
+    .layer-toggle:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+    #btnSentinel2.active {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+    }
+    #btnPleiades.active {
+      background: #f4c542;
+      border-color: #f4c542;
+    }
+    #btnACP.active {
+      background: #a78bfa;
+      border-color: #a78bfa;
+    }
+    .roi-preview {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.4rem;
+      margin-top: 1.5rem;
+      max-width: 640px;
+    }
+    .roi-preview img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      image-rendering: pixelated;
+    }
+    .roi-preview .caption h4 {
+      font-size: 0.98rem;
+      margin-bottom: 0.3rem;
+    }
+    .roi-preview .caption p {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
     /* ===== NDVI Map (Section clé) ===== */
     .ndvi-map-container {
       background: var(--card);
@@ -271,7 +336,8 @@
       position: relative;
       min-height: 520px;
     }
-    #ndviMap {
+    #ndviMap,
+    #sitesMap {
       height: 500px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -673,7 +739,8 @@
       }
       #markovMap,
       #osmMap,
-      #ndviMap {
+      #ndviMap,
+      #sitesMap {
         height: 340px;
       }
       .burger {
@@ -721,6 +788,10 @@
       }
       #hero h1 {
         font-size: 1.7rem;
+      }
+      .roi-preview img {
+        width: 120px;
+        height: 120px;
       }
     }
   </style>
@@ -787,6 +858,7 @@
       <button class="burger" id="burger" aria-label="Menu">☰</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#hero">Accueil</a></li>
+        <li><a href="#sites">Sites à fossés</a></li>
         <li><a href="#objectifs">Objectifs</a></li>
         <li><a href="#methodologie">Méthodologie</a></li>
         <li><a href="#donnees">Données</a></li>
@@ -807,8 +879,38 @@
       satellitaires Sentinel-2 : suivi de la végétation, détection des changements
       et cartographie interactive.
     </p>
-    <a href="#visualisation" class="btn btn-primary">Explorer la démo</a>
+    <a href="#sites" class="btn btn-primary">Explorer la démo</a>
     <a href="#donnees" class="btn btn-ghost">Voir les données</a>
+  </section>
+
+  <!-- ===== 1) DÉTECTION DES SITES À FOSSÉS ===== -->
+  <section id="sites">
+    <h2>1) Détection des sites à fossés</h2>
+    <p class="subtitle">
+      Zone d'étude à Madagascar. Cliquez sur les boutons pour afficher / masquer
+      (cliquable – décliquable) chaque couche d'image : Sentinel-2, Pléiades et ACP.
+    </p>
+    <div class="ndvi-map-container">
+      <div id="sitesMap"></div>
+    </div>
+    <div class="ndvi-controls">
+      <button id="btnSentinel2" class="layer-toggle active" aria-pressed="true">🛰️ Sentinel-2</button>
+      <button id="btnPleiades" class="layer-toggle" aria-pressed="false">🛩️ Pléiades</button>
+      <button id="btnACP" class="layer-toggle active" aria-pressed="true">📊 ACP</button>
+    </div>
+    <div class="roi-preview">
+      <img
+        id="roiPreviewImg"
+        alt="ROI — image satellite de la zone d'étude (sites à fossés, Madagascar)"
+      />
+      <div class="caption">
+        <h4>ROI — Sites à fossés (Madagascar)</h4>
+        <p>
+          Extrait d'image de la zone d'intérêt (ROI), intégré directement dans la
+          page (base64). Il sert de couche ACP par défaut sur la carte ci-dessus.
+        </p>
+      </div>
+    </div>
   </section>
 
   <!-- ===== OBJECTIFS ===== -->
@@ -1183,29 +1285,38 @@
     statsObserver.observe(statsSection);
 
     // =============================================
-    // 4. CARTE NDVI AVEC SOLUTION ULTIME
+    // 4. SECTION 1 : DÉTECTION DES SITES À FOSSÉS
+    //    Boutons cliquables / décliquables :
+    //    Sentinel-2, Pléiades, ACP
     // =============================================
-    let ndviMap = null;
-    let ndviBeforeLayer = null;
-    let ndviAfterLayer = null;
-    const girondeBounds = [[44.5, -1.0], [45.5, 0.5]]; // Coordonnées de la Gironde (À AJUSTER SI NÉCESSAIRE)
 
-    // ==== FONCTION POUR VÉRIFIER ET CHARGER LES IMAGES ====
+    // Image ROI intégrée directement dans la page (base64, aucune URL externe requise)
+    const ROI_IMAGE_URI = "data:image/jpeg;base64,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";
+
+    // Injecte l'image ROI dans l'aperçu de la section "Sites à fossés"
+    const roiPreviewImg = document.getElementById("roiPreviewImg");
+    if (roiPreviewImg) roiPreviewImg.src = ROI_IMAGE_URI;
+
+    // ⚠️ À MODIFIER : URLs de vos images Sentinel-2 et Pléiades (ex: raw.githubusercontent.com)
+    const SENTINEL2_IMAGE_URL = "https://raw.githubusercontent.com/ton-user/Remote-Sensing-Project-Frery-Doumbia-/main/Processings/Sentinel2/ROI_SENTINEL2_JPG.jpg";
+    const PLEIADES_IMAGE_URL = "https://raw.githubusercontent.com/ton-user/Remote-Sensing-Project-Frery-Doumbia-/main/Processings/Pleiades/ROI_PLEIADES_JPG.jpg";
+
+    // Emprise de la ROI à Madagascar (À AJUSTER selon votre zone d'étude)
+    const sitesBounds = [[-18.95, 47.47], [-18.88, 47.56]];
+    const sitesCenter = [-18.915, 47.515];
+
+    let sitesMap = null;
+    const siteLayers = {};
+    const siteLoaded = {};
+
     function loadImageWithFallback(url, bounds, options) {
       return new Promise((resolve, reject) => {
-        // 1. Vérifie si l'URL est valide en utilisant fetch
         fetch(url, { method: 'HEAD' })
-          .then(response => {
-            if (response.ok) {
-              // 2. Si l'URL est valide, crée la couche Leaflet
-              resolve(L.imageOverlay(url, bounds, options));
-            } else {
-              // 3. Si l'URL n'est pas valide, rejette avec une erreur
-              reject(new Error(`Image introuvable: ${url} (HTTP ${response.status})`));
-            }
+          .then((response) => {
+            if (response.ok) resolve(L.imageOverlay(url, bounds, options));
+            else reject(new Error(`Image introuvable: ${url} (HTTP ${response.status})`));
           })
-          .catch(error => {
-            // 4. Si fetch échoue (CORS, réseau, etc.), essaie avec une Image()
+          .catch(() => {
             const testImg = new Image();
             testImg.crossOrigin = "anonymous";
             testImg.onload = () => resolve(L.imageOverlay(url, bounds, options));
@@ -1215,12 +1326,115 @@
       });
     }
 
+    // Définition des 3 couches de la section "Sites à fossés"
+    const SITE_LAYERS_DEF = {
+      sentinel2: {
+        btnId: "btnSentinel2",
+        label: "Sentinel-2",
+        make: () => loadImageWithFallback(SENTINEL2_IMAGE_URL, sitesBounds, { opacity: 0.75 })
+      },
+      pleiades: {
+        btnId: "btnPleiades",
+        label: "Pléiades",
+        make: () => loadImageWithFallback(PLEIADES_IMAGE_URL, sitesBounds, { opacity: 0.85 })
+      },
+      acp: {
+        btnId: "btnACP",
+        label: "ACP",
+        make: () => Promise.resolve(L.imageOverlay(ROI_IMAGE_URI, sitesBounds, { opacity: 0.8 }))
+      }
+    };
+
+    if (typeof L !== "undefined") {
+      sitesMap = L.map("sitesMap").setView(sitesCenter, 14);
+
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(sitesMap);
+
+      // Emprise de la ROI + marqueur du site
+      L.rectangle(sitesBounds, {
+        color: "#38bdf8",
+        weight: 2,
+        fill: false,
+        dashArray: "6 4"
+      }).addTo(sitesMap).bindPopup("Emprise de la ROI — sites à fossés");
+
+      L.marker(sitesCenter).addTo(sitesMap)
+        .bindPopup("<strong>Site à fossés</strong><br>Madagascar — zone d'étude");
+
+      // Gestion cliquable / décliquable de chaque bouton
+      Object.entries(SITE_LAYERS_DEF).forEach(([key, def]) => {
+        const btn = document.getElementById(def.btnId);
+
+        btn.addEventListener("click", () => {
+          const isActive = btn.classList.contains("active");
+
+          if (isActive) {
+            // Décliquage : on retire la couche de la carte
+            if (siteLayers[key]) {
+              sitesMap.removeLayer(siteLayers[key]);
+              delete siteLayers[key];
+            }
+            btn.classList.remove("active");
+            btn.setAttribute("aria-pressed", "false");
+          } else {
+            // Cliquage : on ajoute (ou recharge) la couche
+            btn.classList.add("active");
+            btn.setAttribute("aria-pressed", "true");
+
+            if (!siteLayers[key]) {
+              if (siteLoaded[key]) {
+                siteLayers[key] = siteLoaded[key];
+                siteLayers[key].addTo(sitesMap);
+              } else {
+                btn.disabled = true;
+                def.make()
+                  .then((layer) => {
+                    siteLoaded[key] = layer;
+                    siteLayers[key] = layer;
+                    layer.addTo(sitesMap);
+                  })
+                  .catch((err) => {
+                    console.error(`Erreur couche ${def.label}:`, err);
+                    btn.classList.remove("active");
+                    btn.setAttribute("aria-pressed", "false");
+                    L.popup({ maxWidth: 320 })
+                      .setLatLng(sitesCenter)
+                      .setContent(
+                        `❌ <strong>Image ${def.label} introuvable</strong><br>` +
+                        `<small>Vérifiez l'URL de l'image dans le code.</small>`
+                      )
+                      .openOn(sitesMap);
+                  })
+                  .finally(() => { btn.disabled = false; });
+              }
+            }
+          }
+        });
+      });
+
+      // État initial : ACP et Sentinel-2 affichées (boutons .active dans le HTML)
+      document.getElementById("btnACP").click();
+      document.getElementById("btnSentinel2").click();
+    } else {
+      document.getElementById("sitesMap").innerHTML =
+        '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#93a4bf; font-size:0.9rem; padding:1.5rem;">🗺️ Leaflet non chargé. La carte ne peut pas s\'afficher.</div>';
+    }
+
+    // =============================================
+    // 5. CARTE NDVI AVEC SOLUTION ULTIME
+    // =============================================
+    let ndviMap = null;
+    let ndviBeforeLayer = null;
+    let ndviAfterLayer = null;
+    const girondeBounds = [[44.5, -1.0], [45.5, 0.5]]; // Coordonnées de la Gironde (À AJUSTER SI NÉCESSAIRE)
+
     // ==== INITIALISATION DE LA CARTE NDVI ====
     if (typeof L !== "undefined") {
-      // Initialise la carte
       ndviMap = L.map("ndviMap").setView([44.8378, -0.5792], 10);
 
-      // Ajoute le fond OpenStreetMap
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -1229,18 +1443,14 @@
       // =============================================
       // ⚠️ ⚠️ ⚠️ À MODIFIER ICI ⚠️ ⚠️ ⚠️
       // =============================================
-      // Remplace ces URLs par les tiennes (avec ton nom d'utilisateur GitHub)
-      // Exemple: "https://raw.githubusercontent.com/AlexisFrery/Remote-Sensing-Project-Frery-Doumbia-/main/Processings/Modified%20Data/Indices/NDVI/Before%20the%20fire/ROI_CC_NDVI_AV_CUT_JPG.jpg"
       const beforeImageUrl = "https://raw.githubusercontent.com/ton-user/Remote-Sensing-Project-Frery-Doumbia-/main/Processings/Modified%20Data/Indices/NDVI/Before%20the%20fire/ROI_CC_NDVI_AV_CUT_JPG.jpg";
       const afterImageUrl = "https://raw.githubusercontent.com/ton-user/Remote-Sensing-Project-Frery-Doumbia-/main/Processings/Modified%20Data/Indices/NDVI/After%20the%20fire/ROI_CC_NDVI_AP_CUT_JPG.jpg";
       // =============================================
 
-      // Affiche un message de chargement
       const statusElement = document.getElementById("ndviStatus");
       statusElement.classList.add("loading");
       statusElement.textContent = "⏳ Chargement des images NDVI...";
 
-      // Charge les images avec vérification
       Promise.all([
         loadImageWithFallback(beforeImageUrl, girondeBounds, {
           opacity: 0.7,
@@ -1254,14 +1464,12 @@
         })
       ])
         .then(([beforeLayer, afterLayer]) => {
-          // Si les images se chargent, ajoute-les à la carte
           ndviBeforeLayer = beforeLayer;
           ndviAfterLayer = afterLayer;
 
           ndviBeforeLayer.addTo(ndviMap);
-          statusElement.style.display = "none"; // Masque le message de chargement
+          statusElement.style.display = "none";
 
-          // Gestion des boutons
           document.getElementById("ndviBeforeBtn").addEventListener("click", () => {
             ndviMap.removeLayer(ndviAfterLayer);
             ndviBeforeLayer.addTo(ndviMap);
@@ -1277,7 +1485,6 @@
           });
         })
         .catch((error) => {
-          // Si une erreur survient, affiche un message clair
           console.error("Erreur NDVI:", error);
           statusElement.classList.remove("loading");
           statusElement.classList.add("error");
@@ -1293,13 +1500,12 @@
           `;
         });
     } else {
-      // Si Leaflet n'est pas chargé
       document.getElementById("ndviMap").innerHTML =
         '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#93a4bf; font-size:0.9rem; padding:1.5rem;">🗺️ Leaflet non chargé. La carte ne peut pas s\'afficher.</div>';
     }
 
     // =============================================
-    // 5. CARTE INTERACTIVE LEAFLET
+    // 6. CARTE INTERACTIVE LEAFLET
     // =============================================
     let osmMap = null;
     if (typeof L !== "undefined") {
@@ -1310,7 +1516,6 @@
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       }).addTo(osmMap);
 
-      // Couches de démonstration
       const occupationLayer = L.geoJSON({
         type: "FeatureCollection",
         features: [
@@ -1397,7 +1602,7 @@
     }
 
     // =============================================
-    // 6. MODÉLISATION CA-MARKOV
+    // 7. MODÉLISATION CA-MARKOV
     // =============================================
     const HORIZONS = [10, 20, 30, 40, 60, 100];
     const MARKOV_STATS = {
@@ -1493,7 +1698,7 @@
     }
 
     // =============================================
-    // 7. ANIMATIONS AU SCROLL
+    // 8. ANIMATIONS AU SCROLL
     // =============================================
     document.querySelectorAll("section, .card, .step, .stat").forEach(el => el.classList.add("reveal"));
     document.querySelectorAll(".grid .card, .stats .stat").forEach((el, i) => {
@@ -1510,20 +1715,20 @@
     document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
     // =============================================
-    // 8. REDIMENSIONNEMENT DES CARTES
+    // 9. REDIMENSIONNEMENT DES CARTES
     // =============================================
     let resizeTimer = null;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         if (typeof L !== "undefined") {
-          [osmMap, markovMap, ndviMap].forEach(map => map && map.invalidateSize());
+          [sitesMap, osmMap, markovMap, ndviMap].forEach(map => map && map.invalidateSize());
         }
       }, 200);
     });
 
     // =============================================
-    // 9. FORMULAIRE DE CONTACT
+    // 10. FORMULAIRE DE CONTACT
     // =============================================
     document.getElementById("contactForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1533,6 +1738,9 @@
         document.getElementById("formMsg").style.display = "none";
       }, 3000);
     });
+  </script>
+</body>
+</html>
   </script>
 </body>
 </html>
