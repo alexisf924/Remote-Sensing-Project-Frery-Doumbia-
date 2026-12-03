@@ -261,6 +261,61 @@
       font-size: 0.9rem;
     }
 
+    /* ===== Sous-partie définition (Introduction) ===== */
+    .subsection-title {
+      font-size: 1.25rem;
+      margin: 2.5rem 0 0.5rem;
+      padding-left: 0.8rem;
+      border-left: 4px solid var(--accent);
+    }
+    .subsection-intro {
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 1.4rem;
+      font-size: 0.97rem;
+    }
+    .def-encart {
+      position: relative;
+      overflow: hidden;
+    }
+    .def-encart .num {
+      position: absolute;
+      top: 0.6rem;
+      right: 1rem;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: rgba(56, 189, 248, 0.12);
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* ===== Encarts données (Remote Sensing) ===== */
+    .spec-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.88rem;
+    }
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .spec-list li:last-child {
+      border-bottom: none;
+    }
+    .spec-list .k {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .spec-list .v {
+      color: var(--text);
+      text-align: right;
+      font-weight: 600;
+    }
+
     /* ===== Section Sites à fossés ===== */
     .layer-toggle {
       padding: 0.6rem 1.4rem;
@@ -858,6 +913,7 @@
       <button class="burger" id="burger" aria-label="Menu">☰</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#hero">Accueil</a></li>
+        <li><a href="#introduction">Introduction</a></li>
         <li><a href="#sites">Sites à fossés</a></li>
         <li><a href="#objectifs">Objectifs</a></li>
         <li><a href="#methodologie">Méthodologie</a></li>
@@ -881,6 +937,280 @@
     </p>
     <a href="#sites" class="btn btn-primary">Explorer la démo</a>
     <a href="#donnees" class="btn btn-ghost">Voir les données</a>
+  </section>
+
+
+  <!-- ===== INTRODUCTION ===== -->
+  <section id="introduction">
+    <h2>Introduction</h2>
+    <p class="subtitle">
+      Contexte, problématique et démarche générale du projet.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🏛️</div>
+        <h3>Contexte</h3>
+        <p>
+          Les « sites à fossés » de Madagascar sont des habitats fortifiés
+          anciens (collines ceinturées de fossés et de levées de terre),
+          témoins de l'organisation politique et défensive des hautes terres.
+          Nombre d'entre eux restent non cartographiés et sont menacés par
+          l'érosion et l'expansion agricole.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon">❓</div>
+        <h3>Problématique</h3>
+        <p>
+          Comment détecter, caractériser et cartographier ces structures
+          archéologiques à partir d'images satellitaires, sans campagne de
+          terrain préalable, en combinant plusieurs capteurs et traitements
+          numériques ?
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon">🎯</div>
+        <h3>Objectifs</h3>
+        <p>
+          (1) Acquérir et prétraiter des images Sentinel-2 et Pléiades ;
+          (2) produire des indices, composites et composantes statistiques ;
+          (3) classer et fusionner les données pour isoler la signature des
+          fossés ; (4) restituer une cartographie interactive.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon">🧭</div>
+        <h3>Démarche</h3>
+        <p>
+          Le projet suit quatre volets complémentaires — Remote Sensing,
+          Data Analysis, Data Fusion et restitution cartographique — détaillés
+          dans les parties ci-dessous et illustrés par la démo interactive.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Définition d'un « site à fossés »</h3>
+    <p class="subsection-intro">
+      Un « site à fossés » (en malgache : <em>rovà</em> ou <em>hadivory</em>,
+      littéralement « village à fossés ») désigne un habitat fortifié
+      traditionnel des Hautes Terres de Madagascar. Trois caractéristiques
+      le définissent :
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <div class="icon">🕳️</div>
+        <h3>Structure défensive</h3>
+        <p>
+          Une colline ceinturée de <strong>fossés concentriques</strong> (3 à
+          10 m de large, creusés dans la latérite) et de <strong>levées de
+          terre</strong> associées, percées de portes monumentales
+          (<em>voromahitsy</em> — disque de pierre rotatif).
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <div class="icon">⛰️</div>
+        <h3>Implantation géographique</h3>
+        <p>
+          Position <strong>dominante sur les hauteurs</strong> des Hautes
+          Terres centrales (région de l'Imerina, autour d'Antananarivo),
+          surplombant les rizières en terrasses et les vallées environnantes.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">3</div>
+        <div class="icon">📡</div>
+        <h3>Signature en télédétection</h3>
+        <p>
+          Micro-relief concentrique (ombres des fossés en imagerie très haute
+          résolution), anomalies d'<strong>humidité et de végétation</strong>
+          dans les fossés comblés, motifs circulaires détectables par ACP et
+          classifications.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REMOTE SENSING ===== -->
+  <section id="remote-sensing">
+    <h2>Remote Sensing</h2>
+    <p class="subtitle">
+      Acquisition satellitaire et prétraitement des images de la zone d'étude.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🛰️</div>
+        <h3>Sentinel-2 (MSI, 10 m)</h3>
+        <p>
+          Images libres Copernicus : 13 bandes spectrales, revisite de 5 jours.
+          Idéal pour l'analyse de la végétation et le suivi temporel à grande
+          emprise autour des sites.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon">🛩️</div>
+        <h3>Pléiades (0,5 – 2 m)</h3>
+        <p>
+          Très haute résolution spatiale (Airbus DS) : détails fins des
+          micro-reliefs — fossés, levées, enceintes — invisibles à 10 m.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon">🌿</div>
+        <h3>Indices spectraux</h3>
+        <p>
+          NDVI et CTVI pour caractériser la couverture végétale : les fossés
+          comblés influencent l'humidité et la vigueur du couvert, créant
+          des anomalies détectables.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon">🎨</div>
+        <h3>Composites colorés</h3>
+        <p>
+          Compositions colorées (vraie couleur, IR faux couleurs, bandes
+          spécifiques) pour mettre en évidence les structures au sol et
+          préparer l'analyse.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Les données utilisées</h3>
+    <p class="subsection-intro">
+      Deux capteurs complémentaires sont mobilisés sur la zone d'étude :
+      Sentinel-2 pour l'information spectrale et le suivi temporel, Pléiades
+      pour la très haute résolution spatiale nécessaire à la lecture des fossés.
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <div class="icon">🛰️</div>
+        <h3>Données Sentinel-2</h3>
+        <ul class="spec-list">
+          <li><span class="k">Programme</span><span class="v">Copernicus (ESA)</span></li>
+          <li><span class="k">Capteur</span><span class="v">MSI (multispectral)</span></li>
+          <li><span class="k">Résolution spatiale</span><span class="v">10 / 20 / 60 m</span></li>
+          <li><span class="k">Bandes spectrales</span><span class="v">13 bandes (B1 à B12)</span></li>
+          <li><span class="k">Revisite</span><span class="v">5 jours (2 satellites)</span></li>
+          <li><span class="k">Emprise scène</span><span class="v">100 × 100 km</span></li>
+          <li><span class="k">Accès</span><span class="v">Libre — Copernicus Data Space</span></li>
+        </ul>
+        <p>
+          Utilisée pour les <strong>indices de végétation</strong> (NDVI, CTVI),
+          l'analyse multi-dates et la contextualisation de la zone autour des sites.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <div class="icon">🛩️</div>
+        <h3>Données Pléiades</h3>
+        <ul class="spec-list">
+          <li><span class="k">Opérateur</span><span class="v">Airbus Defence &amp; Space</span></li>
+          <li><span class="k">Capteur</span><span class="v">HIRI (très haute résolution)</span></li>
+          <li><span class="k">Résolution PAN</span><span class="v">0,5 m</span></li>
+          <li><span class="k">Résolution MS</span><span class="v">2 m (4 bandes)</span></li>
+          <li><span class="k">Bandes spectrales</span><span class="v">PAN + B, V, R, IR</span></li>
+          <li><span class="k">Revisite</span><span class="v">Quotidienne (à la demande)</span></li>
+          <li><span class="k">Accès</span><span class="v">Payant — commande Airbus DS</span></li>
+        </ul>
+        <p>
+          Utilisée pour la <strong>lecture fine des micro-reliefs</strong> :
+          fossés, levées de terre et enceintes, invisibles à la résolution de
+          Sentinel-2. Base du pan-sharpening et de la détection visuelle.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DATA ANALYSIS ===== -->
+  <section id="data-analysis">
+    <h2>Data Analysis</h2>
+    <p class="subtitle">
+      Traitements statistiques et classifications des données image.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>Analyse en Composantes Principales (ACP)</h3>
+        <p>
+          Réduction de dimensionnalité des bandes spectrales : les premières
+          composantes concentrent l'information utile, facilitant la lecture
+          des structures (voir la couche ACP de la démo).
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon">🔊</div>
+        <h3>Minimum Noise Fraction (MNF)</h3>
+        <p>
+          Transformation similaire à l'ACP mais orientée bruit : elle hiérarchise
+          les composantes par qualité signal/bruit et prépare la fusion.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon">🧩</div>
+        <h3>Classifications non supervisées</h3>
+        <p>
+          K-Means et Isocluster regroupent les pixels en classes homogènes
+          (végétation, sols nus, structures) sans échantillons d'entraînement
+          préalable.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon">✅</div>
+        <h3>Validation</h3>
+        <p>
+          Comparaison avec les données vecteur (KML des zones de « sites à
+          fossés ») et calcul de statistiques de concordance pour évaluer la
+          détection.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DATA FUSION ===== -->
+  <section id="data-fusion">
+    <h2>Data Fusion</h2>
+    <p class="subtitle">
+      Combinaison multi-capteurs et multi-niveaux des résultats.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🔗</div>
+        <h3>Fusion multi-capteurs</h3>
+        <p>
+          Superposition géométrique de Sentinel-2 (spectral) et Pléiades
+          (spatial) : la finesse Pléiades localise les fossés, Sentinel-2
+          les contextualise.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon">🔎</div>
+        <h3>Pan-sharpening</h3>
+        <p>
+          Injection de la bande panchromatique haute résolution dans les
+          composites multispectraux pour obtenir des images à la fois fines
+          et colorées.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon">🗂️</div>
+        <h3>Fusion image / SIG</h3>
+        <p>
+          Intégration des couches raster (ACP, classifications) avec les
+          données vecteur (KML, hydrographie) dans un SIG web interactif.
+        </p>
+      </div>
+      <div class="card">
+        <div class="icon">🗳️</div>
+        <h3>Fusion décisionnelle</h3>
+        <p>
+          Vote majoritaire entre classifications et indices pour produire la
+          carte finale des sites probables, restituée dans les sections de
+          visualisation.
+        </p>
+      </div>
+    </div>
   </section>
 
   <!-- ===== 1) DÉTECTION DES SITES À FOSSÉS ===== -->
@@ -963,7 +1293,7 @@
           <h3>Data</h3>
           <p>Satellite images: Landsat 8-9 OLI-TIRS / Pléaides HIRI</p>
           <span class="tools">Source: Earth Explorer (USGS) / Airbus Defence and Space (DS) </span>
-          <p> Vector data : KML file of the zone of the "site à fossées"</p>
+          <p> Vector data : KML file of the zone of the "site à fossés"</p>
         </div>
       </div>
       <div class="arrow">▼</div>
@@ -1309,6 +1639,24 @@
     const siteLayers = {};
     const siteLoaded = {};
 
+    // GeoJSON de la trace du feu, partagé par toutes les cartes
+    const FIRE_GEOJSON = {
+      type: "FeatureCollection",
+      features: [{
+        type: "Feature",
+        properties: {
+          name: "Trace du feu — Gironde 2026",
+          date: "2026-07-14",
+          surface_ha: 385,
+          cause: "Incendie simulé"
+        },
+        geometry: {
+          type: "Polygon",
+          coordinates: [[[2.35, 48.86], [2.41, 48.855], [2.44, 48.83], [2.42, 48.79], [2.36, 48.795], [2.33, 48.82], [2.325, 48.85], [2.35, 48.86]]]
+        }
+      }]
+    };
+
     function loadImageWithFallback(url, bounds, options) {
       return new Promise((resolve, reject) => {
         fetch(url, { method: 'HEAD' })
@@ -1364,60 +1712,69 @@
       L.marker(sitesCenter).addTo(sitesMap)
         .bindPopup("<strong>Site à fossés</strong><br>Madagascar — zone d'étude");
 
-      // Gestion cliquable / décliquable de chaque bouton
-      Object.entries(SITE_LAYERS_DEF).forEach(([key, def]) => {
+      // Ajoute une couche (cliquage) — sans basculer l'état du bouton
+      function addSiteLayer(key) {
+        const def = SITE_LAYERS_DEF[key];
         const btn = document.getElementById(def.btnId);
+        if (siteLayers[key]) return;
+        btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
+        if (siteLoaded[key]) {
+          siteLayers[key] = siteLoaded[key];
+          siteLayers[key].addTo(sitesMap);
+        } else {
+          btn.disabled = true;
+          def.make()
+            .then((layer) => {
+              siteLoaded[key] = layer;
+              siteLayers[key] = layer;
+              layer.addTo(sitesMap);
+            })
+            .catch((err) => {
+              console.error(`Erreur couche ${def.label}:`, err);
+              btn.classList.remove("active");
+              btn.setAttribute("aria-pressed", "false");
+              L.popup({ maxWidth: 320 })
+                .setLatLng(sitesCenter)
+                .setContent(
+                  `❌ <strong>Image ${def.label} introuvable</strong><br>` +
+                  `<small>Vérifiez l'URL de l'image dans le code.</small>`
+                )
+                .openOn(sitesMap);
+            })
+            .finally(() => { btn.disabled = false; });
+        }
+      }
 
-        btn.addEventListener("click", () => {
-          const isActive = btn.classList.contains("active");
+      // Retire une couche (décliquage) — sans basculer l'état du bouton
+      function removeSiteLayer(key) {
+        const def = SITE_LAYERS_DEF[key];
+        const btn = document.getElementById(def.btnId);
+        if (siteLayers[key]) {
+          sitesMap.removeLayer(siteLayers[key]);
+          delete siteLayers[key];
+        }
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+      }
 
-          if (isActive) {
-            // Décliquage : on retire la couche de la carte
-            if (siteLayers[key]) {
-              sitesMap.removeLayer(siteLayers[key]);
-              delete siteLayers[key];
-            }
-            btn.classList.remove("active");
-            btn.setAttribute("aria-pressed", "false");
-          } else {
-            // Cliquage : on ajoute (ou recharge) la couche
-            btn.classList.add("active");
-            btn.setAttribute("aria-pressed", "true");
-
-            if (!siteLayers[key]) {
-              if (siteLoaded[key]) {
-                siteLayers[key] = siteLoaded[key];
-                siteLayers[key].addTo(sitesMap);
-              } else {
-                btn.disabled = true;
-                def.make()
-                  .then((layer) => {
-                    siteLoaded[key] = layer;
-                    siteLayers[key] = layer;
-                    layer.addTo(sitesMap);
-                  })
-                  .catch((err) => {
-                    console.error(`Erreur couche ${def.label}:`, err);
-                    btn.classList.remove("active");
-                    btn.setAttribute("aria-pressed", "false");
-                    L.popup({ maxWidth: 320 })
-                      .setLatLng(sitesCenter)
-                      .setContent(
-                        `❌ <strong>Image ${def.label} introuvable</strong><br>` +
-                        `<small>Vérifiez l'URL de l'image dans le code.</small>`
-                      )
-                      .openOn(sitesMap);
-                  })
-                  .finally(() => { btn.disabled = false; });
-              }
-            }
-          }
+      // Gestion cliquable / décliquable de chaque bouton
+      Object.keys(SITE_LAYERS_DEF).forEach((key) => {
+        document.getElementById(SITE_LAYERS_DEF[key].btnId).addEventListener("click", () => {
+          if (siteLayers[key]) removeSiteLayer(key);
+          else addSiteLayer(key);
         });
       });
 
-      // État initial : ACP et Sentinel-2 affichées (boutons .active dans le HTML)
-      document.getElementById("btnACP").click();
-      document.getElementById("btnSentinel2").click();
+      // État initial : active réellement les couches des boutons marqués .active
+      Object.keys(SITE_LAYERS_DEF).forEach((key) => {
+        const btn = document.getElementById(SITE_LAYERS_DEF[key].btnId);
+        if (btn.classList.contains("active")) {
+          btn.classList.remove("active");
+          btn.setAttribute("aria-pressed", "false");
+          addSiteLayer(key);
+        }
+      });
     } else {
       document.getElementById("sitesMap").innerHTML =
         '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#93a4bf; font-size:0.9rem; padding:1.5rem;">🗺️ Leaflet non chargé. La carte ne peut pas s\'afficher.</div>';
@@ -1551,23 +1908,6 @@
         weight: 4,
         opacity: 0.8
       }).bindPopup("Cours d'eau principal");
-
-      const FIRE_GEOJSON = {
-        type: "FeatureCollection",
-        features: [{
-          type: "Feature",
-          properties: {
-            name: "Trace du feu — Gironde 2026",
-            date: "2026-07-14",
-            surface_ha: 385,
-            cause: "Incendie simulé"
-          },
-          geometry: {
-            type: "Polygon",
-            coordinates: [[[2.35, 48.86], [2.41, 48.855], [2.44, 48.83], [2.42, 48.79], [2.36, 48.795], [2.33, 48.82], [2.325, 48.85], [2.35, 48.86]]]
-          }
-        }]
-      };
 
       const feuLayer = L.geoJSON(FIRE_GEOJSON, {
         style: {
@@ -1738,9 +2078,6 @@
         document.getElementById("formMsg").style.display = "none";
       }, 3000);
     });
-  </script>
-</body>
-</html>
   </script>
 </body>
 </html>
