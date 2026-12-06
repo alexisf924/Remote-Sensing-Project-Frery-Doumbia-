@@ -1191,6 +1191,198 @@
     </div>
   </section>
 
+  <!-- ===== SITES À FOSSÉS ===== -->
+  <section id="sites">
+    <h2>Sites à fossés</h2>
+    <p class="subtitle">Exploration par imagerie multi-capteurs.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Sentinel-2</h3>
+        <p>Résolution 10m, idéal pour l'analyse spectrale et le suivi temporel (indices de végétation, humidité).</p>
+      </div>
+      <div class="card">
+        <h3>Pléiades</h3>
+        <p>Très haute résolution (50cm), permettant l'identification fine des micro-reliefs et des structures fossoyées.</p>
+      </div>
+      <div class="card">
+        <h3>Analyse en Composantes Principales (ACP)</h3>
+        <p>Décorrélation des bandes spectrales pour faire ressortir les anomalies paysagères et anthropiques.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OBJECTIFS ===== -->
+  <section id="objectifs">
+    <h2>Objectifs du projet</h2>
+    <p class="subtitle">Les jalons opérationnels de l'étude.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Acquisition</h3>
+        <p>Collecte des dalles Sentinel-2 et extraits Pléiades centrés sur Ankadivory.</p>
+      </div>
+      <div class="card">
+        <h3>2. Traitements</h3>
+        <p>Calcul des indices spectraux (NDVI, NDWI) et ACP sur les bandes RVB-Infrarouge.</p>
+      </div>
+      <div class="card">
+        <h3>3. Modélisation</h3>
+        <p>Classification orientée objet et Machine Learning pour la prédictibilité spatiale.</p>
+      </div>
+      <div class="card">
+        <h3>4. Restitution</h3>
+        <p>Développement de cette plateforme web interactive de cartographie et de suivi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MÉTHODOLOGIE ===== -->
+  <section id="methodologie">
+    <h2>Méthodologie</h2>
+    <p class="subtitle">Workflow des traitements numériques et géomatiques.</p>
+    <div class="flow">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Prétraitement des images</h3>
+          <p>Correction atmosphérique et géoréférencement des données optiques.</p>
+          <span class="tools">Outils : SNAP, QGIS</span>
+        </div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="num green">2</div>
+        <div>
+          <h3>Extraction d'indices &amp; ACP</h3>
+          <p>Génération du NDVI et des axes principaux pour l'analyse des textures.</p>
+          <span class="tools">Outils : Python (Rasterio, Scikit-learn)</span>
+        </div>
+      </div>
+      <div class="arrow">↓</div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Classification &amp; Validation</h3>
+          <p>Algorithmes de classification supervisée pour repérer les structures.</p>
+          <span class="tools">Outils : Orfeo Toolbox, QGIS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DONNÉES ===== -->
+  <section id="donnees">
+    <h2>Données &amp; Spécifications</h2>
+    <p class="subtitle">Jeux de données satellitaires et géographiques utilisés.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Sentinel-2 L2A</h3>
+        <ul class="spec-list">
+          <li><span class="k">Résolution</span><span class="v">10m - 20m</span></li>
+          <li><span class="k">Fichiers</span><span class="v">Multispectspectral</span></li>
+          <li><span class="k">Période</span><span class="v">2023 - 2026</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Pléiades HR</h3>
+        <ul class="spec-list">
+          <li><span class="k">Résolution</span><span class="v">0.5m (Panchromatique)</span></li>
+          <li><span class="k">Mode</span><span class="v">Stéréo / Ortho</span></li>
+          <li><span class="k">Couverture</span><span class="v">Ankadivory Core</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VISUALISATION ===== -->
+  <section id="visualisation">
+    <h2>Visualisation</h2>
+    <p class="subtitle">Aperçu comparatif des couches de télédétection.</p>
+    <div class="roi-preview">
+      <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=300&auto=format&fit=crop&q=80" alt="Aperçu zone d'étude" />
+      <div class="caption">
+        <h4>Zone d'Ankadivory - Infrarouge Fausses Couleurs</h4>
+        <p>Mise en valeur des contrastes de végétation et des ruptures topographiques caractéristiques des enceintes fortifiées.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CARTE ===== -->
+  <section id="carte">
+    <h2>Carte interactive</h2>
+    <p class="subtitle">Exploration cartographique des couches thématiques.</p>
+    <div class="map-wrap">
+      <div id="sitesMap" style="border-radius: 10px;"></div>
+      <div class="map-side">
+        <h3>Couches SIG</h3>
+        <div class="layer-item">
+          <input type="checkbox" id="layerKml" checked />
+          <div class="dot" style="background: #4a7c59;"></div>
+          <span class="label">Périmètre Ankadivory</span>
+        </div>
+        <div class="layer-item">
+          <input type="checkbox" id="layerSites" checked />
+          <div class="dot" style="background: #e2d8c3;"></div>
+          <span class="label">Sites potentiels (AI)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MODÉLISATION ===== -->
+  <section id="modelisation">
+    <h2>Modélisation spatiale</h2>
+    <p class="subtitle">Simulation d'expansion et d'aléa d'érosion des structures.</p>
+    <div class="model-wrap">
+      <div id="markovMap"></div>
+      <div class="map-side">
+        <h3>Paramètres</h3>
+        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem;">
+          Modélisation par automates cellulaires et chaînes de Markov pour estimer la vulnérabilité des sites à l'horizon 2030.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TIMELAPSE ===== -->
+  <section id="timelapse">
+    <h2>Timelapse &amp; Évolution temporelle</h2>
+    <p class="subtitle">Suivi dynamique de l'occupation du sol.</p>
+    <div class="timelapse-panel">
+      <div class="tl-frame">
+        <div id="tlMap"></div>
+      </div>
+      <div class="timeline">
+        <button class="play" id="playTl">▶ Lecture</button>
+        <input type="range" id="tlRange" min="2018" max="2026" value="2026" step="1" />
+        <div class="years">
+          <button class="active" data-year="2026">2026</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <h2>Contact &amp; Équipe</h2>
+    <p class="subtitle">Pour toute question relative au projet académique.</p>
+    <form id="contactForm">
+      <div>
+        <label for="name">Nom / Prénom</label>
+        <input type="text" id="name" required placeholder="Votre nom" />
+      </div>
+      <div>
+        <label for="email">Email académique ou professionnel</label>
+        <input type="email" id="email" required placeholder="votre.email@etudiant.univ..." />
+      </div>
+      <div>
+        <label for="message">Message</label>
+        <textarea id="message" rows="4" required placeholder="Votre message..."></textarea>
+      </div>
+      <button type="submit">Envoyer le message</button>
+      <p class="form-msg" id="formMsg">Message envoyé avec succès !</p>
+    </form>
+  </section>
+
   <!-- ===== FOOTER ===== -->
   <footer>
     <p>&copy; 2026 – 2027 Remote Sensing Project — Frery Alexis &amp; Doumbia Matie</p>
