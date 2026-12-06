@@ -29,26 +29,6 @@
       line-height: 1.6;
     }
 
-    /* ===== HEADER VERT COULISSANT ===== */
-    #sliding-header {
-      background: linear-gradient(135deg, #2d5a3d 0%, #4a7c59 100%);
-      color: #f5f5dc;
-      text-align: center;
-      padding: 1.8rem 1rem;
-      font-size: clamp(1.6rem, 4.5vw, 2.8rem);
-      font-weight: 700;
-      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
-      animation: slideDown 1.4s cubic-bezier(0.16, 0.84, 0.44, 1);
-      position: relative;
-      z-index: 100;
-      margin-bottom: 1.5rem;
-      border-bottom: 2px solid rgba(245, 245, 220, 0.3);
-    }
-    @keyframes slideDown {
-      0% { transform: translateY(-120%); opacity: 0; }
-      100% { transform: translateY(0); opacity: 1; }
-    }
 
     /* ===== Header Projet ===== */
     #project-header {
@@ -890,9 +870,6 @@
     .stat {
       box-shadow: 0 2px 12px rgba(110, 95, 60, 0.06);
     }
-    #sliding-header {
-      border-bottom: 2px solid rgba(251, 247, 238, 0.35);
-    }
     .roi-preview img {
       border-color: var(--border);
     }
@@ -902,10 +879,6 @@
   </style>
 </head>
 <body>
-  <!-- ===== HEADER VERT COULISSANT ===== -->
-  <div id="sliding-header">
-    Remote Sensing — Detection of "sites a fossées" in Madagascar
-  </div>
 
   <!-- ===== HEADER PROJET ===== -->
   <div id="project-header">
