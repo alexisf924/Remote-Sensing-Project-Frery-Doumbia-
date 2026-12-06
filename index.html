@@ -38,6 +38,46 @@
       font-size: clamp(1.6rem, 4.5vw, 2.8rem);
       font-weight: 700;
       text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Sensing — Detection of "sites a fossées" in Madagascar</title>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    /* ===== Variables CSS ===== */
+    :root {
+      --bg: #f7f2e8;
+      --bg-soft: #efe8d8;
+      --card: #fffdf6;
+      --border: #e2d8c3;
+      --text: #33362a;
+      --muted: #8b8266;
+      --accent: #4a7c59;
+      --accent-2: #8ab17d;
+      --radius: 18px;
+      --error-bg: rgba(255, 50, 50, 0.8);
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ===== HEADER VERT COULISSANT ===== */
+    #sliding-header {
+      background: linear-gradient(135deg, #2d5a3d 0%, #4a7c59 100%);
+      color: #f5f5dc;
+      text-align: center;
+      padding: 1.8rem 1rem;
+      font-size: clamp(1.6rem, 4.5vw, 2.8rem);
+      font-weight: 700;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
       animation: slideDown 1.4s cubic-bezier(0.16, 0.84, 0.44, 1);
       position: relative;
@@ -225,10 +265,6 @@
       transform: translateY(-4px);
       border-color: var(--accent);
     }
-    .card .icon {
-      font-size: 1.6rem;
-      margin-bottom: 0.6rem;
-    }
     .card h3 {
       font-size: 1.05rem;
       margin-bottom: 0.4rem;
@@ -236,29 +272,6 @@
     .card p {
       color: var(--muted);
       font-size: 0.92rem;
-    }
-
-    /* ===== Stats ===== */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1rem;
-    }
-    .stat {
-      text-align: center;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem 1rem;
-    }
-    .stat .value {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .stat .label {
-      color: var(--muted);
-      font-size: 0.9rem;
     }
 
     /* ===== Sous-partie définition (Introduction) ===== */
@@ -289,21 +302,15 @@
       user-select: none;
     }
 
-    /* ===== Listes des encarts géomorphologie / territoire ===== */
     .geom-list {
       margin: 0.4rem 0 0.8rem;
       padding-left: 1.1rem;
       font-size: 0.9rem;
       color: var(--muted);
     }
-    .geom-list li {
-      margin-bottom: 0.45rem;
-    }
-    .geom-list strong {
-      color: var(--text);
-    }
+    .geom-list li { margin-bottom: 0.45rem; }
+    .geom-list strong { color: var(--text); }
 
-    /* ===== Encarts données (Remote Sensing) ===== */
     .spec-list {
       list-style: none;
       margin: 0;
@@ -317,55 +324,10 @@
       padding: 0.4rem 0;
       border-bottom: 1px dashed var(--border);
     }
-    .spec-list li:last-child {
-      border-bottom: none;
-    }
-    .spec-list .k {
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-    .spec-list .v {
-      color: var(--text);
-      text-align: right;
-      font-weight: 600;
-    }
+    .spec-list li:last-child { border-bottom: none; }
+    .spec-list .k { color: var(--muted); flex-shrink: 0; }
+    .spec-list .v { color: var(--text); text-align: right; font-weight: 600; }
 
-    /* ===== Section Sites à fossés ===== */
-    .layer-toggle {
-      padding: 0.6rem 1.4rem;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      background: var(--bg-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-    .layer-toggle:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-    }
-    .layer-toggle.active {
-      color: #fbf7ee;
-    }
-    .layer-toggle:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-    #btnSentinel2.active {
-      background: var(--accent-2);
-      border-color: var(--accent-2);
-    }
-    #btnPleiades.active {
-      background: #f4c542;
-      border-color: #f4c542;
-    }
-    #btnACP.active {
-      background: #b08968;
-      border-color: #b08968;
-    }
     .roi-preview {
       display: flex;
       gap: 1.2rem;
@@ -384,18 +346,9 @@
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid var(--border);
-      image-rendering: pixelated;
-    }
-    .roi-preview .caption h4 {
-      font-size: 0.98rem;
-      margin-bottom: 0.3rem;
-    }
-    .roi-preview .caption p {
-      color: var(--muted);
-      font-size: 0.85rem;
     }
 
-    /* ===== NDVI Map (Section clé) ===== */
+    /* ===== Cartes Leaflet ===== */
     .ndvi-map-container {
       background: var(--card);
       border: 1px solid var(--border);
@@ -403,72 +356,19 @@
       padding: 1rem;
       margin-bottom: 1.5rem;
       position: relative;
-      min-height: 520px;
+      min-height: 460px;
     }
-    #ndviMap,
-    #sitesMap {
-      height: 500px;
+    #zoneKmlMap,
+    #sitesMap,
+    #markovMap,
+    #tlMap {
+      height: 440px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #ece5d4;
     }
-    .ndvi-controls {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 1rem;
-    }
-    .ndvi-controls button {
-      padding: 0.6rem 1.4rem;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    #ndviBeforeBtn {
-      background: var(--accent-2);
-      color: #fbf7ee;
-      border: none;
-    }
-    #ndviAfterBtn {
-      background: var(--bg-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    #ndviBeforeBtn:hover,
-    #ndviAfterBtn:hover {
-      transform: translateY(-2px);
-    }
-    #ndviBeforeBtn.active {
-      background: var(--accent-2);
-      opacity: 0.9;
-    }
-    #ndviAfterBtn.active {
-      background: var(--accent);
-      color: #fbf7ee;
-      border-color: var(--accent);
-    }
-    .ndvi-status {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: var(--error-bg);
-      color: white;
-      padding: 1.5rem;
-      border-radius: 10px;
-      z-index: 1000;
-      text-align: center;
-      max-width: 80%;
-      font-size: 0.9rem;
-    }
-    .ndvi-status.loading {
-      background: rgba(0, 0, 0, 0.7);
-    }
 
-    /* ===== Carte interactive ===== */
-    .map-wrap {
+    .map-wrap, .model-wrap {
       display: grid;
       grid-template-columns: 1fr 250px;
       gap: 1rem;
@@ -477,10 +377,7 @@
       border-radius: var(--radius);
       padding: 1rem;
     }
-    .map-side h3 {
-      font-size: 1rem;
-      margin-bottom: 0.8rem;
-    }
+    .map-side h3 { font-size: 1rem; margin-bottom: 0.8rem; }
     .layer-item {
       display: flex;
       align-items: center;
@@ -491,112 +388,12 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       cursor: pointer;
-      user-select: none;
-      transition: border-color 0.2s;
     }
-    .layer-item:hover {
-      border-color: var(--accent);
-    }
-    .layer-item input {
-      accent-color: var(--accent);
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
-    }
-    .layer-item .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .layer-item span.label {
-      font-size: 0.85rem;
-    }
+    .layer-item input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .layer-item .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .layer-item span.label { font-size: 0.85rem; }
 
-    /* ===== Modélisation ===== */
-    .model-wrap {
-      display: grid;
-      grid-template-columns: 1fr 280px;
-      gap: 1rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
-    }
-    #markovMap {
-      height: 460px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      z-index: 1;
-    }
-
-    /* ===== Timeline ===== */
-    .timeline {
-      margin-top: 1.1rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem 1.4rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .timeline input[type="range"] {
-      flex: 1;
-      min-width: 220px;
-    }
-    .timeline .years {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-    .timeline .years button {
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--muted);
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .timeline .years button:hover {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-    .timeline .years button.active {
-      background: var(--accent);
-      color: #fbf7ee;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-    .timeline select {
-      padding: 0.45rem 0.9rem;
-      border-radius: 10px;
-      border: 1px solid var(--accent);
-      background: var(--bg-soft);
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      accent-color: var(--accent);
-    }
-    .timeline select:focus {
-      outline: 2px solid var(--accent);
-    }
-    .timeline .play {
-      padding: 0.45rem 1.1rem;
-      border-radius: 999px;
-      border: none;
-      background: var(--accent-2);
-      color: #fbf7ee;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-
-    /* ===== Timelapse ===== */
+    /* ===== Timeline & Timelapse ===== */
     .timelapse-panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -611,25 +408,32 @@
       border: 1px solid var(--border);
       background: #f0e9da;
     }
-    #tlMap {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: #f0e9da;
+    .timeline {
+      margin-top: 1.1rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .timeline input[type="range"] { flex: 1; min-width: 220px; }
+    .timeline .play {
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-2);
+      color: #fbf7ee;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* ===== Formulaire ===== */
-    form {
-      display: grid;
-      gap: 1rem;
-      max-width: 560px;
-    }
-    label {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    input,
-    textarea {
+    form { display: grid; gap: 1rem; max-width: 560px; }
+    label { font-size: 0.9rem; color: var(--muted); }
+    input, textarea {
       width: 100%;
       padding: 0.75rem 0.9rem;
       border-radius: 10px;
@@ -637,12 +441,6 @@
       background: var(--bg-soft);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.95rem;
-    }
-    input:focus,
-    textarea:focus {
-      outline: 2px solid var(--accent);
-      border-color: transparent;
     }
     button[type="submit"] {
       justify-self: start;
@@ -653,33 +451,10 @@
       color: #fbf7ee;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.2s;
-    }
-    button[type="submit"]:hover {
-      transform: translateY(-2px);
-    }
-    .form-msg {
-      color: var(--accent-2);
-      font-size: 0.9rem;
-      display: none;
-    }
-
-    /* ===== Footer ===== */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 1.5rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
     }
 
     /* ===== Méthodologie ===== */
-    #methodologie .flow {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
-    }
+    #methodologie .flow { display: flex; flex-direction: column; align-items: center; }
     .step {
       display: flex;
       align-items: center;
@@ -691,213 +466,28 @@
       padding: 1rem 1.4rem;
       width: 100%;
       max-width: 640px;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .step:hover {
-      transform: translateX(6px);
-      border-color: var(--accent);
+      margin-bottom: 0.5rem;
     }
     .step .num {
-      flex-shrink: 0;
-      width: 40px;
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(74, 124, 89, 0.15);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      border-radius: 50%;
-      font-weight: 700;
-      font-size: 0.95rem;
+      width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+      background: rgba(74, 124, 89, 0.15); border: 1px solid var(--accent); color: var(--accent);
+      border-radius: 50%; font-weight: 700;
     }
-    .step .num.green {
-      border-color: var(--accent-2);
-      color: var(--accent-2);
-      background: rgba(138, 177, 125, 0.12);
-    }
-    .step h3 {
-      font-size: 1rem;
-      margin-bottom: 0.15rem;
-    }
-    .step p {
+    .arrow { color: var(--accent); font-size: 1.5rem; padding: 0.2rem 0; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      text-align: center;
       color: var(--muted);
-      font-size: 0.88rem;
-    }
-    .step .tools {
-      font-size: 0.8rem;
-      color: var(--accent);
-      margin-top: 0.3rem;
-      display: block;
-    }
-    .arrow {
-      color: var(--accent);
-      font-size: 1.5rem;
-      line-height: 1;
-      padding: 0.45rem 0;
-      user-select: none;
-      animation: bounce 1.6s infinite;
-    }
-    @keyframes bounce {
-      0%,
-      100% {
-        transform: translateY(0);
-        opacity: 0.7;
-      }
-      50% {
-        transform: translateY(4px);
-        opacity: 1;
-      }
+      font-size: 0.9rem;
     }
 
-    /* ===== Animations ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-    .reveal.delay-1 {
-      transition-delay: 0.1s;
-    }
-    .reveal.delay-2 {
-      transition-delay: 0.2s;
-    }
-    .reveal.delay-3 {
-      transition-delay: 0.3s;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-      .arrow {
-        animation: none;
-      }
-      html {
-        scroll-behavior: auto;
-      }
-    }
-
-    /* ===== Responsive ===== */
     @media (max-width: 720px) {
-      section {
-        padding: 3rem 1.1rem;
-      }
-      #hero {
-        padding: 4.5rem 1.1rem 4rem;
-      }
-      .header-inner {
-        gap: 1rem;
-      }
-      #project-header {
-        padding: 1.6rem 1.1rem 1.4rem;
-      }
-      h2 {
-        font-size: 1.45rem;
-      }
-      .map-wrap {
-        grid-template-columns: 1fr;
-      }
-      .model-wrap {
-        grid-template-columns: 1fr;
-      }
-      #markovMap,
-      #osmMap,
-      #ndviMap,
-      #sitesMap {
-        height: 340px;
-      }
-      .burger {
-        display: block;
-      }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        background: var(--bg-soft);
-        border-bottom: 1px solid var(--border);
-        padding: 1rem 1.5rem;
-      }
-      .nav-links.open {
-        display: flex;
-      }
-      .btn-ghost {
-        margin-left: 0;
-        margin-top: 0.6rem;
-      }
-      .timeline {
-        padding: 0.9rem;
-        gap: 0.7rem;
-      }
-      .timeline select {
-        width: 100%;
-      }
-      .timeline input[type="range"] {
-        min-width: 150px;
-      }
-      .tl-thumbs {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-    @media (max-width: 420px) {
-      .header-meta {
-        flex-direction: column;
-        gap: 0.25rem;
-      }
-      .stats {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      #hero h1 {
-        font-size: 1.7rem;
-      }
-      .roi-preview img {
-        width: 120px;
-        height: 120px;
-      }
-    }
-
-    /* ===== Touches modernes (thème beige & vert feuille) ===== */
-    body {
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    .card {
-      box-shadow: 0 2px 16px rgba(110, 95, 60, 0.08);
-    }
-    .card:hover {
-      box-shadow: 0 12px 30px rgba(110, 95, 60, 0.16);
-    }
-    .btn-primary,
-    .layer-toggle.active,
-    .timeline .play {
-      box-shadow: 0 4px 14px rgba(74, 124, 89, 0.30);
-    }
-    .btn-primary:hover,
-    .layer-toggle.active:hover {
-      box-shadow: 0 8px 22px rgba(74, 124, 89, 0.40);
-    }
-    header {
-      box-shadow: 0 2px 14px rgba(110, 95, 60, 0.08);
-    }
-    .stat {
-      box-shadow: 0 2px 12px rgba(110, 95, 60, 0.06);
-    }
-    #sliding-header {
-      border-bottom: 2px solid rgba(251, 247, 238, 0.35);
-    }
-    .roi-preview img {
-      border-color: var(--border);
-    }
-    ::selection {
-      background: rgba(74, 124, 89, 0.25);
+      .map-wrap, .model-wrap { grid-template-columns: 1fr; }
+      .burger { display: block; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; background: var(--bg-soft); padding: 1rem; }
+      .nav-links.open { display: flex; }
     }
   </style>
 </head>
@@ -908,38 +498,8 @@
   </div>
 
   <!-- ===== HEADER PROJET ===== -->
-  <div id="project-header">
+  <div id="project-header" style="background: linear-gradient(135deg, #37503a 0%, #4a7c59 55%, #6fa06a 100%); border-bottom: 3px solid var(--accent); padding: 2.2rem 1.5rem 2rem; color: white;">
     <div class="header-inner">
-      <div class="header-logo">
-        <svg
-          width="72"
-          height="72"
-          viewBox="0 0 64 64"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="Icône satellite"
-        >
-          <circle cx="32" cy="32" r="14" fill="#4a7c59" opacity="0.25" />
-          <rect x="26" y="26" width="12" height="12" rx="2.5" fill="#4a7c59" />
-          <path
-            d="M8 24h12v6H8zM8 34h12v6H8zM44 24h12v6H44zM44 34h12v6H44z"
-            fill="#8b8266"
-          />
-          <path
-            d="M20 27h6M38 27h6M20 37h6M38 37h6"
-            stroke="#33362a"
-            stroke-width="2"
-          />
-          <path
-            d="M14 54c4-6 10-9 18-9s14 3 18 9"
-            stroke="#8ab17d"
-            stroke-width="2.5"
-            fill="none"
-            stroke-linecap="round"
-          />
-        </svg>
-      </div>
       <div class="header-text">
         <span class="header-course">Remote Sensing</span>
         <h1>
@@ -979,190 +539,28 @@
   <!-- ===== INTRODUCTION ===== -->
   <section id="introduction">
     <h2>Introduction</h2>
-    <p class="subtitle">
-      Contexte, problématique et démarche générale du projet.
-    </p>
+    <p class="subtitle">Contexte, problématique et démarche générale du projet.</p>
     <div class="grid">
       <div class="card">
         <h3>Contexte</h3>
-        <p>
-          Les « sites à fossés » de Madagascar sont des habitats fortifiés
-          anciens (collines ceinturées de fossés et de levées de terre),
-          témoins de l'organisation politique et défensive des hautes terres.
-          Nombre d'entre eux restent non cartographiés et sont menacés par
-          l'érosion et l'expansion agricole.
-        </p>
+        <p>Les « sites à fossés » de Madagascar sont des habitats fortifiés anciens, témoins de l'organisation politique et défensive des hautes terres.</p>
       </div>
       <div class="card">
         <h3>Problématique</h3>
-        <p>
-          Comment détecter, caractériser et cartographier ces structures
-          archéologiques à partir d'images satellitaires, sans campagne de
-          terrain préalable, en combinant plusieurs capteurs et traitements
-          numériques ?
-        </p>
-      </div>
-      <div class="card">
-        <h3>Objectifs</h3>
-        <p>
-          (1) Acquérir et prétraiter des images Sentinel-2 et Pléiades ;
-          (2) produire des indices, composites et composantes statistiques ;
-          (3) classer et fusionner les données pour isoler la signature des
-          fossés ; (4) restituer une cartographie interactive.
-        </p>
-      </div>
-      <div class="card">
-        <h3>Démarche</h3>
-        <p>
-          Le projet suit quatre volets complémentaires — Remote Sensing,
-          Data Analysis, Data Fusion et restitution cartographique — détaillés
-          dans les parties ci-dessous et illustrés par la démo interactive.
-        </p>
-      </div>
-    </div>
-
-    <h3 class="subsection-title">Définition d'un « site à fossés »</h3>
-    <p class="subsection-intro">
-      Un « site à fossés » (en malgache : <em>rovà</em> ou <em>hadivory</em>,
-      littéralement « village à fossés ») désigne un habitat fortifié
-      traditionnel des Hautes Terres de Madagascar. Trois caractéristiques
-      le définissent :
-    </p>
-    <div class="grid">
-      <div class="card def-encart">
-        <div class="num">1</div>
-        <h3>Structure défensive</h3>
-        <p>
-          Une colline ceinturée de <strong>fossés concentriques</strong> (3 à
-          10 m de large, creusés dans la latérite) et de <strong>levées de
-          terre</strong> associées, percées de portes monumentales
-          (<em>voromahitsy</em> — disque de pierre rotatif).
-        </p>
-      </div>
-      <div class="card def-encart">
-        <div class="num">2</div>
-        <h3>Implantation géographique</h3>
-        <p>
-          Position <strong>dominante sur les hauteurs</strong> des Hautes
-          Terres centrales (région de l'Imerina, autour d'Antananarivo),
-          surplombant les rizières en terrasses et les vallées environnantes.
-        </p>
-      </div>
-      <div class="card def-encart">
-        <div class="num">3</div>
-        <h3>Signature en télédétection</h3>
-        <p>
-          Micro-relief concentrique (ombres des fossés en imagerie très haute
-          résolution), anomalies d'<strong>humidité et de végétation</strong>
-          dans les fossés comblés, motifs circulaires détectables par ACP et
-          classifications.
-        </p>
-      </div>
-    </div>
-
-    <h3 class="subsection-title">Définition géomorphologique des « sites à fossés »</h3>
-    <p class="subsection-intro">
-      L'analyse géomorphologique distingue deux grands types de sites, que le
-      projet cherchera à discriminer par télédétection, ainsi que des régularités
-      géo-anthropologiques d'orientation.
-    </p>
-    <div class="grid">
-      <div class="card def-encart">
-        <div class="num">1</div>
-        <h3>Type 1 — Sites familiaux des plaines</h3>
-        <ul class="geom-list">
-          <li><strong>Géomorphologie :</strong> replats sur les zones de plaines
-          (sites familiaux issus de modèles d'habitats néolithiques) ; sites
-          identifiés datant du 12ᵉ–13ᵉ siècles.</li>
-          <li><strong>Géo-visualisation à 360°</strong>, accès à proximité
-          immédiate des cultures sèches et ensuite des rizières.</li>
-          <li><strong>Présence de sources d'eaux</strong> (non systématique).</li>
-        </ul>
-      </div>
-      <div class="card def-encart">
-        <div class="num">2</div>
-        <h3>Type 2 — Sites « seigneuriaux » des points hauts</h3>
-        <ul class="geom-list">
-          <li><strong>Géomorphologie :</strong> replats sur points-hauts
-          (sites dits « seigneuriaux »).</li>
-          <li><strong>Géo-visualisation à 360°</strong> permettant le contrôle
-          visuel d'une à trois vallées rizicoles.</li>
-          <li><strong>Présence de sources d'eaux</strong> alimentant les zones
-          rizicoles localisées dans la ou les vallées rizicoles, voire des lacs
-          artificiels entre deux séries de fossés.</li>
-        </ul>
-      </div>
-      <div class="card def-encart">
-        <div class="num">3</div>
-        <h3>Géo-anthropologie</h3>
-        <ul class="geom-list">
-          <li><strong>Accès et tombes :</strong> direction Est–Ouest
-          (vers l'ouest).</li>
-          <li><strong>Orientation des sites :</strong> Sud–Nord, la circularité
-          et l'orientation suivant l'orientation topographique nord-sud des
-          collines et montagnes.</li>
-        </ul>
-      </div>
-    </div>
-
-    <h3 class="subsection-title">Structure territoriale d'un « site à fossés »</h3>
-    <p class="subsection-intro">
-      D'après <strong>Sébastien Gadal et Jean-Aimé Rakotoarisoa</strong>
-      (juillet 2024, Antananarivo, Madagascar), la structure spatiale type
-      comprend quatre unités géographiques et paysagères :
-    </p>
-    <div class="grid">
-      <div class="card def-encart">
-        <div class="num">S1</div>
-        <h3>S1 — Replat haut</h3>
-        <ul class="geom-list">
-          <li>Lieu où des <strong>sources d'eaux</strong> peuvent être localisées.</li>
-          <li>Présence de <strong>tombes</strong>, de <strong>parc à zébu</strong>,
-          de <strong>parcelles agricoles</strong>, de <strong>silos</strong> et
-          de <strong>Kanja</strong> (agora).</li>
-          <li><strong>Visualisation à 360°</strong> sur la ou les vallées agricoles.</li>
-          <li>Localisation des <strong>lieux d'habitats</strong> formant un village.</li>
-        </ul>
-      </div>
-      <div class="card def-encart">
-        <div class="num">S2</div>
-        <h3>S2 — Zone des monolithes</h3>
-        <p>
-          Zone où parfois des <strong>stèles de pierre verticales</strong>
-          (monolithes) peuvent être présentes, zone de peuplement des
-          populations « dominées ».
-        </p>
-      </div>
-      <div class="card def-encart">
-        <div class="num">S3</div>
-        <h3>S3 — Cultures sèches</h3>
-        <p>
-          Zone de <strong>culture sèche</strong> et/ou <strong>semi-irriguée</strong> :
-          manioc, riz pluvial.
-        </p>
-      </div>
-      <div class="card def-encart">
-        <div class="num">S4</div>
-        <h3>S4 — Tara (rizières irriguées)</h3>
-        <p>
-          <strong>Tara</strong>, zones de <strong>riziculture irriguée</strong>,
-          espaces inondés / d'inondations.
-        </p>
+        <p>Comment détecter, caractériser et cartographier ces structures archéologiques à partir d'images satellitaires ?</p>
       </div>
     </div>
 
     <h3 class="subsection-title">Zone de présence du site : Ankadivory</h3>
     <p class="subsection-intro">
-      La zone de présence du site se situe à <strong>Ankadivory</strong>,
-      dans les Hautes Terres centrales de Madagascar, aux
-      coordonnées <strong>-18.839199, 47.493650</strong>[cite: 1]. Les caractéristiques administratives et territoriales officielles se décomposent comme suit :
+      La zone de présence du site se situe à <strong>Ankadivory</strong>, dans les Hautes Terres centrales de Madagascar, aux coordonnées <strong>-18.839199, 47.493650</strong>[cite: 1].
     </p>
 
     <div class="grid">
       <div class="card">
         <h3>Caractéristiques administratives</h3>
         <ul class="spec-list">
-          <li><span class="k">Fokontany / Localité (adm4)</span><span class="v">Ankadivory</span>[cite: 1]</li>
+          <li><span class="k">Fokontany (adm4)</span><span class="v">Ankadivory</span>[cite: 1]</li>
           <li><span class="k">Commune (adm3)</span><span class="v">Antehiroka</span>[cite: 1]</li>
           <li><span class="k">District (adm2)</span><span class="v">Ambohidratrimo</span>[cite: 1]</li>
           <li><span class="k">Région (adm1)</span><span class="v">Analamanga</span>[cite: 1]</li>
@@ -1175,9 +573,7 @@
       <div class="card def-encart">
         <div class="num">KML</div>
         <h3>Fichiers & Cartographie</h3>
-        <p>
-          La délimitation administrative ci-dessous est visualisable via la carte interactive et téléchargeable pour vos traitements SIG.
-        </p>
+        <p>Délimitation administrative visualisable sur la carte interactive ci-dessous.</p>
         <p style="margin-top: 0.8rem;">
           <a id="kmlDownload" href="#" download="district_antananarivo_renivohitra.kml" style="color: var(--accent); font-weight: 600; text-decoration: none;">
             📥 Télécharger le KML (GADM v4.1)
@@ -1186,8 +582,9 @@
       </div>
     </div>
 
+    <!-- Conteneur de la carte de la zone Ankadivory -->
     <div class="ndvi-map-container" style="margin-top: 1.5rem;">
-      <div id="zoneKmlMap" style="height: 440px; border-radius: 10px;"></div>
+      <div id="zoneKmlMap"></div>
     </div>
   </section>
 
@@ -1196,133 +593,44 @@
     <h2>Sites à fossés</h2>
     <p class="subtitle">Exploration par imagerie multi-capteurs.</p>
     <div class="grid">
-      <div class="card">
-        <h3>Sentinel-2</h3>
-        <p>Résolution 10m, idéal pour l'analyse spectrale et le suivi temporel (indices de végétation, humidité).</p>
-      </div>
-      <div class="card">
-        <h3>Pléiades</h3>
-        <p>Très haute résolution (50cm), permettant l'identification fine des micro-reliefs et des structures fossoyées.</p>
-      </div>
-      <div class="card">
-        <h3>Analyse en Composantes Principales (ACP)</h3>
-        <p>Décorrélation des bandes spectrales pour faire ressortir les anomalies paysagères et anthropiques.</p>
-      </div>
+      <div class="card"><h3>Sentinel-2</h3><p>Résolution 10m, analyse spectrale.</p></div>
+      <div class="card"><h3>Pléiades</h3><p>Très haute résolution (50cm).</p></div>
     </div>
   </section>
 
   <!-- ===== OBJECTIFS ===== -->
   <section id="objectifs">
     <h2>Objectifs du projet</h2>
-    <p class="subtitle">Les jalons opérationnels de l'étude.</p>
+    <p class="subtitle">Jalons opérationnels.</p>
     <div class="grid">
-      <div class="card">
-        <h3>1. Acquisition</h3>
-        <p>Collecte des dalles Sentinel-2 et extraits Pléiades centrés sur Ankadivory.</p>
-      </div>
-      <div class="card">
-        <h3>2. Traitements</h3>
-        <p>Calcul des indices spectraux (NDVI, NDWI) et ACP sur les bandes RVB-Infrarouge.</p>
-      </div>
-      <div class="card">
-        <h3>3. Modélisation</h3>
-        <p>Classification orientée objet et Machine Learning pour la prédictibilité spatiale.</p>
-      </div>
-      <div class="card">
-        <h3>4. Restitution</h3>
-        <p>Développement de cette plateforme web interactive de cartographie et de suivi.</p>
-      </div>
+      <div class="card"><h3>1. Acquisition</h3><p>Collecte des dalles Sentinel-2 et Pléiades.</p></div>
+      <div class="card"><h3>2. Traitements</h3><p>Calcul des indices spectraux et ACP.</p></div>
     </div>
   </section>
 
   <!-- ===== MÉTHODOLOGIE ===== -->
   <section id="methodologie">
     <h2>Méthodologie</h2>
-    <p class="subtitle">Workflow des traitements numériques et géomatiques.</p>
+    <p class="subtitle">Workflow des traitements.</p>
     <div class="flow">
-      <div class="step">
-        <div class="num">1</div>
-        <div>
-          <h3>Prétraitement des images</h3>
-          <p>Correction atmosphérique et géoréférencement des données optiques.</p>
-          <span class="tools">Outils : SNAP, QGIS</span>
-        </div>
-      </div>
+      <div class="step"><div class="num">1</div><div><h3>Prétraitement</h3><p>Correction atmosphérique.</p></div></div>
       <div class="arrow">↓</div>
-      <div class="step">
-        <div class="num green">2</div>
-        <div>
-          <h3>Extraction d'indices &amp; ACP</h3>
-          <p>Génération du NDVI et des axes principaux pour l'analyse des textures.</p>
-          <span class="tools">Outils : Python (Rasterio, Scikit-learn)</span>
-        </div>
-      </div>
-      <div class="arrow">↓</div>
-      <div class="step">
-        <div class="num">3</div>
-        <div>
-          <h3>Classification &amp; Validation</h3>
-          <p>Algorithmes de classification supervisée pour repérer les structures.</p>
-          <span class="tools">Outils : Orfeo Toolbox, QGIS</span>
-        </div>
-      </div>
+      <div class="step"><div class="num">2</div><div><h3>Extraction d'indices</h3><p>NDVI, ACP.</p></div></div>
     </div>
   </section>
 
-  <!-- ===== DONNÉES ===== -->
-  <section id="donnees">
-    <h2>Données &amp; Spécifications</h2>
-    <p class="subtitle">Jeux de données satellitaires et géographiques utilisés.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Sentinel-2 L2A</h3>
-        <ul class="spec-list">
-          <li><span class="k">Résolution</span><span class="v">10m - 20m</span></li>
-          <li><span class="k">Fichiers</span><span class="v">Multispectspectral</span></li>
-          <li><span class="k">Période</span><span class="v">2023 - 2026</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Pléiades HR</h3>
-        <ul class="spec-list">
-          <li><span class="k">Résolution</span><span class="v">0.5m (Panchromatique)</span></li>
-          <li><span class="k">Mode</span><span class="v">Stéréo / Ortho</span></li>
-          <li><span class="k">Couverture</span><span class="v">Ankadivory Core</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== VISUALISATION ===== -->
-  <section id="visualisation">
-    <h2>Visualisation</h2>
-    <p class="subtitle">Aperçu comparatif des couches de télédétection.</p>
-    <div class="roi-preview">
-      <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=300&auto=format&fit=crop&q=80" alt="Aperçu zone d'étude" />
-      <div class="caption">
-        <h4>Zone d'Ankadivory - Infrarouge Fausses Couleurs</h4>
-        <p>Mise en valeur des contrastes de végétation et des ruptures topographiques caractéristiques des enceintes fortifiées.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CARTE ===== -->
+  <!-- ===== CARTE INTERACTIVE ===== -->
   <section id="carte">
     <h2>Carte interactive</h2>
-    <p class="subtitle">Exploration cartographique des couches thématiques.</p>
+    <p class="subtitle">Exploration cartographique.</p>
     <div class="map-wrap">
-      <div id="sitesMap" style="border-radius: 10px;"></div>
+      <div id="sitesMap"></div>
       <div class="map-side">
         <h3>Couches SIG</h3>
         <div class="layer-item">
           <input type="checkbox" id="layerKml" checked />
           <div class="dot" style="background: #4a7c59;"></div>
           <span class="label">Périmètre Ankadivory</span>
-        </div>
-        <div class="layer-item">
-          <input type="checkbox" id="layerSites" checked />
-          <div class="dot" style="background: #e2d8c3;"></div>
-          <span class="label">Sites potentiels (AI)</span>
         </div>
       </div>
     </div>
@@ -1331,61 +639,81 @@
   <!-- ===== MODÉLISATION ===== -->
   <section id="modelisation">
     <h2>Modélisation spatiale</h2>
-    <p class="subtitle">Simulation d'expansion et d'aléa d'érosion des structures.</p>
+    <p class="subtitle">Simulation d'expansion et d'érosion.</p>
     <div class="model-wrap">
       <div id="markovMap"></div>
       <div class="map-side">
         <h3>Paramètres</h3>
-        <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem;">
-          Modélisation par automates cellulaires et chaînes de Markov pour estimer la vulnérabilité des sites à l'horizon 2030.
-        </p>
+        <p style="font-size: 0.88rem; color: var(--muted);">Modélisation par automates cellulaires.</p>
       </div>
     </div>
   </section>
 
   <!-- ===== TIMELAPSE ===== -->
   <section id="timelapse">
-    <h2>Timelapse &amp; Évolution temporelle</h2>
-    <p class="subtitle">Suivi dynamique de l'occupation du sol.</p>
+    <h2>Timelapse</h2>
+    <p class="subtitle">Évolution temporelle.</p>
     <div class="timelapse-panel">
-      <div class="tl-frame">
-        <div id="tlMap"></div>
-      </div>
-      <div class="timeline">
-        <button class="play" id="playTl">▶ Lecture</button>
-        <input type="range" id="tlRange" min="2018" max="2026" value="2026" step="1" />
-        <div class="years">
-          <button class="active" data-year="2026">2026</button>
-        </div>
-      </div>
+      <div class="tl-frame"><div id="tlMap"></div></div>
     </div>
   </section>
 
   <!-- ===== CONTACT ===== -->
   <section id="contact">
-    <h2>Contact &amp; Équipe</h2>
-    <p class="subtitle">Pour toute question relative au projet académique.</p>
+    <h2>Contact</h2>
     <form id="contactForm">
-      <div>
-        <label for="name">Nom / Prénom</label>
-        <input type="text" id="name" required placeholder="Votre nom" />
-      </div>
-      <div>
-        <label for="email">Email académique ou professionnel</label>
-        <input type="email" id="email" required placeholder="votre.email@etudiant.univ..." />
-      </div>
-      <div>
-        <label for="message">Message</label>
-        <textarea id="message" rows="4" required placeholder="Votre message..."></textarea>
-      </div>
-      <button type="submit">Envoyer le message</button>
-      <p class="form-msg" id="formMsg">Message envoyé avec succès !</p>
+      <div><label>Nom</label><input type="text" required /></div>
+      <div><label>Message</label><textarea rows="3" required></textarea></div>
+      <button type="submit">Envoyer</button>
     </form>
   </section>
 
-  <!-- ===== FOOTER ===== -->
   <footer>
     <p>&copy; 2026 – 2027 Remote Sensing Project — Frery Alexis &amp; Doumbia Matie</p>
   </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // Initialisation du menu burger responsive
+    document.getElementById('burger').addEventListener('click', () => {
+      document.getElementById('navLinks').classList.toggle('open');
+    });
+
+    // Initialisation de la carte principale Ankadivory (#zoneKmlMap)
+    const lat = -18.839199;
+    const lng = 47.493650;
+    
+    const zoneMap = L.map('zoneKmlMap').setView([lat, lng], 14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(zoneMap);
+
+    // Ajout d'un marqueur et d'un cercle pour matérialiser le site d'Ankadivory
+    L.marker([lat, lng]).addTo(zoneMap)
+      .bindPopup("<b>Ankadivory</b><br>Zone de présence du site à fossés<br>Commune : Antehiroka[cite: 1]")
+      .openPopup();
+
+    L.circle([lat, lng], {
+      color: '#4a7c59',
+      fillColor: '#8ab17d',
+      fillOpacity: 0.3,
+      radius: 600
+    }).addTo(zoneMap);
+
+    // Initialisation des autres cartes (Sites, Markov, Timelapse)
+    const sitesMap = L.map('sitesMap').setView([lat, lng], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(sitesMap);
+    L.marker([lat, lng]).addTo(sitesMap);
+
+    const markovMap = L.map('markovMap').setView([lat, lng], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(markovMap);
+
+    const tlMap = L.map('tlMap').setView([lat, lng], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(tlMap);
+  </script>
+</body>
+</html>
 </body>
 </html>
