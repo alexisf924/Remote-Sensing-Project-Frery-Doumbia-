@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -918,7 +918,7 @@
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           role="img"
-          aria-label="Icône satellite"
+          aria-label="Satellite icon"
         >
           <circle cx="32" cy="32" r="14" fill="#4a7c59" opacity="0.25" />
           <rect x="26" y="26" width="12" height="12" rx="2.5" fill="#4a7c59" />
@@ -963,13 +963,13 @@
       <button class="burger" id="burger" aria-label="Menu">☰</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#introduction">Introduction</a></li>
-        <li><a href="#sites">Sites à fossés</a></li>
-        <li><a href="#objectifs">Objectifs</a></li>
-        <li><a href="#methodologie">Méthodologie</a></li>
-        <li><a href="#donnees">Données</a></li>
+        <li><a href="#sites">Ditched sites</a></li>
+        <li><a href="#objectifs">Objectives</a></li>
+        <li><a href="#methodologie">Methodology</a></li>
+        <li><a href="#donnees">Data</a></li>
         <li><a href="#visualisation">Visualisation</a></li>
-        <li><a href="#carte">Carte</a></li>
-        <li><a href="#modelisation">Modélisation</a></li>
+        <li><a href="#carte">Map</a></li>
+        <li><a href="#modelisation">Modeling</a></li>
         <li><a href="#timelapse">Timelapse</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -981,206 +981,204 @@
   <section id="introduction">
     <h2>Introduction</h2>
     <p class="subtitle">
-      Contexte, problématique et démarche générale du projet.
+      Context, problem statement and general approach of the project.
     </p>
     <div class="grid">
       <div class="card">
-        <h3>Contexte</h3>
+        <h3>Context</h3>
         <p>
-          Les « sites à fossés » de Madagascar sont des habitats fortifiés
-          anciens (collines ceinturées de fossés et de levées de terre),
-          témoins de l'organisation politique et défensive des hautes terres.
-          Nombre d'entre eux restent non cartographiés et sont menacés par
-          l'érosion et l'expansion agricole.
+          The "ditched sites" of Madagascar are ancient fortified habitats
+          (hilltops surrounded by ditches and earth embankments), witnesses of
+          the political and defensive organisation of the Highlands. Many of
+          them remain unmapped and are threatened by erosion and agricultural
+          expansion.
         </p>
       </div>
       <div class="card">
-        <h3>Problématique</h3>
+        <h3>Problem statement</h3>
         <p>
-          Comment détecter, caractériser et cartographier ces structures
-          archéologiques à partir d'images satellitaires, sans campagne de
-          terrain préalable, en combinant plusieurs capteurs et traitements
-          numériques ?
+          How can these archaeological structures be detected, characterised
+          and mapped from satellite images, without any prior fieldwork, by
+          combining several sensors and digital processing techniques?
         </p>
       </div>
       <div class="card">
-        <h3>Objectifs</h3>
+        <h3>Objectives</h3>
         <p>
-          (1) Acquérir et prétraiter des images Sentinel-2 et Pléiades ;
-          (2) produire des indices, composites et composantes statistiques ;
-          (3) classer et fusionner les données pour isoler la signature des
-          fossés ; (4) restituer une cartographie interactive.
+          (1) Acquire and preprocess Sentinel-2 and Pléiades images;
+          (2) produce indices, composites and statistical components;
+          (3) classify and fuse the data to isolate the signature of the
+          ditches; (4) deliver an interactive mapping.
         </p>
       </div>
       <div class="card">
-        <h3>Démarche</h3>
+        <h3>Approach</h3>
         <p>
-          Le projet suit quatre volets complémentaires — Remote Sensing,
-          Data Analysis, Data Fusion et restitution cartographique — détaillés
-          dans les parties ci-dessous et illustrés par la démo interactive.
+          The project follows four complementary streams — Remote Sensing,
+          Data Analysis, Data Fusion and cartographic restitution — detailed
+          in the parts below and illustrated by the interactive demo.
         </p>
       </div>
     </div>
 
-    <h3 class="subsection-title">Définition d'un « site à fossés »</h3>
+    <h3 class="subsection-title">Definition of a "ditched site"</h3>
     <p class="subsection-intro">
-      Un « site à fossés » (en malgache : <em>rovà</em> ou <em>hadivory</em>,
-      littéralement « village à fossés ») désigne un habitat fortifié
-      traditionnel des Hautes Terres de Madagascar. Trois caractéristiques
-      le définissent :
+      A "ditched site" (in Malagasy: <em>rovà</em> or <em>hadivory</em>,
+      literally "village with ditches") refers to a traditional fortified
+      habitat of the Madagascar Highlands. Three characteristics define it:
     </p>
     <div class="grid">
       <div class="card def-encart">
         <div class="num">1</div>
-        <h3>Structure défensive</h3>
+        <h3>Defensive structure</h3>
         <p>
-          Une colline ceinturée de <strong>fossés concentriques</strong> (3 à
-          10 m de large, creusés dans la latérite) et de <strong>levées de
-          terre</strong> associées, percées de portes monumentales
-          (<em>voromahitsy</em> — disque de pierre rotatif).
+          A hill surrounded by <strong>concentric ditches</strong> (3 to
+          10 m wide, dug into the laterite) with associated <strong>earth
+          embankments</strong>, pierced by monumental gates
+          (<em>voromahitsy</em> — rotating stone disc).
         </p>
       </div>
       <div class="card def-encart">
         <div class="num">2</div>
-        <h3>Implantation géographique</h3>
+        <h3>Geographical location</h3>
         <p>
-          Position <strong>dominante sur les hauteurs</strong> des Hautes
-          Terres centrales (région de l'Imerina, autour d'Antananarivo),
-          surplombant les rizières en terrasses et les vallées environnantes.
+          <strong>Dominant position on the heights</strong> of the Central
+          Highlands (Imerina region, around Antananarivo), overlooking the
+          terraced rice fields and the surrounding valleys.
         </p>
       </div>
       <div class="card def-encart">
         <div class="num">3</div>
-        <h3>Signature en télédétection</h3>
+        <h3>Remote sensing signature</h3>
         <p>
-          Micro-relief concentrique (ombres des fossés en imagerie très haute
-          résolution), anomalies d'<strong>humidité et de végétation</strong>
-          dans les fossés comblés, motifs circulaires détectables par ACP et
+          Concentric micro-relief (ditch shadows in very high resolution
+          imagery), <strong>moisture and vegetation</strong> anomalies
+          in the filled ditches, circular patterns detectable by PCA and
           classifications.
         </p>
       </div>
     </div>
 
-    <h3 class="subsection-title">Définition géomorphologique des « sites à fossés »</h3>
+    <h3 class="subsection-title">Geomorphological definition of "ditched sites"</h3>
     <p class="subsection-intro">
-      L'analyse géomorphologique distingue deux grands types de sites, que le
-      projet cherchera à discriminer par télédétection, ainsi que des régularités
-      géo-anthropologiques d'orientation.
+      The geomorphological analysis distinguishes two main types of sites,
+      which the project will seek to discriminate by remote sensing, as well
+      as geo-anthropological orientation regularities.
     </p>
     <div class="grid">
       <div class="card def-encart">
         <div class="num">1</div>
-        <h3>Type 1 — Sites familiaux des plaines</h3>
+        <h3>Type 1 — Family sites of the plains</h3>
         <ul class="geom-list">
-          <li><strong>Géomorphologie :</strong> replats sur les zones de plaines
-          (sites familiaux issus de modèles d'habitats néolithiques) ; sites
-          identifiés datant du 12ᵉ–13ᵉ siècles.</li>
-          <li><strong>Géo-visualisation à 360°</strong>, accès à proximité
-          immédiate des cultures sèches et ensuite des rizières.</li>
-          <li><strong>Présence de sources d'eaux</strong> (non systématique).</li>
+          <li><strong>Geomorphology:</strong> terraces on plain areas
+          (family sites derived from Neolithic habitat models); identified
+          sites dating from the 12th–13th centuries.</li>
+          <li><strong>360° geo-visualisation</strong>, immediate access to
+          dry crops and then to rice fields.</li>
+          <li><strong>Presence of water sources</strong> (not systematic).</li>
         </ul>
       </div>
       <div class="card def-encart">
         <div class="num">2</div>
-        <h3>Type 2 — Sites « seigneuriaux » des points hauts</h3>
+        <h3>Type 2 — "Seigneurial" hilltop sites</h3>
         <ul class="geom-list">
-          <li><strong>Géomorphologie :</strong> replats sur points-hauts
-          (sites dits « seigneuriaux »).</li>
-          <li><strong>Géo-visualisation à 360°</strong> permettant le contrôle
-          visuel d'une à trois vallées rizicoles.</li>
-          <li><strong>Présence de sources d'eaux</strong> alimentant les zones
-          rizicoles localisées dans la ou les vallées rizicoles, voire des lacs
-          artificiels entre deux séries de fossés.</li>
+          <li><strong>Geomorphology:</strong> terraces on hilltops
+          (so-called "seigneurial" sites).</li>
+          <li><strong>360° geo-visualisation</strong> allowing the visual control
+          of one to three rice-growing valleys.</li>
+          <li><strong>Presence of water sources</strong> feeding the rice-growing
+          areas located in the rice valley(s), or even artificial lakes between
+          two series of ditches.</li>
         </ul>
       </div>
       <div class="card def-encart">
         <div class="num">3</div>
-        <h3>Géo-anthropologie</h3>
+        <h3>Geo-anthropology</h3>
         <ul class="geom-list">
-          <li><strong>Accès et tombes :</strong> direction Est–Ouest
-          (vers l'ouest).</li>
-          <li><strong>Orientation des sites :</strong> Sud–Nord, la circularité
-          et l'orientation suivant l'orientation topographique nord-sud des
-          collines et montagnes.</li>
+          <li><strong>Access and tombs:</strong> East–West direction
+          (towards the west).</li>
+          <li><strong>Site orientation:</strong> South–North, the circularity
+          and the orientation following the north-south topographic orientation
+          of the hills and mountains.</li>
         </ul>
       </div>
     </div>
 
-    <h3 class="subsection-title">Structure territoriale d'un « site à fossés »</h3>
+    <h3 class="subsection-title">Territorial structure of a "ditched site"</h3>
     <p class="subsection-intro">
-      D'après <strong>Sébastien Gadal et Jean-Aimé Rakotoarisoa</strong>
-      (juillet 2024, Antananarivo, Madagascar), la structure spatiale type
-      comprend quatre unités géographiques et paysagères :
+      According to <strong>Sébastien Gadal and Jean-Aimé Rakotoarisoa</strong>
+      (July 2024, Antananarivo, Madagascar), the typical spatial structure
+      comprises four geographical and landscape units:
     </p>
     <div class="grid">
       <div class="card def-encart">
         <div class="num">S1</div>
-        <h3>S1 — Replat haut</h3>
+        <h3>S1 — Upper terrace</h3>
         <ul class="geom-list">
-          <li>Lieu où des <strong>sources d'eaux</strong> peuvent être localisées.</li>
-          <li>Présence de <strong>tombes</strong>, de <strong>parc à zébu</strong>,
-          de <strong>parcelles agricoles</strong>, de <strong>silos</strong> et
-          de <strong>Kanja</strong> (agora).</li>
-          <li><strong>Visualisation à 360°</strong> sur la ou les vallées agricoles.</li>
-          <li>Localisation des <strong>lieux d'habitats</strong> formant un village.</li>
+          <li>Place where <strong>water sources</strong> may be located.</li>
+          <li>Presence of <strong>tombs</strong>, a <strong>zebu pen</strong>,
+          <strong>agricultural plots</strong>, <strong>silos</strong> and
+          <strong>Kanja</strong> (agora).</li>
+          <li><strong>360° visualisation</strong> over the agricultural valley(s).</li>
+          <li>Location of the <strong>dwelling places</strong> forming a village.</li>
         </ul>
       </div>
       <div class="card def-encart">
         <div class="num">S2</div>
-        <h3>S2 — Zone des monolithes</h3>
+        <h3>S2 — Monolith zone</h3>
         <p>
-          Zone où parfois des <strong>stèles de pierre verticales</strong>
-          (monolithes) peuvent être présentes, zone de peuplement des
-          populations « dominées ».
+          Area where vertical <strong>stone steles</strong> (monoliths) may
+          sometimes be present, settlement area of the "dominated"
+          populations.
         </p>
       </div>
       <div class="card def-encart">
         <div class="num">S3</div>
-        <h3>S3 — Cultures sèches</h3>
+        <h3>S3 — Dry crops</h3>
         <p>
-          Zone de <strong>culture sèche</strong> et/ou <strong>semi-irriguée</strong> :
-          manioc, riz pluvial.
+          <strong>Dry</strong> and/or <strong>semi-irrigated</strong> cropping
+          area: cassava, rainfed rice.
         </p>
       </div>
       <div class="card def-encart">
         <div class="num">S4</div>
-        <h3>S4 — Tara (rizières irriguées)</h3>
+        <h3>S4 — Tara (irrigated rice fields)</h3>
         <p>
-          <strong>Tara</strong>, zones de <strong>riziculture irriguée</strong>,
-          espaces inondés / d'inondations.
+          <strong>Tara</strong>, <strong>irrigated rice-growing</strong> areas,
+          flooded / flood-prone areas.
         </p>
       </div>
     </div>
 
-    <h3 class="subsection-title">Zone de présence du site : Ankadivory</h3>
+    <h3 class="subsection-title">Site presence area: Ankadivory</h3>
     <p class="subsection-intro">
-      La zone de présence du site se situe à <strong>Ankadivory</strong>,
-      dans les Hautes Terres centrales de Madagascar, aux coordonnées
-      <strong>-18.839199, 47.493650</strong>. La carte ci-dessous montre la
-      zone du site (shapefile Ankadivory.shp).
+      The site presence area is located in <strong>Ankadivory</strong>,
+      in the Central Highlands of Madagascar, at coordinates
+      <strong>-18.839199, 47.493650</strong>. The map below shows the
+      site area (Ankadivory.shp shapefile).
     </p>
     <div class="grid">
       <div class="card">
-        <h3>Caractéristiques administratives</h3>
+        <h3>Administrative characteristics</h3>
         <ul class="spec-list">
           <li><span class="k">Fokontany (adm4)</span><span class="v">Ankadivory</span></li>
-          <li><span class="k">Commune (adm3)</span><span class="v">Antehiroka</span></li>
+          <li><span class="k">Municipality (adm3)</span><span class="v">Antehiroka</span></li>
           <li><span class="k">District (adm2)</span><span class="v">Ambohidratrimo</span></li>
-          <li><span class="k">Région (adm1)</span><span class="v">Analamanga</span></li>
-          <li><span class="k">Pays</span><span class="v">Madagascar (MG)</span></li>
-          <li><span class="k">Superficie estimée</span><span class="v">~0,90 km²</span></li>
+          <li><span class="k">Region (adm1)</span><span class="v">Analamanga</span></li>
+          <li><span class="k">Country</span><span class="v">Madagascar (MG)</span></li>
+          <li><span class="k">Estimated area</span><span class="v">~0.90 km²</span></li>
           <li><span class="k">Code P-code</span><span class="v">MG11103070007</span></li>
         </ul>
       </div>
       <div class="card def-encart">
         <div class="num">KML</div>
-        <h3>Fichiers &amp; cartographie</h3>
+        <h3>Files &amp; cartography</h3>
         <p>
-          Téléchargez la délimitation administrative (KML) du district.
+          Download the administrative boundary (KML) of the district.
         </p>
         <p style="margin-top: 0.8rem;">
           <a id="kmlDownload" href="#" download="district_antananarivo_renivohitra.kml" style="color: var(--accent); font-weight: 600;">
-            Télécharger le KML (GADM v4.1)
+            Download the KML (GADM v4.1)
           </a>
         </p>
       </div>
@@ -1196,82 +1194,82 @@
   <section id="remote-sensing">
     <h2>Remote Sensing</h2>
     <p class="subtitle">
-      Acquisition satellitaire et prétraitement des images de la zone d'étude.
+      Satellite acquisition and preprocessing of the study-area images.
     </p>
     <div class="grid">
       <div class="card">
         <h3>Sentinel-2 (MSI, 10 m)</h3>
         <p>
-          Images libres Copernicus : 13 bandes spectrales, revisite de 5 jours.
-          Idéal pour l'analyse de la végétation et le suivi temporel à grande
-          emprise autour des sites.
+          Free Copernicus images: 13 spectral bands, 5-day revisit.
+          Ideal for vegetation analysis and wide-extent temporal monitoring
+          around the sites.
         </p>
       </div>
       <div class="card">
-        <h3>Pléiades (0,5 – 2 m)</h3>
+        <h3>Pléiades (0.5 – 2 m)</h3>
         <p>
-          Très haute résolution spatiale (Airbus DS) : détails fins des
-          micro-reliefs — fossés, levées, enceintes — invisibles à 10 m.
+          Very high spatial resolution (Airbus DS): fine details of the
+          micro-reliefs — ditches, embankments, enclosures — invisible at 10 m.
         </p>
       </div>
       <div class="card">
-        <h3>Indices spectraux</h3>
+        <h3>Spectral indices</h3>
         <p>
-          NDVI et CTVI pour caractériser la couverture végétale : les fossés
-          comblés influencent l'humidité et la vigueur du couvert, créant
-          des anomalies détectables.
+          NDVI and CTVI to characterise the vegetation cover: the filled
+          ditches influence the moisture and vigour of the canopy, creating
+          detectable anomalies.
         </p>
       </div>
       <div class="card">
-        <h3>Composites colorés</h3>
+        <h3>Color composites</h3>
         <p>
-          Compositions colorées (vraie couleur, IR faux couleurs, bandes
-          spécifiques) pour mettre en évidence les structures au sol et
-          préparer l'analyse.
+          Color composites (true color, false-color infrared, specific
+          bands) to highlight the ground structures and
+          prepare the analysis.
         </p>
       </div>
     </div>
 
-    <h3 class="subsection-title">Les données utilisées</h3>
+    <h3 class="subsection-title">The data used</h3>
     <p class="subsection-intro">
-      Deux capteurs complémentaires sont mobilisés sur la zone d'étude :
-      Sentinel-2 pour l'information spectrale et le suivi temporel, Pléiades
-      pour la très haute résolution spatiale nécessaire à la lecture des fossés.
+      Two complementary sensors are used over the study area:
+      Sentinel-2 for spectral information and temporal monitoring, Pléiades
+      for the very high spatial resolution needed to read the ditches.
     </p>
     <div class="grid">
       <div class="card def-encart">
         <div class="num">1</div>
-        <h3>Données Sentinel-2</h3>
+        <h3>Sentinel-2 data</h3>
         <ul class="spec-list">
           <li><span class="k">Programme</span><span class="v">Copernicus (ESA)</span></li>
-          <li><span class="k">Capteur</span><span class="v">MSI (multispectral)</span></li>
-          <li><span class="k">Résolution spatiale</span><span class="v">10 / 20 / 60 m</span></li>
-          <li><span class="k">Bandes spectrales</span><span class="v">13 bandes (B1 à B12)</span></li>
-          <li><span class="k">Revisite</span><span class="v">5 jours (2 satellites)</span></li>
-          <li><span class="k">Emprise scène</span><span class="v">100 × 100 km</span></li>
-          <li><span class="k">Accès</span><span class="v">Libre — Copernicus Data Space</span></li>
+          <li><span class="k">Sensor</span><span class="v">MSI (multispectral)</span></li>
+          <li><span class="k">Spatial resolution</span><span class="v">10 / 20 / 60 m</span></li>
+          <li><span class="k">Spectral bands</span><span class="v">13 bands (B1 to B12)</span></li>
+          <li><span class="k">Revisit</span><span class="v">5 days (2 satellites)</span></li>
+          <li><span class="k">Scene footprint</span><span class="v">100 × 100 km</span></li>
+          <li><span class="k">Access</span><span class="v">Free — Copernicus Data Space</span></li>
         </ul>
         <p>
-          Utilisée pour les <strong>indices de végétation</strong> (NDVI, CTVI),
-          l'analyse multi-dates et la contextualisation de la zone autour des sites.
+          Used for the <strong>vegetation indices</strong> (NDVI, CTVI),
+          multi-date analysis and the contextualisation of the area around the sites.
         </p>
       </div>
       <div class="card def-encart">
         <div class="num">2</div>
-        <h3>Données Pléiades</h3>
+        <h3>Pléiades data</h3>
         <ul class="spec-list">
-          <li><span class="k">Opérateur</span><span class="v">Airbus Defence &amp; Space</span></li>
-          <li><span class="k">Capteur</span><span class="v">HIRI (très haute résolution)</span></li>
-          <li><span class="k">Résolution PAN</span><span class="v">0,5 m</span></li>
-          <li><span class="k">Résolution MS</span><span class="v">2 m (4 bandes)</span></li>
-          <li><span class="k">Bandes spectrales</span><span class="v">PAN + B, V, R, IR</span></li>
-          <li><span class="k">Revisite</span><span class="v">Quotidienne (à la demande)</span></li>
-          <li><span class="k">Accès</span><span class="v">Payant — commande Airbus DS</span></li>
+          <li><span class="k">Operator</span><span class="v">Airbus Defence &amp; Space</span></li>
+          <li><span class="k">Sensor</span><span class="v">HIRI (very high resolution)</span></li>
+          <li><span class="k">PAN resolution</span><span class="v">0,5 m</span></li>
+          <li><span class="k">MS resolution</span><span class="v">2 m (4 bands)</span></li>
+          <li><span class="k">Spectral bands</span><span class="v">PAN + B, V, R, IR</span></li>
+          <li><span class="k">Revisit</span><span class="v">Daily (on demand)</span></li>
+          <li><span class="k">Access</span><span class="v">Paid — Airbus DS order</span></li>
         </ul>
         <p>
-          Utilisée pour la <strong>lecture fine des micro-reliefs</strong> :
-          fossés, levées de terre et enceintes, invisibles à la résolution de
-          Sentinel-2. Base du pan-sharpening et de la détection visuelle.
+          Used for the <strong>fine reading of the micro-reliefs</strong>:
+          ditches, earth embankments and enclosures, invisible at the
+          Sentinel-2 resolution. Basis of pan-sharpening and visual detection.
         </p>
       </div>
     </div>
@@ -1281,38 +1279,38 @@
   <section id="data-analysis">
     <h2>Data Analysis</h2>
     <p class="subtitle">
-      Traitements statistiques et classifications des données image.
+      Statistical processing and classification of the image data.
     </p>
     <div class="grid">
       <div class="card">
-        <h3>Analyse en Composantes Principales (ACP)</h3>
+        <h3>Principal Component Analysis (PCA)</h3>
         <p>
-          Réduction de dimensionnalité des bandes spectrales : les premières
-          composantes concentrent l'information utile, facilitant la lecture
-          des structures (voir la couche ACP de la démo).
+          Dimensionality reduction of the spectral bands: the first
+          components concentrate the useful information, making it easier to
+          read the structures (see the PCA layer of the demo).
         </p>
       </div>
       <div class="card">
         <h3>Minimum Noise Fraction (MNF)</h3>
         <p>
-          Transformation similaire à l'ACP mais orientée bruit : elle hiérarchise
-          les composantes par qualité signal/bruit et prépare la fusion.
+          Transformation similar to PCA but noise-oriented: it ranks the
+          components by signal-to-noise quality and prepares the fusion.
         </p>
       </div>
       <div class="card">
-        <h3>Classifications non supervisées</h3>
+        <h3>Unsupervised classifications</h3>
         <p>
-          K-Means et Isocluster regroupent les pixels en classes homogènes
-          (végétation, sols nus, structures) sans échantillons d'entraînement
-          préalable.
+          K-Means and Isocluster group the pixels into homogeneous classes
+          (vegetation, bare soils, structures) without prior training
+          samples.
         </p>
       </div>
       <div class="card">
         <h3>Validation</h3>
         <p>
-          Comparaison avec les données vecteur (KML des zones de « sites à
-          fossés ») et calcul de statistiques de concordance pour évaluer la
-          détection.
+          Comparison with the vector data (KML of the "ditched
+          site" areas) and computation of agreement statistics to assess the
+          detection.
         </p>
       </div>
     </div>
@@ -1322,38 +1320,38 @@
   <section id="data-fusion">
     <h2>Data Fusion</h2>
     <p class="subtitle">
-      Combinaison multi-capteurs et multi-niveaux des résultats.
+      Multi-sensor and multi-level combination of the results.
     </p>
     <div class="grid">
       <div class="card">
-        <h3>Fusion multi-capteurs</h3>
+        <h3>Multi-sensor fusion</h3>
         <p>
-          Superposition géométrique de Sentinel-2 (spectral) et Pléiades
-          (spatial) : la finesse Pléiades localise les fossés, Sentinel-2
-          les contextualise.
+          Geometric overlay of Sentinel-2 (spectral) and Pléiades
+          (spatial): the Pléiades fineness locates the ditches, Sentinel-2
+          puts them into context.
         </p>
       </div>
       <div class="card">
         <h3>Pan-sharpening</h3>
         <p>
-          Injection de la bande panchromatique haute résolution dans les
-          composites multispectraux pour obtenir des images à la fois fines
-          et colorées.
+          Injection of the high-resolution panchromatic band into the
+          multispectral composites to obtain images that are both sharp
+          and colorful.
         </p>
       </div>
       <div class="card">
-        <h3>Fusion image / SIG</h3>
+        <h3>Image / GIS fusion</h3>
         <p>
-          Intégration des couches raster (ACP, classifications) avec les
-          données vecteur (KML, hydrographie) dans un SIG web interactif.
+          Integration of the raster layers (PCA, classifications) with the
+          vector data (KML, hydrography) in an interactive web GIS.
         </p>
       </div>
       <div class="card">
-        <h3>Fusion décisionnelle</h3>
+        <h3>Decision-level fusion</h3>
         <p>
-          Vote majoritaire entre classifications et indices pour produire la
-          carte finale des sites probables, restituée dans les sections de
-          visualisation.
+          Majority vote between the classifications and the indices to produce
+          the final map of the probable sites, displayed in the visualisation
+          sections.
         </p>
       </div>
     </div>
@@ -1361,10 +1359,10 @@
 
   <!-- ===== 1) DÉTECTION DES SITES À FOSSÉS ===== -->
   <section id="sites">
-    <h2>1) Détection des sites à fossés</h2>
+    <h2>1) Detection of ditched sites</h2>
     <p class="subtitle">
-      Zone d'étude à Madagascar. Cliquez sur les boutons pour afficher / masquer
-      (cliquable – décliquable) chaque couche d'image : Sentinel-2, Pléiades et ACP.
+      Study area in Madagascar. Click the buttons to show / hide
+      (toggle) each image layer: Sentinel-2, Pléiades and PCA.
     </p>
     <div class="ndvi-map-container">
       <div id="sitesMap"></div>
@@ -1377,13 +1375,13 @@
     <div class="roi-preview">
       <img
         id="roiPreviewImg"
-        alt="ROI — image satellite de la zone d'étude (sites à fossés, Madagascar)"
+        alt="ROI — satellite image of the study area (ditched sites, Madagascar)"
       />
       <div class="caption">
-        <h4>ROI — Sites à fossés (Madagascar)</h4>
+        <h4>ROI — Ditched sites (Madagascar)</h4>
         <p>
-          Extrait d'image de la zone d'intérêt (ROI), intégré directement dans la
-          page (base64). Il sert de couche ACP par défaut sur la carte ci-dessus.
+          Image extract of the region of interest (ROI), embedded directly in
+          the page (base64). It is used as the default PCA layer on the map above.
         </p>
       </div>
     </div>
@@ -1391,35 +1389,34 @@
 
   <!-- ===== OBJECTIFS ===== -->
   <section id="objectifs">
-    <h2>Objectifs du projet</h2>
-    <p class="subtitle">Trois axes de recherche autour de l'analyse d'images satellitaires.</p>
+    <h2>Project objectives</h2>
+    <p class="subtitle">Three research axes around satellite image analysis.</p>
     <div class="grid">
       <div class="card">
-        <h3>Acquisition & prétraitement</h3>
+        <h3>Acquisition & preprocessing</h3>
         <p>
-          Téléchargement de scènes Sentinel-2 (MSI, 10 m), corrections atmosphériques
-          et composition de mosaïques sans nuages.
+          Download of Sentinel-2 scenes (MSI, 10 m), atmospheric corrections
+          and composition of cloud-free mosaics.
         </p>
       </div>
       <div class="card">
-        <h3>Indices de végétation</h3>
+        <h3>Vegetation indices</h3>
         <p>
-          Calcul du NDVI, EVI et NDWI pour le suivi de la santé de la végétation et
-          du stress hydrique.
+          Computation of NDVI, EVI and NDWI to monitor the vegetation health and
+          water stress.
         </p>
       </div>
       <div class="card">
-        <h3>Détection des changements</h3>
+        <h3>Change detection</h3>
         <p>
-          Comparaison multi-dates pour identifier déforestation, urbanisation et
-          évolution agricole.
+          Multi-date comparison to identify deforestation, urbanisation and
+          agricultural change.
         </p>
       </div>
       <div class="card">
-        <h3>Cartographie interactive</h3>
+        <h3>Interactive mapping</h3>
         <p>
-          Publication des résultats sous forme de cartes web consultables et
-          exportables.
+          Publication of the results as viewable and exportable web maps.
         </p>
       </div>
     </div>
@@ -1505,79 +1502,79 @@
 
   <!-- ===== DONNÉES ===== -->
   <section id="donnees">
-    <h2>Données & chiffres clés</h2>
-    <p class="subtitle">Synthèse du jeu de données utilisé.</p>
+    <h2>Data & key figures</h2>
+    <p class="subtitle">Summary of the dataset used.</p>
     <div class="stats">
       <div class="stat">
         <div class="value" data-target="120">0</div>
-        <div class="label">Scènes Sentinel-2</div>
+        <div class="label">Sentinel-2 scenes</div>
       </div>
       <div class="stat">
         <div class="value" data-target="10">0</div>
-        <div class="label">Résolution (m)</div>
+        <div class="label">Resolution (m)</div>
       </div>
       <div class="stat">
         <div class="value" data-target="5">0</div>
-        <div class="label">Années couvertes</div>
+        <div class="label">Years covered</div>
       </div>
       <div class="stat">
         <div class="value" data-target="96">0</div>
-        <div class="label">% pixels valides</div>
+        <div class="label">% valid pixels</div>
       </div>
     </div>
   </section>
 
   <!-- ===== VISUALISATION NDVI (SOLUTION ULTIME) ===== -->
   <section id="visualisation">
-    <h2>2) Détection du feu par NDVI</h2>
+    <h2>2) Fire detection with NDVI</h2>
     <p class="subtitle">
-      Comparaison des indices NDVI avant et après l'incendie avec fond OpenStreetMap.
+      Comparison of the NDVI indices before and after the fire on an OpenStreetMap basemap.
     </p>
     <div class="ndvi-map-container">
       <!-- Message de chargement par défaut -->
       <div id="ndviStatus" class="ndvi-status loading">
-        Chargement des images NDVI en cours...
+        Loading NDVI images...
       </div>
       <div id="ndviMap"></div>
     </div>
     <div class="ndvi-controls">
-      <button id="ndviBeforeBtn" class="btn btn-primary">NDVI Avant</button>
-      <button id="ndviAfterBtn" class="btn btn-ghost">NDVI Après</button>
+      <button id="ndviBeforeBtn" class="btn btn-primary">NDVI Before</button>
+      <button id="ndviAfterBtn" class="btn btn-ghost">NDVI After</button>
     </div>
   </section>
 
   <!-- ===== CARTE INTERACTIVE ===== -->
   <section id="carte">
-    <h2>3) Calcul des composites colorés pour la détection du feu</h2>
-    <p class="subtitle">Zone d'étude avec couches activables.</p>
+    <h2>3) Color composite calculation for fire detection</h2>
+    <p class="subtitle">Study area with toggleable layers.</p>
     <div class="map-wrap">
       <div id="osmMap" style="height: 480px; border-radius: 10px; border: 1px solid #e2d8c3"></div>
       <div class="map-side">
-        <h3>Couches</h3>
+        <h3>Layers</h3>
         <label class="layer-item">
           <input type="checkbox" data-layer="layer-occupation" checked />
           <span class="dot" style="background: #7ec86a"></span>
-          <span class="label">Occupation du sol</span>
+          <span class="label">Land cover</span>
         </label>
         <label class="layer-item">
           <input type="checkbox" data-layer="layer-ndvi" checked />
           <span class="dot" style="background: #8ab17d"></span>
-          <span class="label">NDVI (végétation)</span>
+          <span class="label">NDVI (vegetation)</span>
         </label>
         <label class="layer-item">
           <input type="checkbox" data-layer="layer-hydro" checked />
           <span class="dot" style="background: #4a7c59"></span>
-          <span class="label">Hydrographie</span>
+          <span class="label">Hydrography</span>
         </label>
         <label class="layer-item">
           <input type="checkbox" data-layer="layer-limites" />
           <span class="dot" style="background: #33362a"></span>
-          <span class="label">Limites administratives</span>
+          <span class="label">Administrative boundaries</span>
         </label>
         <label class="layer-item">
           <input type="checkbox" data-layer="layer-feu" checked />
           <span class="dot" style="background: #ef4444"></span>
-          <span class="label">Trace du feu</span>
+          <span class="label">Fire trace</span>
         </label>
       </div>
     </div>
@@ -1585,16 +1582,16 @@
 
   <!-- ===== MODÉLISATION CA-MARKOV ===== -->
   <section id="modelisation">
-    <h2>Modélisation CA-Markov des changements futurs</h2>
-    <p class="subtitle">Projection de l'occupation du sol par automate cellulaire.</p>
+    <h2>CA-Markov modeling of future changes</h2>
+    <p class="subtitle">Land-cover projection by cellular automata.</p>
     <div class="model-wrap">
       <div id="markovMap"></div>
       <div class="model-side">
-        <h3>Part des classes à l'horizon <span id="markovYearLabel">10 ans</span></h3>
+        <h3>Share of classes at horizon <span id="markovYearLabel">10 years</span></h3>
         <div class="model-year" id="markovYear"></div>
         <div class="scenario-bar">
           <div class="bar-head">
-            <span>Végétation</span>
+            <span>Vegetation</span>
             <span id="pctVeg">–</span>
           </div>
           <div class="bar-track">
@@ -1612,7 +1609,7 @@
         </div>
         <div class="scenario-bar">
           <div class="bar-head">
-            <span>Urbain</span>
+            <span>Urban</span>
             <span id="pctUrb">–</span>
           </div>
           <div class="bar-track">
@@ -1621,7 +1618,7 @@
         </div>
         <div class="scenario-bar">
           <div class="bar-head">
-            <span>Eau</span>
+            <span>Water</span>
             <span id="pctEau">–</span>
           </div>
           <div class="bar-track">
@@ -1631,41 +1628,41 @@
       </div>
     </div>
     <div class="timeline">
-      <select id="markovSelect" aria-label="Sélection de l'horizon">
-        <option value="10">Projection: +10 ans (2036)</option>
-        <option value="20">Projection: +20 ans (2046)</option>
-        <option value="30">Projection: +30 ans (2056)</option>
-        <option value="40">Projection: +40 ans (2066)</option>
-        <option value="60">Projection: +60 ans (2086)</option>
-        <option value="100">Projection: +100 ans (2126)</option>
+      <select id="markovSelect" aria-label="Horizon selection">
+        <option value="10">Projection: +10 years (2036)</option>
+        <option value="20">Projection: +20 years (2046)</option>
+        <option value="30">Projection: +30 years (2056)</option>
+        <option value="40">Projection: +40 years (2066)</option>
+        <option value="60">Projection: +60 years (2086)</option>
+        <option value="100">Projection: +100 years (2126)</option>
       </select>
-      <button class="play" id="markovPlay">Lecture</button>
+      <button class="play" id="markovPlay">Play</button>
       <input type="range" id="markovSlider" min="0" max="5" step="1" value="0" />
       <div class="years">
-        <button data-years="10">10 ans</button>
-        <button data-years="20">20 ans</button>
-        <button data-years="30">30 ans</button>
-        <button data-years="40">40 ans</button>
-        <button data-years="60">60 ans</button>
-        <button data-years="100">100 ans</button>
+        <button data-years="10">10 years</button>
+        <button data-years="20">20 years</button>
+        <button data-years="30">30 years</button>
+        <button data-years="40">40 years</button>
+        <button data-years="60">60 years</button>
+        <button data-years="100">100 years</button>
       </div>
     </div>
   </section>
 
   <!-- ===== TIMELAPSE ===== -->
   <section id="timelapse">
-    <h2>Timelapse des projections CA-Markov</h2>
-    <p class="subtitle">Défilement animé des cartes projetées.</p>
+    <h2>Timelapse of the CA-Markov projections</h2>
+    <p class="subtitle">Animated playback of the projected maps.</p>
     <div class="timelapse-panel">
       <div class="tl-frame" id="tlFrame">
-        <div class="tl-badge" id="tlBadge">+10 ans (2036)</div>
+        <div class="tl-badge" id="tlBadge">+10 years (2036)</div>
         <div class="tl-progress" id="tlProgress"></div>
         <div id="tlMap"></div>
       </div>
       <div class="tl-controls">
-        <button id="tlPrev">Précédent</button>
-        <button id="tlPlayPause" class="play">Lecture</button>
-        <button id="tlNext">Suivant</button>
+        <button id="tlPrev">Previous</button>
+        <button id="tlPlayPause" class="play">Play</button>
+        <button id="tlNext">Next</button>
       </div>
     </div>
   </section>
@@ -1673,22 +1670,22 @@
   <!-- ===== CONTACT ===== -->
   <section id="contact">
     <h2>Contact</h2>
-    <p class="subtitle">Une question sur le projet ?</p>
+    <p class="subtitle">A question about the project?</p>
     <form id="contactForm">
       <div>
-        <label for="name">Nom</label>
-        <input id="name" type="text" required placeholder="Votre nom" />
+        <label for="name">Name</label>
+        <input id="name" type="text" required placeholder="Your name" />
       </div>
       <div>
         <label for="email">Email</label>
-        <input id="email" type="email" required placeholder="vous@exemple.fr" />
+        <input id="email" type="email" required placeholder="you@example.com" />
       </div>
       <div>
         <label for="message">Message</label>
-        <textarea id="message" rows="4" required placeholder="Votre message…"></textarea>
+        <textarea id="message" rows="4" required placeholder="Your message…"></textarea>
       </div>
-      <button type="submit">Envoyer</button>
-      <p class="form-msg" id="formMsg">Merci ! Votre message a bien été pris en compte.</p>
+      <button type="submit">Send</button>
+      <p class="form-msg" id="formMsg">Thank you! Your message has been taken into account.</p>
     </form>
   </section>
 
@@ -1780,14 +1777,14 @@
     const DISTRICT_KML = `<?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2">
   <Document>
-    <name>District d'Antananarivo Renivohitra (Analamanga, Madagascar)</name>
+    <name>District of Antananarivo Renivohitra (Analamanga, Madagascar)</name>
     <Style id="styleDistrict">
       <LineStyle><color>ff2a7c4a</color><width>3</width></LineStyle>
       <PolyStyle><color>332a7c4a</color></PolyStyle>
     </Style>
     <Placemark>
       <name>District Antananarivo Renivohitra</name>
-      <description>Délimitation administrative du district (source : GADM v4.1). Contient la zone d'étude d'Ankadivory (-18.839199, 47.493650).</description>
+      <description>Administrative boundary of the district (source: GADM v4.1). Contains the Ankadivory study area (-18.839199, 47.493650).</description>
       <styleUrl>#styleDistrict</styleUrl>
       <MultiGeometry>
         <Polygon>
@@ -1827,15 +1824,15 @@
             const shpLayer = L.geoJSON(geojson, {
               style: { color: "#b08968", weight: 2.5, fillColor: "#b08968", fillOpacity: 0.15 },
               onEachFeature: (feature, layer) =>
-                layer.bindPopup("<strong>Zone du site — Ankadivory</strong><br>Shapefile : Ankadivory.shp")
+                layer.bindPopup("<strong>Site area — Ankadivory</strong><br>Shapefile: Ankadivory.shp")
             }).addTo(zoneKmlMap);
             zoneKmlMap.fitBounds(shpLayer.getBounds(), { padding: [24, 24] });
           })
           .catch((err) => {
-            console.warn("Shapefile Ankadivory non chargé :", err);
+            console.warn("Ankadivory shapefile failed to load:", err);
             L.popup({ maxWidth: 320 })
               .setLatLng(sitesCenter)
-              .setContent("<strong>Shapefile Ankadivory.shp introuvable</strong><br><small>Vérifiez que le fichier est bien présent à la racine du dépôt GitHub (avec .dbf, .prj, .cpg).</small>")
+              .setContent("<strong>Ankadivory.shp shapefile not found</strong><br><small>Check that the file is present at the root of the GitHub repository (with .dbf, .prj, .cpg).</small>")
               .openOn(zoneKmlMap);
           });
       }
@@ -1863,10 +1860,10 @@
       features: [{
         type: "Feature",
         properties: {
-          name: "Trace du feu — Gironde 2026",
+          name: "Fire trace — Gironde 2026",
           date: "2026-07-14",
           surface_ha: 385,
-          cause: "Incendie simulé"
+          cause: "Simulated fire"
         },
         geometry: {
           type: "Polygon",
@@ -1880,13 +1877,13 @@
         fetch(url, { method: 'HEAD' })
           .then((response) => {
             if (response.ok) resolve(L.imageOverlay(url, bounds, options));
-            else reject(new Error(`Image introuvable: ${url} (HTTP ${response.status})`));
+            else reject(new Error(`Image not found: ${url} (HTTP ${response.status})`));
           })
           .catch(() => {
             const testImg = new Image();
             testImg.crossOrigin = "anonymous";
             testImg.onload = () => resolve(L.imageOverlay(url, bounds, options));
-            testImg.onerror = () => reject(new Error(`Impossible de charger l'image: ${url}`));
+            testImg.onerror = () => reject(new Error(`Failed to load image: ${url}`));
             testImg.src = url;
           });
       });
@@ -1925,10 +1922,10 @@
         weight: 2,
         fill: false,
         dashArray: "6 4"
-      }).addTo(sitesMap).bindPopup("Emprise de la ROI — sites à fossés");
+      }).addTo(sitesMap).bindPopup("ROI extent — ditched sites");
 
       L.marker(sitesCenter).addTo(sitesMap)
-        .bindPopup("<strong>Site à fossés — Ankadivory</strong><br>Antananarivo, Madagascar");
+        .bindPopup("<strong>Ditched site — Ankadivory</strong><br>Antananarivo, Madagascar");
 
       // Ajoute une couche (cliquage) — sans basculer l'état du bouton
       function addSiteLayer(key) {
@@ -1949,14 +1946,14 @@
               layer.addTo(sitesMap);
             })
             .catch((err) => {
-              console.error(`Erreur couche ${def.label}:`, err);
+              console.error(`Layer error ${def.label}:`, err);
               btn.classList.remove("active");
               btn.setAttribute("aria-pressed", "false");
               L.popup({ maxWidth: 320 })
                 .setLatLng(sitesCenter)
                 .setContent(
-                  `<strong>Image ${def.label} introuvable</strong><br>` +
-                  `<small>Vérifiez l'URL de l'image dans le code.</small>`
+                  `<strong>Image ${def.label} not found</strong><br>` +
+                  `<small>Check the image URL in the code.</small>`
                 )
                 .openOn(sitesMap);
             })
@@ -1995,7 +1992,7 @@
       });
     } else {
       document.getElementById("sitesMap").innerHTML =
-        '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#8b8266; font-size:0.9rem; padding:1.5rem;">Leaflet non chargé. La carte ne peut pas s\'afficher.</div>';
+        '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#8b8266; font-size:0.9rem; padding:1.5rem;">Leaflet not loaded. The map cannot be displayed.</div>';
     }
 
     // =============================================
@@ -2024,7 +2021,7 @@
 
       const statusElement = document.getElementById("ndviStatus");
       statusElement.classList.add("loading");
-      statusElement.textContent = "Chargement des images NDVI...";
+      statusElement.textContent = "Loading NDVI images...";
 
       Promise.all([
         loadImageWithFallback(beforeImageUrl, girondeBounds, {
@@ -2060,23 +2057,23 @@
           });
         })
         .catch((error) => {
-          console.error("Erreur NDVI:", error);
+          console.error("NDVI error:", error);
           statusElement.classList.remove("loading");
           statusElement.classList.add("error");
           statusElement.innerHTML = `
-            <strong>Erreur de chargement des images NDVI</strong><br>
-            <small>Vérifiez que :</small><br>
+            <strong>Error loading the NDVI images</strong><br>
+            <small>Please check that:</small><br>
             <ol style="text-align: left; margin: 0.5rem 0;">
-              <li>Les images existent sur GitHub</li>
-              <li>Les URLs sont correctes (majuscules/minuscules)</li>
-              <li>Le dépôt est public</li>
+              <li>The images exist on GitHub</li>
+              <li>The URLs are correct (case-sensitive)</li>
+              <li>The repository is public</li>
             </ol>
-            <small>URL testée : ${beforeImageUrl}</small>
+            <small>Tested URL: ${beforeImageUrl}</small>
           `;
         });
     } else {
       document.getElementById("ndviMap").innerHTML =
-        '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#8b8266; font-size:0.9rem; padding:1.5rem;">Leaflet non chargé. La carte ne peut pas s\'afficher.</div>';
+        '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#8b8266; font-size:0.9rem; padding:1.5rem;">Leaflet not loaded. The map cannot be displayed.</div>';
     }
 
     // =============================================
@@ -2096,7 +2093,7 @@
         features: [
           {
             type: "Feature",
-            properties: { name: "Zone agricole", type: "Agriculture" },
+            properties: { name: "Agricultural zone", type: "Agriculture" },
             geometry: {
               type: "Polygon",
               coordinates: [[[2.30, 48.87], [2.40, 48.87], [2.40, 48.83], [2.30, 48.83], [2.30, 48.87]]]
@@ -2104,7 +2101,7 @@
           },
           {
             type: "Feature",
-            properties: { name: "Zone urbaine", type: "Urbain" },
+            properties: { name: "Urban zone", type: "Urban" },
             geometry: {
               type: "Polygon",
               coordinates: [[[2.32, 48.86], [2.37, 48.86], [2.37, 48.84], [2.32, 48.84], [2.32, 48.86]]]
@@ -2116,7 +2113,7 @@
           color: "#4a7c59",
           weight: 2,
           fillOpacity: 0.25,
-          fillColor: { Agriculture: "#f4c542", Urbain: "#55616f" }[f.properties.type]
+          fillColor: { Agriculture: "#f4c542", Urban: "#55616f" }[f.properties.type]
         }),
         onEachFeature: (f, layer) => layer.bindPopup(`<strong>${f.properties.name}</strong><br>${f.properties.type}`)
       }).addTo(osmMap);
@@ -2125,7 +2122,7 @@
         color: "#4a7c59",
         weight: 4,
         opacity: 0.8
-      }).bindPopup("Cours d'eau principal");
+      }).bindPopup("Main watercourse");
 
       const feuLayer = L.geoJSON(FIRE_GEOJSON, {
         style: {
@@ -2137,7 +2134,7 @@
         },
         onEachFeature: (f, layer) => layer.bindPopup(
           `<strong>${f.properties.name}</strong><br>` +
-          `Date : ${f.properties.date}<br>Surface : ${f.properties.surface_ha} ha<br>` +
+          `Date: ${f.properties.date}<br>Area: ${f.properties.surface_ha} ha<br>` +
           `<em>${f.properties.cause}</em>`
         )
       }).addTo(osmMap);
@@ -2178,7 +2175,7 @@
       { coords: [[2.30, 48.82], [2.42, 48.82], [2.42, 48.77], [2.30, 48.77]], from: "agri", to: "urb", switchYear: 20 }
     ];
     const CLASS_COLORS = { veg: "#1f8a4c", agri: "#f4c542", urb: "#55616f", eau: "#1e5aa8" };
-    const CLASS_NAMES = { veg: "Végétation", agri: "Agriculture", urb: "Urbain", eau: "Eau" };
+    const CLASS_NAMES = { veg: "Vegetation", agri: "Agriculture", urb: "Urban", eau: "Water" };
 
     let markovMap = null, markovLayers = {}, playTimer = null;
     const markovSlider = document.getElementById("markovSlider");
@@ -2194,7 +2191,7 @@
       const feuMarkovLayer = L.geoJSON(FIRE_GEOJSON, {
         style: { color: "#ef4444", weight: 3, fillOpacity: 0.35, fillColor: "#ef4444", dashArray: "6 4" },
         onEachFeature: (f, layer) => layer.bindPopup(
-          `<strong>${f.properties.name}</strong><br>Surface : ${f.properties.surface_ha} ha`
+          `<strong>${f.properties.name}</strong><br>Area: ${f.properties.surface_ha} ha`
         )
       }).addTo(markovMap);
 
@@ -2208,7 +2205,7 @@
                 weight: 1.5,
                 fillColor: CLASS_COLORS[cls],
                 fillOpacity: 0.65
-              }).bindPopup(`<strong>${CLASS_NAMES[cls]}</strong><br>Horizon : +${years} ans`);
+              }).bindPopup(`<strong>${CLASS_NAMES[cls]}</strong><br>Horizon: +${years} years`);
             })
           );
         }
@@ -2219,8 +2216,8 @@
         Object.values(markovLayers).forEach(l => markovMap.removeLayer(l));
         getLayer(years).addTo(markovMap);
         const s = MARKOV_STATS[years];
-        document.getElementById("markovYear").textContent = `Année : ${2026 + years}`;
-        document.getElementById("markovYearLabel").textContent = `+${years} ans`;
+        document.getElementById("markovYear").textContent = `Year: ${2026 + years}`;
+        document.getElementById("markovYearLabel").textContent = `+${years} years`;
         ["Veg", "Agri", "Urb", "Eau"].forEach(key => {
           document.getElementById(`pct${key}`).textContent = s[key.toLowerCase()] + " %";
           document.getElementById(`bar${key}`).style.width = s[key.toLowerCase()] + "%";
@@ -2242,7 +2239,7 @@
         if (playTimer) {
           clearInterval(playTimer);
           playTimer = null;
-          markovPlay.textContent = "Lecture";
+          markovPlay.textContent = "Play";
           return;
         }
         markovPlay.textContent = "Pause";
