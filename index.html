@@ -288,18 +288,6 @@
       line-height: 1;
       user-select: none;
     }
-    .geom-list {
-      margin: 0.4rem 0 0.8rem;
-      padding-left: 1.1rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .geom-list li {
-      margin-bottom: 0.45rem;
-    }
-    .geom-list strong {
-      color: var(--text);
-    }
 
     /* ===== Encarts données (Remote Sensing) ===== */
     .spec-list {
@@ -960,6 +948,7 @@
       <div class="logo">Geo<span>Sense</span></div>
       <button class="burger" id="burger" aria-label="Menu">☰</button>
       <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">Accueil</a></li>
         <li><a href="#introduction">Introduction</a></li>
         <li><a href="#sites">Sites à fossés</a></li>
         <li><a href="#objectifs">Objectifs</a></li>
@@ -973,6 +962,19 @@
       </ul>
     </nav>
   </header>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <h1>Observation de la Terre par <span>Télédétection</span></h1>
+    <p>
+      Analyse multi-temporelle de l'occupation du sol à partir d'images
+      satellitaires Sentinel-2 : suivi de la végétation, détection des changements
+      et cartographie interactive.
+    </p>
+    <a href="#sites" class="btn btn-primary">Explorer la démo</a>
+    <a href="#donnees" class="btn btn-ghost">Voir les données</a>
+  </section>
+
 
   <!-- ===== INTRODUCTION ===== -->
   <section id="introduction">
@@ -1033,7 +1035,7 @@
     <div class="grid">
       <div class="card def-encart">
         <div class="num">1</div>
-        <div class="icon">🛳️</div>
+        <div class="icon">🕳️</div>
         <h3>Structure défensive</h3>
         <p>
           Une colline ceinturée de <strong>fossés concentriques</strong> (3 à
@@ -1061,104 +1063,6 @@
           résolution), anomalies d'<strong>humidité et de végétation</strong>
           dans les fossés comblés, motifs circulaires détectables par ACP et
           classifications.
-        </p>
-      </div>
-    </div>
-
-    <h3 class="subsection-title">Définition géomorphologique des « sites à fossés »</h3>
-    <p class="subsection-intro">
-      L'analyse géomorphologique distingue deux grands types de sites, que le
-      projet cherchera à discriminer par télédétection, ainsi que des régularités
-      géo-anthropologiques d'orientation.
-    </p>
-    <div class="grid">
-      <div class="card def-encart">
-        <div class="num">1</div>
-        <div class="icon">🏞️</div>
-        <h3>Type 1 — Sites familiaux des plaines</h3>
-        <ul class="geom-list">
-          <li><strong>Géomorphologie :</strong> replats sur les zones de plaines
-          (sites familiaux issus de modèles d'habitats néolithiques) ; sites
-          identifiés datant du 12ᵉ–13ᵉ siècles.</li>
-          <li><strong>Géo-visualisation à 360°</strong>, accès à proximité
-          immédiate des cultures sèches et ensuite des rizières.</li>
-          <li><strong>Présence de sources d'eaux</strong> (non systématique).</li>
-        </ul>
-      </div>
-      <div class="card def-encart">
-        <div class="num">2</div>
-        <div class="icon">⛰️</div>
-        <h3>Type 2 — Sites « seigneuriaux » des points hauts</h3>
-        <ul class="geom-list">
-          <li><strong>Géomorphologie :</strong> replats sur points-hauts
-          (sites dits « seigneuriaux »).</li>
-          <li><strong>Géo-visualisation à 360°</strong> permettant le contrôle
-          visuel d'une à trois vallées rizicoles.</li>
-          <li><strong>Présence de sources d'eaux</strong> alimentant les zones
-          rizicoles localisées dans la ou les vallées rizicoles, voire des lacs
-          artificiels entre deux séries de fossés.</li>
-        </ul>
-      </div>
-      <div class="card def-encart">
-        <div class="num">3</div>
-        <div class="icon">🧭</div>
-        <h3>Géo-anthropologie</h3>
-        <ul class="geom-list">
-          <li><strong>Accès et tombes :</strong> direction Est–Ouest
-          (vers l'ouest).</li>
-          <li><strong>Orientation des sites :</strong> Sud–Nord, la circularité
-          et l'orientation suivant l'orientation topographique nord-sud des
-          collines et montagnes.</li>
-        </ul>
-      </div>
-    </div>
-
-    <h3 class="subsection-title">Structure territoriale d'un « site à fossés »</h3>
-    <p class="subsection-intro">
-      D'après <strong>Sébastien Gadal et Jean-Aimé Rakotoarisoa</strong>
-      (juillet 2024, Antananarivo, Madagascar), la structure spatiale type
-      comprend quatre unités géographiques et paysagères :
-    </p>
-    <div class="grid">
-      <div class="card def-encart">
-        <div class="num">S1</div>
-        <div class="icon">🏘️</div>
-        <h3>S1 — Replat haut</h3>
-        <ul class="geom-list">
-          <li>Lieu où des <strong>sources d'eaux</strong> peuvent être localisées.</li>
-          <li>Présence de <strong>tombes</strong>, de <strong>parc à zébu</strong>,
-          de <strong>parcelles agricoles</strong>, de <strong>silos</strong> et
-          de <strong>Kanja</strong> (agora).</li>
-          <li><strong>Visualisation à 360°</strong> sur la ou les vallées agricoles.</li>
-          <li>Localisation des <strong>lieux d'habitats</strong> formant un village.</li>
-        </ul>
-      </div>
-      <div class="card def-encart">
-        <div class="num">S2</div>
-        <div class="icon">🪨</div>
-        <h3>S2 — Zone des monolithes</h3>
-        <p>
-          Zone où parfois des <strong>stèles de pierre verticales</strong>
-          (monolithes) peuvent être présentes, zone de peuplement des
-          populations « dominées ».
-        </p>
-      </div>
-      <div class="card def-encart">
-        <div class="num">S3</div>
-        <div class="icon">🌱</div>
-        <h3>S3 — Cultures sèches</h3>
-        <p>
-          Zone de <strong>culture sèche</strong> et/ou <strong>semi-irriguée</strong> :
-          manioc, riz pluvial.
-        </p>
-      </div>
-      <div class="card def-encart">
-        <div class="num">S4</div>
-        <div class="icon">💧</div>
-        <h3>S4 — Tara (rizières irriguées)</h3>
-        <p>
-          <strong>Tara</strong>, zones de <strong>riziculture irriguée</strong>,
-          espaces inondés / d'inondations.
         </p>
       </div>
     </div>
@@ -1317,7 +1221,7 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">🔍</div>
+        <div class="icon">🔎</div>
         <h3>Pan-sharpening</h3>
         <p>
           Injection de la bande panchromatique haute résolution dans les
@@ -1425,7 +1329,7 @@
           <h3>Data</h3>
           <p>Satellite images: Landsat 8-9 OLI-TIRS / Pléaides HIRI</p>
           <span class="tools">Source: Earth Explorer (USGS) / Airbus Defence and Space (DS) </span>
-          <p> Vector data : KML file of the zone of the "site à fossées"</p>
+          <p> Vector data : KML file of the zone of the "site à fossés"</p>
         </div>
       </div>
       <div class="arrow">▼</div>
