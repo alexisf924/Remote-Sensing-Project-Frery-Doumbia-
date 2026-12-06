@@ -289,6 +289,20 @@
       user-select: none;
     }
 
+    /* ===== Listes des encarts géomorphologie / territoire ===== */
+    .geom-list {
+      margin: 0.4rem 0 0.8rem;
+      padding-left: 1.1rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .geom-list li {
+      margin-bottom: 0.45rem;
+    }
+    .geom-list strong {
+      color: var(--text);
+    }
+
     /* ===== Encarts données (Remote Sensing) ===== */
     .spec-list {
       list-style: none;
@@ -948,7 +962,6 @@
       <div class="logo">Geo<span>Sense</span></div>
       <button class="burger" id="burger" aria-label="Menu">☰</button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#hero">Accueil</a></li>
         <li><a href="#introduction">Introduction</a></li>
         <li><a href="#sites">Sites à fossés</a></li>
         <li><a href="#objectifs">Objectifs</a></li>
@@ -963,18 +976,6 @@
     </nav>
   </header>
 
-  <!-- ===== HERO ===== -->
-  <section id="hero">
-    <h1>Observation de la Terre par <span>Télédétection</span></h1>
-    <p>
-      Analyse multi-temporelle de l'occupation du sol à partir d'images
-      satellitaires Sentinel-2 : suivi de la végétation, détection des changements
-      et cartographie interactive.
-    </p>
-    <a href="#sites" class="btn btn-primary">Explorer la démo</a>
-    <a href="#donnees" class="btn btn-ghost">Voir les données</a>
-  </section>
-
 
   <!-- ===== INTRODUCTION ===== -->
   <section id="introduction">
@@ -984,7 +985,6 @@
     </p>
     <div class="grid">
       <div class="card">
-        <div class="icon">🏛️</div>
         <h3>Contexte</h3>
         <p>
           Les « sites à fossés » de Madagascar sont des habitats fortifiés
@@ -995,7 +995,6 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">❓</div>
         <h3>Problématique</h3>
         <p>
           Comment détecter, caractériser et cartographier ces structures
@@ -1005,7 +1004,6 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">🎯</div>
         <h3>Objectifs</h3>
         <p>
           (1) Acquérir et prétraiter des images Sentinel-2 et Pléiades ;
@@ -1015,7 +1013,6 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">🧭</div>
         <h3>Démarche</h3>
         <p>
           Le projet suit quatre volets complémentaires — Remote Sensing,
@@ -1035,7 +1032,6 @@
     <div class="grid">
       <div class="card def-encart">
         <div class="num">1</div>
-        <div class="icon">🕳️</div>
         <h3>Structure défensive</h3>
         <p>
           Une colline ceinturée de <strong>fossés concentriques</strong> (3 à
@@ -1046,7 +1042,6 @@
       </div>
       <div class="card def-encart">
         <div class="num">2</div>
-        <div class="icon">⛰️</div>
         <h3>Implantation géographique</h3>
         <p>
           Position <strong>dominante sur les hauteurs</strong> des Hautes
@@ -1056,7 +1051,6 @@
       </div>
       <div class="card def-encart">
         <div class="num">3</div>
-        <div class="icon">📡</div>
         <h3>Signature en télédétection</h3>
         <p>
           Micro-relief concentrique (ombres des fossés en imagerie très haute
@@ -1066,6 +1060,115 @@
         </p>
       </div>
     </div>
+
+    <h3 class="subsection-title">Définition géomorphologique des « sites à fossés »</h3>
+    <p class="subsection-intro">
+      L'analyse géomorphologique distingue deux grands types de sites, que le
+      projet cherchera à discriminer par télédétection, ainsi que des régularités
+      géo-anthropologiques d'orientation.
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>Type 1 — Sites familiaux des plaines</h3>
+        <ul class="geom-list">
+          <li><strong>Géomorphologie :</strong> replats sur les zones de plaines
+          (sites familiaux issus de modèles d'habitats néolithiques) ; sites
+          identifiés datant du 12ᵉ–13ᵉ siècles.</li>
+          <li><strong>Géo-visualisation à 360°</strong>, accès à proximité
+          immédiate des cultures sèches et ensuite des rizières.</li>
+          <li><strong>Présence de sources d'eaux</strong> (non systématique).</li>
+        </ul>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>Type 2 — Sites « seigneuriaux » des points hauts</h3>
+        <ul class="geom-list">
+          <li><strong>Géomorphologie :</strong> replats sur points-hauts
+          (sites dits « seigneuriaux »).</li>
+          <li><strong>Géo-visualisation à 360°</strong> permettant le contrôle
+          visuel d'une à trois vallées rizicoles.</li>
+          <li><strong>Présence de sources d'eaux</strong> alimentant les zones
+          rizicoles localisées dans la ou les vallées rizicoles, voire des lacs
+          artificiels entre deux séries de fossés.</li>
+        </ul>
+      </div>
+      <div class="card def-encart">
+        <div class="num">3</div>
+        <h3>Géo-anthropologie</h3>
+        <ul class="geom-list">
+          <li><strong>Accès et tombes :</strong> direction Est–Ouest
+          (vers l'ouest).</li>
+          <li><strong>Orientation des sites :</strong> Sud–Nord, la circularité
+          et l'orientation suivant l'orientation topographique nord-sud des
+          collines et montagnes.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Structure territoriale d'un « site à fossés »</h3>
+    <p class="subsection-intro">
+      D'après <strong>Sébastien Gadal et Jean-Aimé Rakotoarisoa</strong>
+      (juillet 2024, Antananarivo, Madagascar), la structure spatiale type
+      comprend quatre unités géographiques et paysagères :
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">S1</div>
+        <h3>S1 — Replat haut</h3>
+        <ul class="geom-list">
+          <li>Lieu où des <strong>sources d'eaux</strong> peuvent être localisées.</li>
+          <li>Présence de <strong>tombes</strong>, de <strong>parc à zébu</strong>,
+          de <strong>parcelles agricoles</strong>, de <strong>silos</strong> et
+          de <strong>Kanja</strong> (agora).</li>
+          <li><strong>Visualisation à 360°</strong> sur la ou les vallées agricoles.</li>
+          <li>Localisation des <strong>lieux d'habitats</strong> formant un village.</li>
+        </ul>
+      </div>
+      <div class="card def-encart">
+        <div class="num">S2</div>
+        <h3>S2 — Zone des monolithes</h3>
+        <p>
+          Zone où parfois des <strong>stèles de pierre verticales</strong>
+          (monolithes) peuvent être présentes, zone de peuplement des
+          populations « dominées ».
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">S3</div>
+        <h3>S3 — Cultures sèches</h3>
+        <p>
+          Zone de <strong>culture sèche</strong> et/ou <strong>semi-irriguée</strong> :
+          manioc, riz pluvial.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">S4</div>
+        <h3>S4 — Tara (rizières irriguées)</h3>
+        <p>
+          <strong>Tara</strong>, zones de <strong>riziculture irriguée</strong>,
+          espaces inondés / d'inondations.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Zone de présence du site : Ankadivory</h3>
+    <p class="subsection-intro">
+      La zone de présence du site se situe à <strong>Ankadivory</strong>,
+      dans les Hautes Terres centrales de Madagascar (Antananarivo), aux
+      coordonnées <strong>-18.839199, 47.493650</strong> (district d'Antananarivo
+      Renivohitra, région Analamanga). La carte ci-dessous montre la
+      délimitation administrative du district, issue du fichier KML, ainsi
+      que la localisation du site.
+    </p>
+    <div class="ndvi-map-container">
+      <div id="zoneKmlMap" style="height: 440px; border-radius: 10px;"></div>
+    </div>
+    <p class="subsection-intro" style="margin-top: 0.8rem;">
+      Télécharger la délimitation administrative :
+      <a id="kmlDownload" href="#" download="district_antananarivo_renivohitra.kml">district_antananarivo_renivohitra.kml</a>
+      (source : GADM v4.1).
+    </p>
   </section>
 
   <!-- ===== REMOTE SENSING ===== -->
@@ -1076,7 +1179,6 @@
     </p>
     <div class="grid">
       <div class="card">
-        <div class="icon">🛰️</div>
         <h3>Sentinel-2 (MSI, 10 m)</h3>
         <p>
           Images libres Copernicus : 13 bandes spectrales, revisite de 5 jours.
@@ -1085,7 +1187,6 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">🛩️</div>
         <h3>Pléiades (0,5 – 2 m)</h3>
         <p>
           Très haute résolution spatiale (Airbus DS) : détails fins des
@@ -1093,7 +1194,6 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">🌿</div>
         <h3>Indices spectraux</h3>
         <p>
           NDVI et CTVI pour caractériser la couverture végétale : les fossés
@@ -1102,7 +1202,6 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">🎨</div>
         <h3>Composites colorés</h3>
         <p>
           Compositions colorées (vraie couleur, IR faux couleurs, bandes
@@ -1121,7 +1220,6 @@
     <div class="grid">
       <div class="card def-encart">
         <div class="num">1</div>
-        <div class="icon">🛰️</div>
         <h3>Données Sentinel-2</h3>
         <ul class="spec-list">
           <li><span class="k">Programme</span><span class="v">Copernicus (ESA)</span></li>
@@ -1139,7 +1237,6 @@
       </div>
       <div class="card def-encart">
         <div class="num">2</div>
-        <div class="icon">🛩️</div>
         <h3>Données Pléiades</h3>
         <ul class="spec-list">
           <li><span class="k">Opérateur</span><span class="v">Airbus Defence &amp; Space</span></li>
@@ -1167,7 +1264,6 @@
     </p>
     <div class="grid">
       <div class="card">
-        <div class="icon">📊</div>
         <h3>Analyse en Composantes Principales (ACP)</h3>
         <p>
           Réduction de dimensionnalité des bandes spectrales : les premières
@@ -1176,7 +1272,6 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">🔊</div>
         <h3>Minimum Noise Fraction (MNF)</h3>
         <p>
           Transformation similaire à l'ACP mais orientée bruit : elle hiérarchise
@@ -1184,7 +1279,6 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">🧩</div>
         <h3>Classifications non supervisées</h3>
         <p>
           K-Means et Isocluster regroupent les pixels en classes homogènes
@@ -1193,7 +1287,6 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">✅</div>
         <h3>Validation</h3>
         <p>
           Comparaison avec les données vecteur (KML des zones de « sites à
@@ -1212,7 +1305,6 @@
     </p>
     <div class="grid">
       <div class="card">
-        <div class="icon">🔗</div>
         <h3>Fusion multi-capteurs</h3>
         <p>
           Superposition géométrique de Sentinel-2 (spectral) et Pléiades
@@ -1221,7 +1313,6 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">🔎</div>
         <h3>Pan-sharpening</h3>
         <p>
           Injection de la bande panchromatique haute résolution dans les
@@ -1230,7 +1321,6 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">🗂️</div>
         <h3>Fusion image / SIG</h3>
         <p>
           Intégration des couches raster (ACP, classifications) avec les
@@ -1238,7 +1328,6 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">🗳️</div>
         <h3>Fusion décisionnelle</h3>
         <p>
           Vote majoritaire entre classifications et indices pour produire la
@@ -1260,9 +1349,9 @@
       <div id="sitesMap"></div>
     </div>
     <div class="ndvi-controls">
-      <button id="btnSentinel2" class="layer-toggle active" aria-pressed="true">🛰️ Sentinel-2</button>
-      <button id="btnPleiades" class="layer-toggle" aria-pressed="false">🛩️ Pléiades</button>
-      <button id="btnACP" class="layer-toggle active" aria-pressed="true">📊 ACP</button>
+      <button id="btnSentinel2" class="layer-toggle active" aria-pressed="true">Sentinel-2</button>
+      <button id="btnPleiades" class="layer-toggle" aria-pressed="false">Pléiades</button>
+      <button id="btnACP" class="layer-toggle active" aria-pressed="true">ACP</button>
     </div>
     <div class="roi-preview">
       <img
@@ -1285,7 +1374,6 @@
     <p class="subtitle">Trois axes de recherche autour de l'analyse d'images satellitaires.</p>
     <div class="grid">
       <div class="card">
-        <div class="icon">🛰️</div>
         <h3>Acquisition & prétraitement</h3>
         <p>
           Téléchargement de scènes Sentinel-2 (MSI, 10 m), corrections atmosphériques
@@ -1293,7 +1381,6 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">🌿</div>
         <h3>Indices de végétation</h3>
         <p>
           Calcul du NDVI, EVI et NDWI pour le suivi de la santé de la végétation et
@@ -1301,7 +1388,6 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">📊</div>
         <h3>Détection des changements</h3>
         <p>
           Comparaison multi-dates pour identifier déforestation, urbanisation et
@@ -1309,7 +1395,6 @@
         </p>
       </div>
       <div class="card">
-        <div class="icon">🗺️</div>
         <h3>Cartographie interactive</h3>
         <p>
           Publication des résultats sous forme de cartes web consultables et
@@ -1430,7 +1515,7 @@
     <div class="ndvi-map-container">
       <!-- Message de chargement par défaut -->
       <div id="ndviStatus" class="ndvi-status loading">
-        ⏳ Chargement des images NDVI en cours...
+        Chargement des images NDVI en cours...
       </div>
       <div id="ndviMap"></div>
     </div>
@@ -1488,7 +1573,7 @@
         <div class="model-year" id="markovYear"></div>
         <div class="scenario-bar">
           <div class="bar-head">
-            <span>🟩 Végétation</span>
+            <span>Végétation</span>
             <span id="pctVeg">–</span>
           </div>
           <div class="bar-track">
@@ -1497,7 +1582,7 @@
         </div>
         <div class="scenario-bar">
           <div class="bar-head">
-            <span>🟨 Agriculture</span>
+            <span>Agriculture</span>
             <span id="pctAgri">–</span>
           </div>
           <div class="bar-track">
@@ -1506,7 +1591,7 @@
         </div>
         <div class="scenario-bar">
           <div class="bar-head">
-            <span>🟥 Urbain</span>
+            <span>Urbain</span>
             <span id="pctUrb">–</span>
           </div>
           <div class="bar-track">
@@ -1515,7 +1600,7 @@
         </div>
         <div class="scenario-bar">
           <div class="bar-head">
-            <span>🟦 Eau</span>
+            <span>Eau</span>
             <span id="pctEau">–</span>
           </div>
           <div class="bar-track">
@@ -1533,7 +1618,7 @@
         <option value="60">Projection: +60 ans (2086)</option>
         <option value="100">Projection: +100 ans (2126)</option>
       </select>
-      <button class="play" id="markovPlay">▶ Lecture</button>
+      <button class="play" id="markovPlay">Lecture</button>
       <input type="range" id="markovSlider" min="0" max="5" step="1" value="0" />
       <div class="years">
         <button data-years="10">10 ans</button>
@@ -1557,9 +1642,9 @@
         <div id="tlMap"></div>
       </div>
       <div class="tl-controls">
-        <button id="tlPrev">⏮ Précédent</button>
-        <button id="tlPlayPause" class="play">▶ Lecture</button>
-        <button id="tlNext">Suivant ⏭</button>
+        <button id="tlPrev">Précédent</button>
+        <button id="tlPlayPause" class="play">Lecture</button>
+        <button id="tlNext">Suivant</button>
       </div>
     </div>
   </section>
@@ -1582,7 +1667,7 @@
         <textarea id="message" rows="4" required placeholder="Votre message…"></textarea>
       </div>
       <button type="submit">Envoyer</button>
-      <p class="form-msg" id="formMsg">✅ Merci ! Votre message a bien été pris en compte.</p>
+      <p class="form-msg" id="formMsg">Merci ! Votre message a bien été pris en compte.</p>
     </form>
   </section>
 
@@ -1652,24 +1737,94 @@
 
     // =============================================
     // 4. SECTION 1 : DÉTECTION DES SITES À FOSSÉS
-    //    Boutons cliquables / décliquables :
-    //    Sentinel-2, Pléiades, ACP
+    // Boutons cliquables / décliquables :
+    // Sentinel-2, Pléiades, ACP
     // =============================================
 
     // Image ROI intégrée directement dans la page (base64, aucune URL externe requise)
-    const ROI_IMAGE_URI = "data:image/jpeg;base64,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";
+    const ROI_IMAGE_URI = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABQAFADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDkZLZtXhX7YiwDLBXkbaPbjrj3qHSdFnt76aKYBcRMy7Gzv57EV7JrPg7RdP0y4Mse+4KcTOxY561wlvZiyhleW9heIKxVVILAH0+vpQBUtY5rXRlt5X3zNIzlmPsOP8+lUhfT2tyiqyrCzfPIF3EAjsKvPcw3NxLEu8RqFCjj0qB0gAXDkHr93pQBX0uxgkN4JIxcMih03D36/lViNWAkG0vub7o6fhVVpo7WQTR3JRwQAwXof8mtG68m4ut8Cu6sqswX5VBIBPNAFVbGzgvPMZZUaQ7mQitWBJo9LkkiLfZbiTyzvXDYGT+tUr2R7maARMsU+7jbknAHQGr85urhYLWUFRIf3pDcj6UAFolnC0Rkwk0jcKxzkVfntzDpUl7a7ZfmY7QfvH1+lZTaP9gdZIZFlfd8vmYO0f41JeXl1bRxIqBLduVIOAPrQBj61rurag8uo3lxK4jy+0nCg+wrBtr46/BCrR4UMd2w4ZvfipGuJriFrnzIxGBhl5yfwpILFLOSOaz5yvzRscMo9qAN2BIkWXycpHHHwHGdxHbNQxXDy27zLFyh28HNQ6bqUurCe2ni8pYyXYYwfqavWFuba5MSOGilIz2xmgDPe2Zp/s7MJFXBKp+tbiPBG6pEWYGBdySdR2x7dKhFrL9ukMTMIUmZWYcswPHX+tWtdgtrWeORGCeZFtUIxPPXJ457j8KAKTNskW6Eke1WKoH6HPb+dJd3e9SzYC4zu6gVkPfytCbeXaCVyuOA3oa0POjlt7ZNiKFAQgjqfX3oAW3kWCfe90d7p8noDn07CrAuWecR3YSXqqgElfrVGW6S1u3KQB5COHIyOvoadAsrGS6kZUc8mLoAPQUATf2Hpt3p06WUqxXmd2x2K5wOi9ua5+C1uHuQitIJlbABHTHXP0rUvVMvlSAkF1BbHr6/pWomxbRJ3Ygqpxg/eKn/AAoAiljnTW0K7VM8SozMB8w7/jWlNBDYfZRJMq738iQMMlge4x3zUC3KaqtuYFWABCxyMlRnH8qsSxQ3bGMy7ngYTIR6jrQBntNbR2SpIGxJv2upI5ycZ/EZqjOoubuFbm6kO0DO0YwB6VfXy0CRzOqu5Odwzxknj0qWWKPasUcbNn7rNwF55OaAOevEic2kWdyo2BKo+Zlp11K9qtvNDvXLYVWPKjrWiRGjb5VXzAMDA7VlahLJcT+QgCmM5znqTjv9KAHQ3Uovg2f3pU8EdRU84E6sQxAySc8YrMEoMgjOBx8zVfAJhYFjyOo9aAHTStnEYxxhR7VqzQbdLsyxPypuZB33HP8ALFZd5qlpanatsxlU42u/A+uKmXUFvo8lxucgkDooHQfpQBZ04SRWdxcH5X8nJUnAAzwAPfrVWyubiTznZcyQ8r2yT6/SrFxZXCvDbW+98qCwJwGz/QcUQJFHF5TyEPuO7Pr3JoAQMTJO09uzRBNyOvXPfNXUMV3En2eM+mwOTSWh+zgQNuWfkBnYENx29qSKMwXE9xnErDMaqcD9OlAGfbPJLfSW8nSOQqCevB6VWvrNTN5KFh3Y+55P86mubiX7XvuLY7O8ijGD9asL5dwivDv3M2ME5/HmgDHGmESB9xyKuo/lqEIwcZp9wbmORdwKAHJXHB9KybueUguXADZyRQBPqulNsM6P+8VtpVuQx9D6GtSSwj0fTbKa4iDicElUYjp3o1l4hMVDZk+VGIIwCAN349akutbk137NpzqZGtk8tHAAG3sP/r0Aa1hL9ria4ijxJKmNoOCF/GqFykcjtM+V7OMdTV2YG2iTYrKWBRSnoMDNVGkeWZUMeEbAZnPJFAE0MMbtGQhwv8XXA/8Ar00xQpOgcsmAdwB7f0q/BixBVJkeOVgNmRx70klmHtn2QtMxAU9gMn1oA50yF0aLdmPd8vOStWIUktvLR4yrEZTcD849Qa0JdNtraQw4LnJZivJFU7qO6EEW7AUH5TJywOeAPagA83zD5MjD5lO45xtrktUtpEuCu7Oxsbc10hs7hTPJOFbEYCk8ZJGea5i4kuDfTC6JGDuBP8We9AH/2Q==";
 
     // Injecte l'image ROI dans l'aperçu de la section "Sites à fossés"
     const roiPreviewImg = document.getElementById("roiPreviewImg");
     if (roiPreviewImg) roiPreviewImg.src = ROI_IMAGE_URI;
 
-    // ⚠️ À MODIFIER : URLs de vos images Sentinel-2 et Pléiades (ex: raw.githubusercontent.com)
+    // Emprise de la ROI à Madagascar (zone d'Ankadivory, Antananarivo)
+    const sitesBounds = [[-18.864, 47.474], [-18.814, 47.514]];
+    const sitesCenter = [-18.839199, 47.493650];
+
+    // Délimitation administrative (KML) du district du site :
+    // Antananarivo Renivohitra (Analamanga, Madagascar) — source : GADM v4.1
+    const DISTRICT_KML = `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>District d'Antananarivo Renivohitra (Analamanga, Madagascar)</name>
+    <Style id="styleDistrict">
+      <LineStyle><color>ff2a7c4a</color><width>3</width></LineStyle>
+      <PolyStyle><color>332a7c4a</color></PolyStyle>
+    </Style>
+    <Placemark>
+      <name>District Antananarivo Renivohitra</name>
+      <description>Délimitation administrative du district (source : GADM v4.1). Contient la zone d'étude d'Ankadivory (-18.839199, 47.493650).</description>
+      <styleUrl>#styleDistrict</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <tessellate>1</tessellate>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>
+                47.4754,-18.8739,0 47.4697,-18.8704,0 47.4655,-18.8607,0 47.4731,-18.861,0 47.4771,-18.8567,0 47.4796,-18.8462,0 47.4862,-18.8457,0 47.4858,-18.8434,0 47.4821,-18.8431,0 47.4791,-18.8404,0 47.4837,-18.8347,0 47.4937,-18.838,0 47.4979,-18.8429,0 47.4936,-18.8497,0 47.495,-18.8516,0 47.5223,-18.8482,0 47.5307,-18.851,0 47.5503,-18.8745,0 47.5584,-18.8794,0 47.5579,-18.8865,0 47.5601,-18.8907,0 47.5677,-18.894,0 47.5737,-18.9119,0 47.577,-18.9164,0 47.5773,-18.9308,0 47.5603,-18.9326,0 47.5493,-18.9378,0 47.5473,-18.9441,0 47.5427,-18.9484,0 47.539,-18.9482,0 47.5386,-18.9507,0 47.5354,-18.9508,0 47.5323,-18.9548,0 47.5293,-18.954,0 47.5254,-18.9477,0 47.5109,-18.9454,0 47.5013,-18.9421,0 47.4923,-18.9234,0 47.4987,-18.9091,0 47.4948,-18.8961,0 47.4885,-18.8869,0 47.4754,-18.8739,0
+              </coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+  </Document>
+</kml>`;
+
+    // Carte de la partie Introduction : délimitation du district + site
+    let zoneKmlMap = null;
+    const zoneKmlMapEl = document.getElementById("zoneKmlMap");
+    if (zoneKmlMapEl && typeof L !== "undefined") {
+      zoneKmlMap = L.map("zoneKmlMap");
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(zoneKmlMap);
+
+      // Lecture des coordonnées du polygone depuis le KML intégré
+      const kmlDoc = new DOMParser().parseFromString(DISTRICT_KML, "text/xml");
+      const coordsText = kmlDoc.querySelector("coordinates").textContent.trim();
+      const districtLatlngs = coordsText.split(/\s+/).map((pair) => {
+        const [lon, lat] = pair.split(",").map(Number);
+        return [lat, lon];
+      });
+
+      const districtLayer = L.polygon(districtLatlngs, {
+        color: "#4a7c59",
+        weight: 3,
+        fillColor: "#4a7c59",
+        fillOpacity: 0.12
+      }).addTo(zoneKmlMap)
+        .bindPopup("<strong>District d'Antananarivo Renivohitra</strong><br>Délimitation administrative (KML — GADM v4.1)");
+
+      L.marker(sitesCenter).addTo(zoneKmlMap)
+        .bindPopup("<strong>Site à fossés — Ankadivory</strong><br>Antananarivo, Madagascar");
+
+      zoneKmlMap.fitBounds(districtLayer.getBounds(), { padding: [24, 24] });
+    }
+
+    // Lien de téléchargement du fichier KML (généré depuis la page)
+    const kmlDownload = document.getElementById("kmlDownload");
+    if (kmlDownload) {
+      kmlDownload.href =
+        "data:application/vnd.google-earth.kml+xml;charset=utf-8," +
+        encodeURIComponent(DISTRICT_KML);
+    }
+
+    // À MODIFIER : URLs de vos images Sentinel-2 et Pléiades (ex: raw.githubusercontent.com)
     const SENTINEL2_IMAGE_URL = "https://raw.githubusercontent.com/ton-user/Remote-Sensing-Project-Frery-Doumbia-/main/Processings/Sentinel2/ROI_SENTINEL2_JPG.jpg";
     const PLEIADES_IMAGE_URL = "https://raw.githubusercontent.com/ton-user/Remote-Sensing-Project-Frery-Doumbia-/main/Processings/Pleiades/ROI_PLEIADES_JPG.jpg";
-
-    // Emprise de la ROI à Madagascar (À AJUSTER selon votre zone d'étude)
-    const sitesBounds = [[-18.95, 47.47], [-18.88, 47.56]];
-    const sitesCenter = [-18.915, 47.515];
 
     let sitesMap = null;
     const siteLayers = {};
@@ -1746,9 +1901,9 @@
       }).addTo(sitesMap).bindPopup("Emprise de la ROI — sites à fossés");
 
       L.marker(sitesCenter).addTo(sitesMap)
-        .bindPopup("<strong>Site à fossés</strong><br>Madagascar — zone d'étude");
+        .bindPopup("<strong>Site à fossés — Ankadivory</strong><br>Antananarivo, Madagascar");
 
-      // Ajoute une couche (cliquage) — sans basculer l'état du bouton
+      // Ajoute une couche (clicage) — sans basculer l'état du bouton
       function addSiteLayer(key) {
         const def = SITE_LAYERS_DEF[key];
         const btn = document.getElementById(def.btnId);
@@ -1773,7 +1928,7 @@
               L.popup({ maxWidth: 320 })
                 .setLatLng(sitesCenter)
                 .setContent(
-                  `❌ <strong>Image ${def.label} introuvable</strong><br>` +
+                  `<strong>Image ${def.label} introuvable</strong><br>` +
                   `<small>Vérifiez l'URL de l'image dans le code.</small>`
                 )
                 .openOn(sitesMap);
@@ -1813,7 +1968,7 @@
       });
     } else {
       document.getElementById("sitesMap").innerHTML =
-        '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#8b8266; font-size:0.9rem; padding:1.5rem;">🗺️ Leaflet non chargé. La carte ne peut pas s\'afficher.</div>';
+        '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#8b8266; font-size:0.9rem; padding:1.5rem;">Leaflet non chargé. La carte ne peut pas s\'afficher.</div>';
     }
 
     // =============================================
@@ -1834,7 +1989,7 @@
       }).addTo(ndviMap);
 
       // =============================================
-      // ⚠️ ⚠️ ⚠️ À MODIFIER ICI ⚠️ ⚠️ ⚠️
+      // À MODIFIER ICI
       // =============================================
       const beforeImageUrl = "https://raw.githubusercontent.com/ton-user/Remote-Sensing-Project-Frery-Doumbia-/main/Processings/Modified%20Data/Indices/NDVI/Before%20the%20fire/ROI_CC_NDVI_AV_CUT_JPG.jpg";
       const afterImageUrl = "https://raw.githubusercontent.com/ton-user/Remote-Sensing-Project-Frery-Doumbia-/main/Processings/Modified%20Data/Indices/NDVI/After%20the%20fire/ROI_CC_NDVI_AP_CUT_JPG.jpg";
@@ -1842,7 +1997,7 @@
 
       const statusElement = document.getElementById("ndviStatus");
       statusElement.classList.add("loading");
-      statusElement.textContent = "⏳ Chargement des images NDVI...";
+      statusElement.textContent = "Chargement des images NDVI...";
 
       Promise.all([
         loadImageWithFallback(beforeImageUrl, girondeBounds, {
@@ -1882,7 +2037,7 @@
           statusElement.classList.remove("loading");
           statusElement.classList.add("error");
           statusElement.innerHTML = `
-            ❌ <strong>Erreur de chargement des images NDVI</strong><br>
+            <strong>Erreur de chargement des images NDVI</strong><br>
             <small>Vérifiez que :</small><br>
             <ol style="text-align: left; margin: 0.5rem 0;">
               <li>Les images existent sur GitHub</li>
@@ -1894,7 +2049,7 @@
         });
     } else {
       document.getElementById("ndviMap").innerHTML =
-        '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#8b8266; font-size:0.9rem; padding:1.5rem;">🗺️ Leaflet non chargé. La carte ne peut pas s\'afficher.</div>';
+        '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#8b8266; font-size:0.9rem; padding:1.5rem;">Leaflet non chargé. La carte ne peut pas s\'afficher.</div>';
     }
 
     // =============================================
@@ -1954,7 +2109,7 @@
           dashArray: "6 4"
         },
         onEachFeature: (f, layer) => layer.bindPopup(
-          `<strong>🔥 ${f.properties.name}</strong><br>` +
+          `<strong>${f.properties.name}</strong><br>` +
           `Date : ${f.properties.date}<br>Surface : ${f.properties.surface_ha} ha<br>` +
           `<em>${f.properties.cause}</em>`
         )
@@ -1982,11 +2137,11 @@
     // =============================================
     const HORIZONS = [10, 20, 30, 40, 60, 100];
     const MARKOV_STATS = {
-      10:  { veg: 38, agri: 32, urb: 20, eau: 10 },
-      20:  { veg: 35, agri: 29, urb: 26, eau: 10 },
-      30:  { veg: 32, agri: 26, urb: 32, eau: 10 },
-      40:  { veg: 29, agri: 23, urb: 38, eau: 10 },
-      60:  { veg: 24, agri: 18, urb: 48, eau: 10 },
+      10: { veg: 38, agri: 32, urb: 20, eau: 10 },
+      20: { veg: 35, agri: 29, urb: 26, eau: 10 },
+      30: { veg: 32, agri: 26, urb: 32, eau: 10 },
+      40: { veg: 29, agri: 23, urb: 38, eau: 10 },
+      60: { veg: 24, agri: 18, urb: 48, eau: 10 },
       100: { veg: 17, agri: 12, urb: 61, eau: 10 }
     };
 
@@ -2012,7 +2167,7 @@
       const feuMarkovLayer = L.geoJSON(FIRE_GEOJSON, {
         style: { color: "#ef4444", weight: 3, fillOpacity: 0.35, fillColor: "#ef4444", dashArray: "6 4" },
         onEachFeature: (f, layer) => layer.bindPopup(
-          `<strong>🔥 ${f.properties.name}</strong><br>Surface : ${f.properties.surface_ha} ha`
+          `<strong>${f.properties.name}</strong><br>Surface : ${f.properties.surface_ha} ha`
         )
       }).addTo(markovMap);
 
@@ -2060,10 +2215,10 @@
         if (playTimer) {
           clearInterval(playTimer);
           playTimer = null;
-          markovPlay.textContent = "▶ Lecture";
+          markovPlay.textContent = "Lecture";
           return;
         }
-        markovPlay.textContent = "⏸ Pause";
+        markovPlay.textContent = "Pause";
         let i = 0;
         playTimer = setInterval(() => {
           showHorizon(HORIZONS[i % HORIZONS.length]);
@@ -2098,7 +2253,7 @@
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         if (typeof L !== "undefined") {
-          [sitesMap, osmMap, markovMap, ndviMap].forEach(map => map && map.invalidateSize());
+          [sitesMap, osmMap, markovMap, ndviMap, zoneKmlMap].forEach(map => map && map.invalidateSize());
         }
       }, 200);
     });
@@ -2114,9 +2269,6 @@
         document.getElementById("formMsg").style.display = "none";
       }, 3000);
     });
-  </script>
-</body>
-</html>
   </script>
 </body>
 </html>
