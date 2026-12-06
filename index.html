@@ -1157,7 +1157,7 @@
       La zone de présence du site se situe à <strong>Ankadivory</strong>,
       dans les Hautes Terres centrales de Madagascar, aux coordonnées
       <strong>-18.839199, 47.493650</strong>. La carte ci-dessous montre la
-      délimitation administrative (fichier KML) ainsi que la localisation du site.
+      zone du site (shapefile Ankadivory.shp).
     </p>
     <div class="grid">
       <div class="card">
@@ -1176,8 +1176,7 @@
         <div class="num">KML</div>
         <h3>Fichiers &amp; cartographie</h3>
         <p>
-          Délimitation administrative visualisable sur la carte interactive
-          ci-dessous.
+          Téléchargez la délimitation administrative (KML) du district.
         </p>
         <p style="margin-top: 0.8rem;">
           <a id="kmlDownload" href="#" download="district_antananarivo_renivohitra.kml" style="color: var(--accent); font-weight: 600;">
@@ -1806,7 +1805,7 @@
   </Document>
 </kml>`;
 
-    // Carte de la partie Introduction : délimitation du district + site
+    // Carte de la partie Introduction : zone du site (shapefile Ankadivory.shp)
     let zoneKmlMap = null;
     const zoneKmlMapEl = document.getElementById("zoneKmlMap");
     if (zoneKmlMapEl && typeof L !== "undefined") {
@@ -1816,34 +1815,8 @@
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
       }).addTo(zoneKmlMap);
 
-      // Lecture des coordonnées du polygone depuis le KML intégré
-      const kmlDoc = new DOMParser().parseFromString(DISTRICT_KML, "text/xml");
-      const coordsText = kmlDoc.querySelector("coordinates").textContent.trim();
-      const districtLatlngs = coordsText.split(/\s+/).map((pair) => {
-        const [lon, lat] = pair.split(",").map(Number);
-        return [lat, lon];
-      });
-
-      const districtLayer = L.polygon(districtLatlngs, {
-        color: "#4a7c59",
-        weight: 3,
-        fillColor: "#4a7c59",
-        fillOpacity: 0.12
-      }).addTo(zoneKmlMap)
-        .bindPopup("<strong>District d'Antananarivo Renivohitra</strong><br>Délimitation administrative (KML \u2014 GADM v4.1)");
-
-      L.marker(sitesCenter).addTo(zoneKmlMap)
-        .bindPopup("<strong>Site à fossés \u2014 Ankadivory</strong><br>Antananarivo, Madagascar");
-
-      // Cercle de matérialisation de la zone du site (rayon 600 m)
-      L.circle(sitesCenter, {
-        color: "#4a7c59",
-        fillColor: "#8ab17d",
-        fillOpacity: 0.3,
-        radius: 600
-      }).addTo(zoneKmlMap);
-
-      zoneKmlMap.fitBounds(districtLayer.getBounds(), { padding: [24, 24] });
+      // Vue centrée sur le site (le shapefile de la zone se charge juste après)
+      zoneKmlMap.setView(sitesCenter, 14);
 
       // Shapefile de la zone du site (hébergé sur GitHub) — Ankadivory.shp
       // shpjs reconstruit l'URL en ajoutant .shp / .dbf / .prj / .cpg
@@ -1851,11 +1824,12 @@
       if (typeof shp !== "undefined") {
         shp(ANKADIVORY_SHP_URL)
           .then((geojson) => {
-            L.geoJSON(geojson, {
+            const shpLayer = L.geoJSON(geojson, {
               style: { color: "#b08968", weight: 2.5, fillColor: "#b08968", fillOpacity: 0.15 },
               onEachFeature: (feature, layer) =>
                 layer.bindPopup("<strong>Zone du site — Ankadivory</strong><br>Shapefile : Ankadivory.shp")
             }).addTo(zoneKmlMap);
+            zoneKmlMap.fitBounds(shpLayer.getBounds(), { padding: [24, 24] });
           })
           .catch((err) => {
             console.warn("Shapefile Ankadivory non chargé :", err);
