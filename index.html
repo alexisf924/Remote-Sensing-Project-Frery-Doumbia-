@@ -310,6 +310,32 @@
       font-weight: 600;
     }
 
+    /* ===== Color composites (visual detection) ===== */
+    .cc-figure {
+      margin: 0.8rem 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ece5d4;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cc-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 260px;
+      object-fit: contain;
+    }
+    .cc-note {
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
     /* ===== Section Sites à fossés ===== */
     .layer-toggle {
       padding: 0.6rem 1.4rem;
@@ -1325,6 +1351,47 @@
         </p>
       </div>
     </div>
+
+    <h3 class="subsection-title">Visual detection of the site &mdash; color composites</h3>
+    <p class="subsection-intro">
+      Visual detection relies on color composites built from the Sentinel-2
+      bands. Two combinations are used to highlight the site structures
+      (ditches, embankments) and their contrast with the surrounding
+      vegetation:
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>Composite B1 / B2 / B3</h3>
+        <div class="cc-figure">
+          <img id="ccB123" alt="Color composite B1/B2/B3 - Sentinel-2" />
+          <p class="cc-note" id="ccB123Note" style="display:none;">
+            Image not found &mdash; add its URL in the code (constant CC_B123_URL).
+          </p>
+        </div>
+        <p>
+          Coastal aerosol / blue / green combination: strong atmospheric and
+          water penetration, useful to reveal moisture anomalies and ditches
+          filled with water or dense vegetation.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>Composite B2 / B3 / B4</h3>
+        <div class="cc-figure">
+          <img id="ccB234" alt="Color composite B2/B3/B4 - Sentinel-2" />
+          <p class="cc-note" id="ccB234Note" style="display:none;">
+            Image not found &mdash; add its URL in the code (constant CC_B234_URL).
+          </p>
+        </div>
+        <p>
+          Blue / green / red combination: near-natural rendering of the
+          vegetation and soils, ideal for reading the circular patterns of
+          the site and the contrast between the ditched hilltop and the
+          cultivated valleys.
+        </p>
+      </div>
+    </div>
   </section>
 
   <!-- ===== DATA ANALYSIS ===== -->
@@ -1741,6 +1808,25 @@
     // Injecte l'image ROI dans l'aperçu de la section "Sites à fossés"
     const roiPreviewImg = document.getElementById("roiPreviewImg");
     if (roiPreviewImg) roiPreviewImg.src = ROI_IMAGE_URI;
+    // À MODIFIER : color composites de la détection visuelle (B1/B2/B3 et B2/B3/B4)
+    const CC_B123_URL = "https://raw.githubusercontent.com/ton-user/Remote-Sensing-Project-Frery-Doumbia-/main/Processings/Sentinel2/ColorComposites/CC_B1_B2_B3_JPG.jpg";
+    const CC_B234_URL = "https://raw.githubusercontent.com/ton-user/Remote-Sensing-Project-Frery-Doumbia-/main/Processings/Sentinel2/ColorComposites/CC_B2_B3_B4_JPG.jpg";
+
+    // Injecte les color composites de la partie "Visual detection"
+    // (message visible si l'image est absente de GitHub)
+    function loadCompositeImage(imgId, noteId, url) {
+      const img = document.getElementById(imgId);
+      const note = document.getElementById(noteId);
+      if (!img || !note) return;
+      img.addEventListener("error", () => {
+        img.style.display = "none";
+        note.style.display = "block";
+      });
+      img.src = url;
+    }
+    loadCompositeImage("ccB123", "ccB123Note", CC_B123_URL);
+    loadCompositeImage("ccB234", "ccB234Note", CC_B234_URL);
+
 
     // Emprise de la ROI à Madagascar (zone d'Ankadivory, Antananarivo)
     const sitesBounds = [[-18.864, 47.474], [-18.814, 47.514]];
