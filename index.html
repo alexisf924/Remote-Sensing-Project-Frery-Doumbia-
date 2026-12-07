@@ -310,30 +310,12 @@
       font-weight: 600;
     }
 
-    /* ===== Color composites (visual detection) ===== */
-    .cc-figure {
-      margin: 0.8rem 0;
-      border: 1px solid var(--border);
+    /* ===== Carte interactive des color composites (visual detection) ===== */
+    #ccMap {
+      height: 500px;
       border-radius: 10px;
-      overflow: hidden;
+      border: 1px solid var(--border);
       background: #ece5d4;
-      min-height: 180px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .cc-figure img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 260px;
-      object-fit: contain;
-    }
-    .cc-note {
-      padding: 1rem;
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-align: center;
     }
 
     /* ===== Section Sites à fossés ===== */
@@ -369,6 +351,14 @@
       border-color: #f4c542;
     }
     #btnACP.active {
+      background: #b08968;
+      border-color: #b08968;
+    }
+    #btnCc123.active {
+      background: var(--accent-2);
+      border-color: var(--accent-2);
+    }
+    #btnCc234.active {
       background: #b08968;
       border-color: #b08968;
     }
@@ -975,7 +965,6 @@
     </nav>
   </header>
 
-
   <!-- ===== INTRODUCTION ===== -->
   <section id="introduction">
     <h2>Introduction</h2>
@@ -1354,21 +1343,21 @@
 
     <h3 class="subsection-title">Visual detection of the site &mdash; color composites</h3>
     <p class="subsection-intro">
-      Visual detection relies on color composites built from the Sentinel-2
-      bands. Two combinations are used to highlight the site structures
-      (ditches, embankments) and their contrast with the surrounding
-      vegetation:
+      The two Sentinel-2 color composites are displayed on the same
+      interactive map. Click the buttons to add / remove (toggle) each
+      composite and compare the renderings:
     </p>
+    <div class="ndvi-map-container">
+      <div id="ccMap"></div>
+    </div>
+    <div class="ndvi-controls">
+      <button id="btnCc123" class="layer-toggle active" aria-pressed="true">Composite B1 / B2 / B3</button>
+      <button id="btnCc234" class="layer-toggle" aria-pressed="false">Composite B2 / B3 / B4</button>
+    </div>
     <div class="grid">
       <div class="card def-encart">
         <div class="num">1</div>
         <h3>Composite B1 / B2 / B3</h3>
-        <div class="cc-figure">
-          <img id="ccB123" alt="Color composite B1/B2/B3 - Sentinel-2" />
-          <p class="cc-note" id="ccB123Note" style="display:none;">
-            Image not found &mdash; add its URL in the code (constant CC_B123_URL).
-          </p>
-        </div>
         <p>
           Coastal aerosol / blue / green combination: strong atmospheric and
           water penetration, useful to reveal moisture anomalies and ditches
@@ -1378,12 +1367,6 @@
       <div class="card def-encart">
         <div class="num">2</div>
         <h3>Composite B2 / B3 / B4</h3>
-        <div class="cc-figure">
-          <img id="ccB234" alt="Color composite B2/B3/B4 - Sentinel-2" />
-          <p class="cc-note" id="ccB234Note" style="display:none;">
-            Image not found &mdash; add its URL in the code (constant CC_B234_URL).
-          </p>
-        </div>
         <p>
           Blue / green / red combination: near-natural rendering of the
           vegetation and soils, ideal for reading the circular patterns of
@@ -1808,29 +1791,100 @@
     // Injecte l'image ROI dans l'aperçu de la section "Sites à fossés"
     const roiPreviewImg = document.getElementById("roiPreviewImg");
     if (roiPreviewImg) roiPreviewImg.src = ROI_IMAGE_URI;
-    // À MODIFIER : color composites de la détection visuelle (B1/B2/B3 et B2/B3/B4)
-    const CC_B123_URL = "Processings /Modified Data /Color Composite/CC-B1B2B3-LSP-Pleaides.tif";
-    const CC_B234_URL = ;
-
-    // Injecte les color composites de la partie "Visual detection"
-    // (message visible si l'image est absente de GitHub)
-    function loadCompositeImage(imgId, noteId, url) {
-      const img = document.getElementById(imgId);
-      const note = document.getElementById(noteId);
-      if (!img || !note) return;
-      img.addEventListener("error", () => {
-        img.style.display = "none";
-        note.style.display = "block";
-      });
-      img.src = url;
-    }
-    loadCompositeImage("ccB123", "ccB123Note", CC_B123_URL);
-    loadCompositeImage("ccB234", "ccB234Note", CC_B234_URL);
-
-
     // Emprise de la ROI à Madagascar (zone d'Ankadivory, Antananarivo)
     const sitesBounds = [[-18.864, 47.474], [-18.814, 47.514]];
     const sitesCenter = [-18.839199, 47.493650];
+
+    // À MODIFIER : URLs des deux color composites de la partie "Visual detection"
+    // Chemins de vos fichiers composites (dans le dépôt GitHub) — à adapter
+    // si les noms exacts des fichiers diffèrent (espaces = %20)
+    const CC_B123_URL = "Processings/Modified%20Data/Color%20Composite/CC-B1B2B3-LSP-Pleaides.tif";
+    const CC_B234_URL = "Processings/Modified%20Data/Color%20Composite/CC-B2B3B4-LSP-Pleaides.tif";
+
+    // Carte unique de la partie "Visual detection" : les deux color composites
+    // s'ajoutent / s'enlèvent avec les boutons (même principe que la carte démo)
+    let ccMap = null;
+    const ccLayers = {};
+    const CC_LAYERS_DEF = {
+      cc123: {
+        btnId: "btnCc123",
+        label: "Composite B1 / B2 / B3",
+        constName: "CC_B123_URL",
+        make: () => loadImageWithFallback(CC_B123_URL, sitesBounds, { opacity: 0.9 })
+      },
+      cc234: {
+        btnId: "btnCc234",
+        label: "Composite B2 / B3 / B4",
+        constName: "CC_B234_URL",
+        make: () => loadImageWithFallback(CC_B234_URL, sitesBounds, { opacity: 0.9 })
+      }
+    };
+
+    function addCcLayer(key) {
+      const def = CC_LAYERS_DEF[key];
+      const btn = document.getElementById(def.btnId);
+      if (!ccMap || !def || ccLayers[key]) return;
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
+      }
+      def.make()
+        .then((layer) => {
+          ccLayers[key] = layer;
+          layer.addTo(ccMap);
+          if (btn) btn.disabled = false;
+        })
+        .catch(() => {
+          if (btn) {
+            btn.classList.remove("active");
+            btn.setAttribute("aria-pressed", "false");
+            btn.disabled = false;
+          }
+          L.popup({ maxWidth: 320 })
+            .setLatLng(sitesCenter)
+            .setContent(
+              "<strong>" + def.label + " : image not found</strong><br>" +
+              "<small>Add its URL in the code (constant " + def.constName + ").</small>"
+            )
+            .openOn(ccMap);
+        });
+    }
+
+    function removeCcLayer(key) {
+      const def = CC_LAYERS_DEF[key];
+      const btn = document.getElementById(def.btnId);
+      if (ccLayers[key]) {
+        ccMap.removeLayer(ccLayers[key]);
+        delete ccLayers[key];
+      }
+      if (btn) {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+      }
+    }
+
+    // Initialisation de la carte des color composites
+    const ccMapEl = document.getElementById("ccMap");
+    if (ccMapEl && typeof L !== "undefined") {
+      ccMap = L.map("ccMap", { scrollWheelZoom: false });
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; OpenStreetMap contributors"
+      }).addTo(ccMap);
+      ccMap.fitBounds(sitesBounds);
+      Object.keys(CC_LAYERS_DEF).forEach((key) => {
+        document.getElementById(CC_LAYERS_DEF[key].btnId).addEventListener("click", () => {
+          if (ccLayers[key]) {
+            removeCcLayer(key);
+          } else {
+            addCcLayer(key);
+          }
+        });
+      });
+      // Composite B1/B2/B3 affiché par défaut
+      addCcLayer("cc123");
+    }
 
     // Délimitation administrative (KML) du district du site :
     // Antananarivo Renivohitra (Analamanga, Madagascar) — source : GADM v4.1
@@ -2337,7 +2391,7 @@
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         if (typeof L !== "undefined") {
-          [sitesMap, osmMap, markovMap, ndviMap, zoneKmlMap].forEach(map => map && map.invalidateSize());
+          [sitesMap, osmMap, markovMap, ndviMap, zoneKmlMap, ccMap].forEach(map => map && map.invalidateSize());
         }
       }, 200);
     });
