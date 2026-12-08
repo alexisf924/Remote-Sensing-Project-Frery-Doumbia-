@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Remote Sensing — Detection of “sites à fossés” (ditched sites) in Madagascar</title>
-  <meta name="description" content="Detection of ditched sites (sites à fossés) in the Central Highlands of Madagascar with Sentinel-2 and Pléiades imagery." />
+  <title>Remote Sensing — Detection of ditched sites in Madagascar</title>
+  <meta name="description" content="Detection of ditched sites in the Central Highlands of Madagascar with Sentinel-2 and Pléiades imagery, data analysis, data fusion, machine learning and deep learning." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%234a7c59'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23fbf7ee' stroke-width='5'/%3E%3C/svg%3E" />
   <!-- Leaflet CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -83,7 +83,7 @@
     }
     .logo { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.5px; color: var(--text); text-decoration: none; }
     .logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 1.3rem; list-style: none; }
+    .nav-links { display: flex; gap: 1.1rem; list-style: none; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; white-space: nowrap; }
     .nav-links a:hover, .nav-links a.active { color: var(--accent); }
     .burger { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
@@ -253,7 +253,7 @@
     }
 
     /* ===== Responsive ===== */
-    @media (max-width: 980px) {
+    @media (max-width: 1100px) {
       .burger { display: block; }
       .nav-links {
         display: none; position: absolute; top: 100%; left: 0; right: 0;
@@ -293,9 +293,9 @@
         </svg>
       </div>
       <div class="header-text">
-        <span class="header-course">Remote Sensing · HGAAU39</span>
-        <h1>Detection of <em>“sites à fossés”</em> (ditched sites) in Madagascar</h1>
-        <p class="header-tagline">Using remote sensing, statistical processing and machine learning</p>
+        <span class="header-course">Remote Sensing</span>
+        <h1>Detection of <em>ditched sites</em> in Madagascar</h1>
+        <p class="header-tagline">Using remote sensing, data analysis, data fusion, machine learning and deep learning</p>
         <div class="header-meta">
           <div>Students: <strong>Frery Alexis and Doumbia Matie</strong></div>
           <div>Academic year: <strong>2026 – 2027</strong></div>
@@ -313,10 +313,10 @@
       <ul class="nav-links" id="navLinks">
         <li><a href="#introduction">Introduction</a></li>
         <li><a href="#methodologie">Methodology</a></li>
-        <li><a href="#remote-sensing">Remote sensing</a></li>
-        <li><a href="#data-analysis">Analysis</a></li>
-        <li><a href="#data-fusion">Fusion</a></li>
-        <li><a href="#sites">Detection map</a></li>
+        <li><a href="#remote-sensing">Remote Sensing</a></li>
+        <li><a href="#data-analysis">Data Analysis</a></li>
+        <li><a href="#data-fusion">Data Fusion</a></li>
+        <li><a href="#sites">Ditched sites</a></li>
         <li><a href="#donnees">Key figures</a></li>
         <li><a href="#projet">Project</a></li>
       </ul>
@@ -351,8 +351,9 @@
         <p>
           (1) Acquire and preprocess Sentinel-2 and Pléiades images;
           (2) produce indices, composites and statistical components;
-          (3) classify and fuse the data to isolate the signature of the
-          ditches; (4) deliver an interactive map.
+          (3) classify the data with machine learning and deep learning,
+          then fuse the results to isolate the signature of the ditches;
+          (4) deliver an interactive map.
         </p>
       </div>
       <div class="card">
@@ -569,7 +570,7 @@
       <div class="step">
         <div class="num">4</div>
         <div>
-          <h3>Statistical analysis — PCA</h3>
+          <h3>Data analysis — PCA</h3>
           <p>Principal Component Analysis, to concentrate the spectral information in a few components.</p>
         </div>
       </div>
@@ -577,7 +578,7 @@
       <div class="step">
         <div class="num">5</div>
         <div>
-          <h3>Statistical analysis — MNF</h3>
+          <h3>Data analysis — MNF</h3>
           <p>Minimum Noise Fraction: components ranked by signal-to-noise ratio.</p>
         </div>
       </div>
@@ -585,13 +586,29 @@
       <div class="step">
         <div class="num">6</div>
         <div>
-          <h3>Unsupervised classification (machine learning)</h3>
+          <h3>Machine learning — unsupervised classification</h3>
           <p>K-Means and Isocluster clustering of the pixels into homogeneous classes.</p>
         </div>
       </div>
       <div class="arrow" aria-hidden="true">▼</div>
       <div class="step">
-        <div class="num green">7</div>
+        <div class="num">7</div>
+        <div>
+          <h3>Deep learning — convolutional neural network</h3>
+          <p>A convolutional neural network (CNN), trained on Pléiades image patches, detects the circular ditch structures automatically.</p>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">▼</div>
+      <div class="step">
+        <div class="num">8</div>
+        <div>
+          <h3>Data fusion</h3>
+          <p>Pan-sharpening of the Pléiades images, Sentinel-2 / Pléiades overlay and majority vote between the classifications to map the probable sites.</p>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">▼</div>
+      <div class="step">
+        <div class="num green">9</div>
         <div>
           <h3>Prediction — Markov chains and CA-Markov</h3>
           <p>Markov chains coupled with cellular automata (CA-Markov) to simulate future land-cover changes around the sites.</p>
@@ -710,7 +727,7 @@
   <!-- ===== DATA ANALYSIS ===== -->
   <section id="data-analysis">
     <h2>Data Analysis</h2>
-    <p class="subtitle">Statistical processing and classification of the image data.</p>
+    <p class="subtitle">Statistical processing, machine learning and deep learning applied to the image data.</p>
     <div class="grid">
       <div class="card">
         <h3>Principal Component Analysis (PCA)</h3>
@@ -733,6 +750,14 @@
           K-Means and Isocluster group the pixels into homogeneous classes
           (vegetation, bare soils, structures) without prior training
           samples.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Deep learning (CNN)</h3>
+        <p>
+          A convolutional neural network, trained on Pléiades image patches,
+          learns the spatial signature of the ditches (circular shapes,
+          shadows, vegetation rings) to detect candidate sites automatically.
         </p>
       </div>
       <div class="card">
@@ -776,8 +801,9 @@
       <div class="card">
         <h3>Decision-level fusion</h3>
         <p>
-          Majority vote between the classifications and the indices to produce
-          the final map of the probable sites.
+          Majority vote between the machine learning and deep learning
+          classifications and the indices to produce the final map of the
+          probable sites.
         </p>
       </div>
     </div>
@@ -785,7 +811,7 @@
 
   <!-- ===== CARTE DE DÉTECTION ===== -->
   <section id="sites">
-    <h2>Detection map</h2>
+    <h2>Detection of ditched sites</h2>
     <p class="subtitle">
       Pléiades region of interest (ROI) and Ankadivory study area. Use the
       buttons to show or hide each layer, and the slider to change the
