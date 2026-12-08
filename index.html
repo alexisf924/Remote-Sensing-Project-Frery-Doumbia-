@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Remote Sensing — Detection of "sites a fossées" in Madagascar</title>
+  <title>Remote Sensing — Detection of “sites à fossés” (ditched sites) in Madagascar</title>
+  <meta name="description" content="Detection of ditched sites (sites à fossés) in the Central Highlands of Madagascar with Sentinel-2 and Pléiades imagery." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%234a7c59'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23fbf7ee' stroke-width='5'/%3E%3C/svg%3E" />
   <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
   <style>
     /* ===== Variables CSS ===== */
     :root {
@@ -14,11 +17,11 @@
       --card: #fffdf6;
       --border: #e2d8c3;
       --text: #33362a;
-      --muted: #8b8266;
+      --muted: #6b6450;          /* assombri : contraste suffisant sur le fond beige */
       --accent: #4a7c59;
       --accent-2: #8ab17d;
+      --light: #fbf7ee;
       --radius: 18px;
-      --error-bg: rgba(255, 50, 50, 0.8);
       font-family: "Segoe UI", system-ui, sans-serif;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -27,870 +30,251 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
     }
+    ::selection { background: rgba(74, 124, 89, 0.25); }
 
-
-    /* ===== Header Projet ===== */
+    /* ===== Header projet (texte clair sur fond vert) ===== */
     #project-header {
       background: linear-gradient(135deg, #37503a 0%, #4a7c59 55%, #6fa06a 100%);
       border-bottom: 3px solid var(--accent);
       padding: 2.2rem 1.5rem 2rem;
+      color: var(--light);
     }
     .header-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 1.8rem;
-      flex-wrap: wrap;
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; gap: 1.8rem; flex-wrap: wrap;
     }
     .header-logo { flex-shrink: 0; }
     .header-text { flex: 1; min-width: 240px; }
     .header-course {
       display: inline-block;
-      background: rgba(74, 124, 89, 0.18);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 0.3rem 0.9rem;
-      border-radius: 999px;
-      margin-bottom: 0.7rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      color: var(--light);
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 0.3rem 0.9rem; border-radius: 999px; margin-bottom: 0.7rem;
     }
     .header-text h1 {
       font-size: clamp(1.4rem, 3.5vw, 2.1rem);
-      line-height: 1.25;
-      margin-bottom: 0.35rem;
+      line-height: 1.25; margin-bottom: 0.35rem; color: #fff;
     }
-    .header-text h1 span { color: var(--accent); }
-    .header-tagline {
-      color: #e4ecdd;
-      font-size: 0.95rem;
-      margin-bottom: 0.9rem;
-    }
+    .header-text h1 em { font-style: normal; color: #e7f3d9; }
+    .header-tagline { color: #e4ecdd; font-size: 1rem; margin-bottom: 0.9rem; }
     .header-meta {
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      font-size: 0.85rem;
-      color: var(--muted);
+      display: flex; gap: 1.5rem; flex-wrap: wrap;
+      font-size: 0.85rem; color: #dfe9d6;
     }
-    .header-meta div strong {
-      color: var(--text);
-      font-weight: 600;
-    }
+    .header-meta strong { color: #fff; font-weight: 600; }
 
     /* ===== Navigation ===== */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(247, 242, 232, 0.92);
+      position: sticky; top: 0; z-index: 1100;
+      background: rgba(247, 242, 232, 0.94);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 14px rgba(110, 95, 60, 0.08);
     }
     nav {
-      max-width: 1100px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.9rem 1.5rem;
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.9rem 1.5rem; position: relative;
     }
-    .logo {
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: 0.5px;
-    }
+    .logo { font-weight: 700; font-size: 1.15rem; letter-spacing: 0.5px; color: var(--text); text-decoration: none; }
     .logo span { color: var(--accent); }
-    .nav-links {
-      display: flex;
-      gap: 1.4rem;
-      list-style: none;
-    }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--accent);
-    }
-    .burger {
-      display: none;
-      background: none;
-      border: none;
-      color: var(--text);
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
+    .nav-links { display: flex; gap: 1.3rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .burger { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
 
     /* ===== Sections ===== */
-    section {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem;
-    }
-    h2 {
-      font-size: 1.8rem;
-      margin-bottom: 0.4rem;
-    }
-    .subtitle {
-      color: var(--muted);
-      margin-bottom: 2rem;
-    }
+    section { max-width: 1100px; margin: 0 auto; padding: 4.5rem 1.5rem; }
+    h2 { font-size: 1.8rem; margin-bottom: 0.4rem; }
+    .subtitle { color: var(--muted); margin-bottom: 2rem; max-width: 760px; }
 
-    /* ===== Hero ===== */
-    #hero {
-      text-align: center;
-      padding: 7rem 1.5rem 6rem;
-      background:
-        radial-gradient(ellipse at 30% 20%, rgba(74, 124, 89, 0.15), transparent 55%),
-        radial-gradient(ellipse at 75% 80%, rgba(138, 177, 125, 0.12), transparent 55%);
-    }
-    #hero h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.2;
-    }
-    #hero h1 span { color: var(--accent); }
-    #hero p {
-      max-width: 640px;
-      margin: 1.2rem auto 2rem;
-      color: var(--muted);
-      font-size: 1.05rem;
-    }
+    /* ===== Boutons ===== */
     .btn {
-      display: inline-block;
-      padding: 0.8rem 1.6rem;
-      border-radius: 999px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block; padding: 0.8rem 1.6rem; border-radius: 999px;
+      text-decoration: none; font-weight: 600; transition: transform 0.2s, box-shadow 0.2s;
     }
-    .btn-primary {
-      background: var(--accent);
-      color: #fbf7ee;
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(74, 124, 89, 0.35);
-    }
-    .btn-ghost {
-      border: 1px solid var(--border);
-      color: var(--text);
-      margin-left: 0.6rem;
-    }
-    .btn-ghost:hover {
-      border-color: var(--accent);
-    }
+    .btn-primary { background: var(--accent); color: var(--light); box-shadow: 0 4px 14px rgba(74, 124, 89, 0.30); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(74, 124, 89, 0.40); }
+    .btn-ghost { border: 1px solid var(--border); color: var(--text); background: var(--card); }
+    .btn-ghost:hover { border-color: var(--accent); }
 
-    /* ===== Cards ===== */
-    .grid {
-      display: grid;
-      gap: 1.2rem;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    }
+    /* ===== Cartes (cards) ===== */
+    .grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.4rem;
-      transition: transform 0.2s, border-color 0.2s;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.4rem;
+      box-shadow: 0 2px 16px rgba(110, 95, 60, 0.08);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-    }
-    .card .icon {
-      font-size: 1.6rem;
-      margin-bottom: 0.6rem;
-    }
-    .card h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.4rem;
-    }
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 12px 30px rgba(110, 95, 60, 0.16); }
+    .card h3 { font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .card p + p { margin-top: 0.6rem; }
 
-    /* ===== Stats ===== */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1rem;
-    }
-    .stat {
-      text-align: center;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem 1rem;
-    }
-    .stat .value {
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .stat .label {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    /* ===== Sous-partie définition (Introduction) ===== */
+    /* ===== Sous-parties ===== */
     .subsection-title {
-      font-size: 1.25rem;
-      margin: 2.5rem 0 0.5rem;
-      padding-left: 0.8rem;
-      border-left: 4px solid var(--accent);
+      font-size: 1.25rem; margin: 2.5rem 0 0.5rem;
+      padding-left: 0.8rem; border-left: 4px solid var(--accent);
     }
-    .subsection-intro {
-      color: var(--muted);
-      max-width: 760px;
-      margin-bottom: 1.4rem;
-      font-size: 0.97rem;
-    }
-    .def-encart {
-      position: relative;
-      overflow: hidden;
-    }
+    .subsection-intro { color: var(--muted); max-width: 760px; margin-bottom: 1.4rem; font-size: 0.97rem; }
+    .def-encart { position: relative; overflow: hidden; }
     .def-encart .num {
-      position: absolute;
-      top: 0.6rem;
-      right: 1rem;
-      font-size: 2.4rem;
-      font-weight: 800;
-      color: rgba(74, 124, 89, 0.12);
-      line-height: 1;
-      user-select: none;
+      position: absolute; top: 0.6rem; right: 1rem;
+      font-size: 2.4rem; font-weight: 800; color: rgba(74, 124, 89, 0.12);
+      line-height: 1; user-select: none;
     }
+    .geom-list { margin: 0.4rem 0 0.8rem; padding-left: 1.1rem; font-size: 0.9rem; color: var(--muted); }
+    .geom-list li { margin-bottom: 0.45rem; }
+    .geom-list strong { color: var(--text); }
 
-    /* ===== Listes des encarts géomorphologie / territoire ===== */
-    .geom-list {
-      margin: 0.4rem 0 0.8rem;
-      padding-left: 1.1rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .geom-list li {
-      margin-bottom: 0.45rem;
-    }
-    .geom-list strong {
-      color: var(--text);
-    }
-
-    /* ===== Encarts données (Remote Sensing) ===== */
-    .spec-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      font-size: 0.88rem;
-    }
+    /* ===== Fiches techniques ===== */
+    .spec-list { list-style: none; margin: 0 0 0.8rem; padding: 0; font-size: 0.88rem; }
     .spec-list li {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.4rem 0;
-      border-bottom: 1px dashed var(--border);
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: 0.4rem 0; border-bottom: 1px dashed var(--border);
     }
-    .spec-list li:last-child {
-      border-bottom: none;
-    }
-    .spec-list .k {
-      color: var(--muted);
-      flex-shrink: 0;
-    }
-    .spec-list .v {
-      color: var(--text);
-      text-align: right;
-      font-weight: 600;
-    }
+    .spec-list li:last-child { border-bottom: none; }
+    .spec-list .k { color: var(--muted); flex-shrink: 0; }
+    .spec-list .v { color: var(--text); text-align: right; font-weight: 600; }
 
-    /* ===== Carte interactive des color composites (visual detection) ===== */
-    #ccMap {
-      height: 500px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #ece5d4;
-    }
+    .file-links { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.8rem; }
+    .file-links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .file-links a:hover { text-decoration: underline; }
+    .file-links a.is-disabled { color: var(--muted); pointer-events: none; }
 
-    /* ===== Section Sites à fossés ===== */
-    .layer-toggle {
-      padding: 0.6rem 1.4rem;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      background: var(--bg-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-family: inherit;
-      font-size: 0.92rem;
+    /* ===== Cartes Leaflet ===== */
+    .map-panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1rem; margin: 1.5rem 0 1rem;
     }
-    .layer-toggle:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
+    .map {
+      height: 500px; border-radius: 10px;
+      border: 1px solid var(--border); background: #ece5d4;
+    }
+    #zoneMap { height: 440px; }
+    .map-message {
+      height: 100%; display: flex; align-items: center; justify-content: center;
+      text-align: center; color: var(--muted); font-size: 0.9rem; padding: 1.5rem;
+    }
+    .map-status { color: #9b3d2e; font-size: 0.85rem; margin-top: 0.6rem; min-height: 1.2em; }
+    .map-status:empty { display: none; }
+
+    /* Composite couleurs naturelles : l'export JPG est très sombre, on l'éclaircit à l'affichage */
+    .leaflet-image-layer.img-brighten { filter: brightness(2.6) saturate(1.15); }
+
+    /* ===== Barre de couches ===== */
+    .map-tools { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.5rem; }
+    .layer-bar, .map-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
+    .layer-toggle, .chip {
+      padding: 0.55rem 1.2rem; border-radius: 999px;
+      font-weight: 600; font-family: inherit; font-size: 0.9rem; cursor: pointer;
+      background: var(--bg-soft); color: var(--text); border: 1px solid var(--border);
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+    }
+    .layer-toggle:hover, .chip:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .layer-toggle .swatch {
+      display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--c, var(--accent)); margin-right: 0.45rem; vertical-align: 0;
     }
     .layer-toggle.active {
-      color: #fbf7ee;
+      background: var(--c, var(--accent)); border-color: var(--c, var(--accent));
+      color: var(--light); box-shadow: 0 4px 14px rgba(74, 124, 89, 0.25);
     }
-    .layer-toggle:disabled {
-      opacity: 0.6;
-      cursor: wait;
+    .layer-toggle.active .swatch { background: var(--light); }
+    .layer-toggle:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .opacity { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); font-size: 0.88rem; }
+    .opacity input[type="range"] { width: 150px; accent-color: var(--accent); }
+
+    /* ===== Chiffres clés ===== */
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
+    .stat {
+      text-align: center; background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem 1rem;
+      box-shadow: 0 2px 12px rgba(110, 95, 60, 0.06);
     }
-    #btnSentinel2.active {
-      background: var(--accent-2);
-      border-color: var(--accent-2);
+    .stat .value { font-size: 2rem; font-weight: 700; color: var(--accent); }
+    .stat .value small { font-size: 1rem; font-weight: 600; margin-left: 0.2rem; }
+    .stat .label { color: var(--muted); font-size: 0.9rem; }
+
+    /* ===== Méthodologie ===== */
+    #methodologie .flow { display: flex; flex-direction: column; align-items: center; }
+    .step {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--card); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent); border-radius: var(--radius);
+      padding: 1rem 1.4rem; width: 100%; max-width: 640px;
+      transition: transform 0.2s, border-color 0.2s;
     }
-    #btnPleiades.active {
-      background: #f4c542;
-      border-color: #f4c542;
+    .step:hover { transform: translateX(6px); border-color: var(--accent); }
+    .step .num {
+      flex-shrink: 0; width: 40px; height: 40px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(74, 124, 89, 0.15); border: 1px solid var(--accent);
+      color: var(--accent); border-radius: 50%; font-weight: 700; font-size: 0.95rem;
     }
-    #btnACP.active {
-      background: #b08968;
-      border-color: #b08968;
+    .step .num.green { border-color: var(--accent-2); color: #4f7a43; background: rgba(138, 177, 125, 0.18); }
+    .step h3 { font-size: 1rem; margin-bottom: 0.15rem; }
+    .step p { color: var(--muted); font-size: 0.88rem; }
+    .step .tools { font-size: 0.8rem; color: var(--accent); margin-top: 0.3rem; display: block; }
+    .arrow {
+      color: var(--accent); font-size: 1.5rem; line-height: 1; padding: 0.45rem 0;
+      user-select: none; animation: bounce 1.6s infinite;
     }
-    #btnCc123.active {
-      background: var(--accent-2);
-      border-color: var(--accent-2);
-    }
-    #btnCc234.active {
-      background: #b08968;
-      border-color: #b08968;
-    }
-    .roi-preview {
-      display: flex;
-      gap: 1.2rem;
-      align-items: center;
-      flex-wrap: wrap;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem 1.4rem;
-      margin-top: 1.5rem;
-      max-width: 640px;
-    }
-    .roi-preview img {
-      width: 180px;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      image-rendering: pixelated;
-    }
-    .roi-preview .caption h4 {
-      font-size: 0.98rem;
-      margin-bottom: 0.3rem;
-    }
-    .roi-preview .caption p {
-      color: var(--muted);
-      font-size: 0.85rem;
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(4px); opacity: 1; }
     }
 
-    /* ===== NDVI Map (Section clé) ===== */
-    .ndvi-map-container {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
-      margin-bottom: 1.5rem;
-      position: relative;
-      min-height: 520px;
-    }
-    #ndviMap,
-    #sitesMap {
-      height: 500px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #ece5d4;
-    }
-    .ndvi-controls {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 1rem;
-    }
-    .ndvi-controls button {
-      padding: 0.6rem 1.4rem;
-      border-radius: 999px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    #ndviBeforeBtn {
-      background: var(--accent-2);
-      color: #fbf7ee;
-      border: none;
-    }
-    #ndviAfterBtn {
-      background: var(--bg-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    #ndviBeforeBtn:hover,
-    #ndviAfterBtn:hover {
-      transform: translateY(-2px);
-    }
-    #ndviBeforeBtn.active {
-      background: var(--accent-2);
-      opacity: 0.9;
-    }
-    #ndviAfterBtn.active {
-      background: var(--accent);
-      color: #fbf7ee;
-      border-color: var(--accent);
-    }
-    .ndvi-status {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      background: var(--error-bg);
-      color: white;
-      padding: 1.5rem;
-      border-radius: 10px;
-      z-index: 1000;
-      text-align: center;
-      max-width: 80%;
-      font-size: 0.9rem;
-    }
-    .ndvi-status.loading {
-      background: rgba(0, 0, 0, 0.7);
-    }
-
-    /* ===== Carte interactive ===== */
-    .map-wrap {
-      display: grid;
-      grid-template-columns: 1fr 250px;
-      gap: 1rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
-    }
-    .map-side h3 {
-      font-size: 1rem;
-      margin-bottom: 0.8rem;
-    }
-    .layer-item {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.55rem 0.7rem;
-      margin-bottom: 0.45rem;
-      background: var(--bg-soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      cursor: pointer;
-      user-select: none;
-      transition: border-color 0.2s;
-    }
-    .layer-item:hover {
-      border-color: var(--accent);
-    }
-    .layer-item input {
-      accent-color: var(--accent);
-      width: 16px;
-      height: 16px;
-      cursor: pointer;
-    }
-    .layer-item .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .layer-item span.label {
-      font-size: 0.85rem;
-    }
-
-    /* ===== Modélisation ===== */
-    .model-wrap {
-      display: grid;
-      grid-template-columns: 1fr 280px;
-      gap: 1rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
-    }
-    #markovMap {
-      height: 460px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      z-index: 1;
-    }
-
-    /* ===== Timeline ===== */
-    .timeline {
-      margin-top: 1.1rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem 1.4rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .timeline input[type="range"] {
-      flex: 1;
-      min-width: 220px;
-    }
-    .timeline .years {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-    .timeline .years button {
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--muted);
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .timeline .years button:hover {
-      border-color: var(--accent);
-      color: var(--text);
-    }
-    .timeline .years button.active {
-      background: var(--accent);
-      color: #fbf7ee;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-    .timeline select {
-      padding: 0.45rem 0.9rem;
-      border-radius: 10px;
-      border: 1px solid var(--accent);
-      background: var(--bg-soft);
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      accent-color: var(--accent);
-    }
-    .timeline select:focus {
-      outline: 2px solid var(--accent);
-    }
-    .timeline .play {
-      padding: 0.45rem 1.1rem;
-      border-radius: 999px;
-      border: none;
-      background: var(--accent-2);
-      color: #fbf7ee;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-
-    /* ===== Timelapse ===== */
-    .timelapse-panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
-    }
-    .tl-frame {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #f0e9da;
-    }
-    #tlMap {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: #f0e9da;
-    }
-
-    /* ===== Formulaire ===== */
-    form {
-      display: grid;
-      gap: 1rem;
-      max-width: 560px;
-    }
-    label {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    input,
-    textarea {
-      width: 100%;
-      padding: 0.75rem 0.9rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.95rem;
-    }
-    input:focus,
-    textarea:focus {
-      outline: 2px solid var(--accent);
-      border-color: transparent;
-    }
-    button[type="submit"] {
-      justify-self: start;
-      padding: 0.75rem 1.6rem;
-      border: none;
-      border-radius: 999px;
-      background: var(--accent-2);
-      color: #fbf7ee;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.2s;
-    }
-    button[type="submit"]:hover {
-      transform: translateY(-2px);
-    }
-    .form-msg {
-      color: var(--accent-2);
-      font-size: 0.9rem;
-      display: none;
-    }
+    /* ===== Projet ===== */
+    .project-links { display: flex; gap: 0.8rem; flex-wrap: wrap; }
 
     /* ===== Footer ===== */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 1.5rem;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
+      border-top: 1px solid var(--border); padding: 2rem 1.5rem;
+      text-align: center; color: var(--muted); font-size: 0.85rem;
     }
+    footer p + p { margin-top: 0.3rem; }
 
-    /* ===== Méthodologie ===== */
-    #methodologie .flow {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
-    }
-    .step {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 1rem 1.4rem;
-      width: 100%;
-      max-width: 640px;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .step:hover {
-      transform: translateX(6px);
-      border-color: var(--accent);
-    }
-    .step .num {
-      flex-shrink: 0;
-      width: 40px;
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(74, 124, 89, 0.15);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      border-radius: 50%;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-    .step .num.green {
-      border-color: var(--accent-2);
-      color: var(--accent-2);
-      background: rgba(138, 177, 125, 0.12);
-    }
-    .step h3 {
-      font-size: 1rem;
-      margin-bottom: 0.15rem;
-    }
-    .step p {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    .step .tools {
-      font-size: 0.8rem;
-      color: var(--accent);
-      margin-top: 0.3rem;
-      display: block;
-    }
-    .arrow {
-      color: var(--accent);
-      font-size: 1.5rem;
-      line-height: 1;
-      padding: 0.45rem 0;
-      user-select: none;
-      animation: bounce 1.6s infinite;
-    }
-    @keyframes bounce {
-      0%,
-      100% {
-        transform: translateY(0);
-        opacity: 0.7;
-      }
-      50% {
-        transform: translateY(4px);
-        opacity: 1;
-      }
-    }
-
-    /* ===== Animations ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: none;
-    }
-    .reveal.delay-1 {
-      transition-delay: 0.1s;
-    }
-    .reveal.delay-2 {
-      transition-delay: 0.2s;
-    }
-    .reveal.delay-3 {
-      transition-delay: 0.3s;
-    }
+    /* ===== Apparition au scroll ===== */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal.delay-1 { transition-delay: 0.1s; }
+    .reveal.delay-2 { transition-delay: 0.2s; }
+    .reveal.delay-3 { transition-delay: 0.3s; }
     @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-      .arrow {
-        animation: none;
-      }
-      html {
-        scroll-behavior: auto;
-      }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .arrow { animation: none; }
+      html { scroll-behavior: auto; }
     }
 
     /* ===== Responsive ===== */
-    @media (max-width: 720px) {
-      section {
-        padding: 3rem 1.1rem;
-      }
-      #hero {
-        padding: 4.5rem 1.1rem 4rem;
-      }
-      .header-inner {
-        gap: 1rem;
-      }
-      #project-header {
-        padding: 1.6rem 1.1rem 1.4rem;
-      }
-      h2 {
-        font-size: 1.45rem;
-      }
-      .map-wrap {
-        grid-template-columns: 1fr;
-      }
-      .model-wrap {
-        grid-template-columns: 1fr;
-      }
-      #markovMap,
-      #osmMap,
-      #ndviMap,
-      #sitesMap {
-        height: 340px;
-      }
-      .burger {
-        display: block;
-      }
+    @media (max-width: 980px) {
+      .burger { display: block; }
       .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        flex-direction: column;
-        background: var(--bg-soft);
-        border-bottom: 1px solid var(--border);
+        display: none; position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: 0.9rem;
+        background: var(--bg-soft); border-bottom: 1px solid var(--border);
         padding: 1rem 1.5rem;
       }
-      .nav-links.open {
-        display: flex;
-      }
-      .btn-ghost {
-        margin-left: 0;
-        margin-top: 0.6rem;
-      }
-      .timeline {
-        padding: 0.9rem;
-        gap: 0.7rem;
-      }
-      .timeline select {
-        width: 100%;
-      }
-      .timeline input[type="range"] {
-        min-width: 150px;
-      }
-      .tl-thumbs {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .nav-links.open { display: flex; }
+    }
+    @media (max-width: 720px) {
+      section { padding: 3rem 1.1rem; }
+      #project-header { padding: 1.6rem 1.1rem 1.4rem; }
+      .header-inner { gap: 1rem; }
+      h2 { font-size: 1.45rem; }
+      .map, #zoneMap { height: 340px; }
+      .step { flex-direction: column; text-align: center; }
+      .step:hover { transform: none; }
     }
     @media (max-width: 420px) {
-      .header-meta {
-        flex-direction: column;
-        gap: 0.25rem;
-      }
-      .stats {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      #hero h1 {
-        font-size: 1.7rem;
-      }
-      .roi-preview img {
-        width: 120px;
-        height: 120px;
-      }
-    }
-
-    /* ===== Touches modernes (thème beige & vert feuille) ===== */
-    body {
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-    .card {
-      box-shadow: 0 2px 16px rgba(110, 95, 60, 0.08);
-    }
-    .card:hover {
-      box-shadow: 0 12px 30px rgba(110, 95, 60, 0.16);
-    }
-    .btn-primary,
-    .layer-toggle.active,
-    .timeline .play {
-      box-shadow: 0 4px 14px rgba(74, 124, 89, 0.30);
-    }
-    .btn-primary:hover,
-    .layer-toggle.active:hover {
-      box-shadow: 0 8px 22px rgba(74, 124, 89, 0.40);
-    }
-    header {
-      box-shadow: 0 2px 14px rgba(110, 95, 60, 0.08);
-    }
-    .stat {
-      box-shadow: 0 2px 12px rgba(110, 95, 60, 0.06);
-    }
-    .roi-preview img {
-      border-color: var(--border);
-    }
-    ::selection {
-      background: rgba(74, 124, 89, 0.25);
+      .header-meta { flex-direction: column; gap: 0.25rem; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -900,42 +284,18 @@
   <div id="project-header">
     <div class="header-inner">
       <div class="header-logo">
-        <svg
-          width="72"
-          height="72"
-          viewBox="0 0 64 64"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          role="img"
-          aria-label="Satellite icon"
-        >
-          <circle cx="32" cy="32" r="14" fill="#4a7c59" opacity="0.25" />
-          <rect x="26" y="26" width="12" height="12" rx="2.5" fill="#4a7c59" />
-          <path
-            d="M8 24h12v6H8zM8 34h12v6H8zM44 24h12v6H44zM44 34h12v6H44z"
-            fill="#8b8266"
-          />
-          <path
-            d="M20 27h6M38 27h6M20 37h6M38 37h6"
-            stroke="#33362a"
-            stroke-width="2"
-          />
-          <path
-            d="M14 54c4-6 10-9 18-9s14 3 18 9"
-            stroke="#8ab17d"
-            stroke-width="2.5"
-            fill="none"
-            stroke-linecap="round"
-          />
+        <svg width="72" height="72" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Satellite icon">
+          <circle cx="32" cy="32" r="14" fill="#fbf7ee" opacity="0.18" />
+          <rect x="26" y="26" width="12" height="12" rx="2.5" fill="#fbf7ee" />
+          <path d="M8 24h12v6H8zM8 34h12v6H8zM44 24h12v6H44zM44 34h12v6H44z" fill="#cfe3c4" />
+          <path d="M20 27h6M38 27h6M20 37h6M38 37h6" stroke="#fbf7ee" stroke-width="2" />
+          <path d="M14 54c4-6 10-9 18-9s14 3 18 9" stroke="#e7f3d9" stroke-width="2.5" fill="none" stroke-linecap="round" />
         </svg>
       </div>
       <div class="header-text">
-        <span class="header-course">Remote Sensing</span>
-        <h1>
-          Detection of "Site a fossées" in Madagascar 
-          using Remote Sensing, Statistical processings, Machine learning and Deep
-          Learning processings
-        </h1>
+        <span class="header-course">Remote Sensing · HGAAU39</span>
+        <h1>Detection of <em>“sites à fossés”</em> (ditched sites) in Madagascar</h1>
+        <p class="header-tagline">Using remote sensing, statistical processing and machine learning</p>
         <div class="header-meta">
           <div>Students: <strong>Frery Alexis and Doumbia Matie</strong></div>
           <div>Academic year: <strong>2026 – 2027</strong></div>
@@ -947,20 +307,18 @@
 
   <!-- ===== NAVIGATION ===== -->
   <header>
-    <nav>
-      <div class="logo">Geo<span>Sense</span></div>
-      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <nav aria-label="Main navigation">
+      <a class="logo" href="#introduction">Geo<span>Sense</span></a>
+      <button class="burger" id="burger" aria-label="Open the menu" aria-expanded="false" aria-controls="navLinks">☰</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="#introduction">Introduction</a></li>
-        <li><a href="#sites">Ditched sites</a></li>
-        <li><a href="#objectifs">Objectives</a></li>
         <li><a href="#methodologie">Methodology</a></li>
-        <li><a href="#donnees">Data</a></li>
-        <li><a href="#visualisation">Visualisation</a></li>
-        <li><a href="#carte">Map</a></li>
-        <li><a href="#modelisation">Modeling</a></li>
-        <li><a href="#timelapse">Timelapse</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#remote-sensing">Remote sensing</a></li>
+        <li><a href="#data-analysis">Analysis</a></li>
+        <li><a href="#data-fusion">Fusion</a></li>
+        <li><a href="#sites">Detection map</a></li>
+        <li><a href="#donnees">Key figures</a></li>
+        <li><a href="#projet">Project</a></li>
       </ul>
     </nav>
   </header>
@@ -968,9 +326,7 @@
   <!-- ===== INTRODUCTION ===== -->
   <section id="introduction">
     <h2>Introduction</h2>
-    <p class="subtitle">
-      Context, problem statement and general approach of the project.
-    </p>
+    <p class="subtitle">Context, problem statement and general approach of the project.</p>
     <div class="grid">
       <div class="card">
         <h3>Context</h3>
@@ -996,7 +352,7 @@
           (1) Acquire and preprocess Sentinel-2 and Pléiades images;
           (2) produce indices, composites and statistical components;
           (3) classify and fuse the data to isolate the signature of the
-          ditches; (4) deliver an interactive mapping.
+          ditches; (4) deliver an interactive map.
         </p>
       </div>
       <div class="card">
@@ -1004,16 +360,17 @@
         <p>
           The project follows four complementary streams — Remote Sensing,
           Data Analysis, Data Fusion and cartographic restitution — detailed
-          in the parts below and illustrated by the interactive demo.
+          in the parts below and illustrated by the interactive maps.
         </p>
       </div>
     </div>
 
     <h3 class="subsection-title">Definition of a "ditched site"</h3>
     <p class="subsection-intro">
-      A "ditched site" (in Malagasy: <em>rovà</em> or <em>hadivory</em>,
-      literally "village with ditches") refers to a traditional fortified
-      habitat of the Madagascar Highlands. Three characteristics define it:
+      A "ditched site" (French: <em>site à fossés</em>; Malagasy: <em>hadivory</em>,
+      from <em>hady</em>, "ditch", and <em>vory</em>, "round") refers to a
+      traditional fortified habitat of the Madagascar Highlands. Three
+      characteristics define it:
     </p>
     <div class="grid">
       <div class="card def-encart">
@@ -1023,7 +380,7 @@
           A hill surrounded by <strong>concentric ditches</strong> (3 to
           10 m wide, dug into the laterite) with associated <strong>earth
           embankments</strong>, pierced by monumental gates
-          (<em>voromahitsy</em> — rotating stone disc).
+          (<em>vavahady</em>) closed by a large rolling stone disc.
         </p>
       </div>
       <div class="card def-encart">
@@ -1138,12 +495,11 @@
       </div>
     </div>
 
-    <h3 class="subsection-title">Site presence area: Ankadivory</h3>
+    <h3 class="subsection-title">Study area: Ankadivory</h3>
     <p class="subsection-intro">
-      The site presence area is located in <strong>Ankadivory</strong>,
-      in the Central Highlands of Madagascar, at coordinates
-      <strong>-18.839199, 47.493650</strong>. The map below shows the
-      site area (Ankadivory.shp shapefile).
+      The study area is the fokontany of <strong>Ankadivory</strong>, in the
+      Central Highlands of Madagascar (centre: <strong>-18.839199, 47.493650</strong>).
+      The map below shows its boundary (Ankadivory.shp shapefile).
     </p>
     <div class="grid">
       <div class="card">
@@ -1154,104 +510,91 @@
           <li><span class="k">District (adm2)</span><span class="v">Ambohidratrimo</span></li>
           <li><span class="k">Region (adm1)</span><span class="v">Analamanga</span></li>
           <li><span class="k">Country</span><span class="v">Madagascar (MG)</span></li>
-          <li><span class="k">Estimated area</span><span class="v">~0.90 km²</span></li>
-          <li><span class="k">Code P-code</span><span class="v">MG11103070007</span></li>
+          <li><span class="k">Area</span><span class="v">0.90 km²</span></li>
+          <li><span class="k">P-code</span><span class="v">MG11103070007</span></li>
         </ul>
       </div>
       <div class="card def-encart">
         <div class="num">KML</div>
         <h3>Files &amp; cartography</h3>
-        <p>
-          Download the administrative boundary (KML) of the district.
-        </p>
-        <p style="margin-top: 0.8rem;">
-          <a id="kmlDownload" href="#" download="district_antananarivo_renivohitra.kml" style="color: var(--accent); font-weight: 600;">
-            Download the KML (GADM v4.1)
-          </a>
+        <p>Boundary of the study area, generated directly from the Ankadivory.shp shapefile.</p>
+        <p class="file-links">
+          <a id="kmlDownload" class="is-disabled" href="#" download="ankadivory_study_area.kml" aria-disabled="true">Download the study area (KML)</a>
+          <a href="https://github.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-" target="_blank" rel="noopener">Shapefile and project data on GitHub</a>
         </p>
       </div>
     </div>
 
-    <!-- Carte de la zone d'Ankadivory -->
-    <div class="ndvi-map-container" style="margin-top: 1.5rem;">
-      <div id="zoneKmlMap" style="height: 440px; border-radius: 10px;"></div>
+    <div class="map-panel">
+      <div id="zoneMap" class="map"></div>
+      <p class="map-status" id="zoneStatus" role="status"></p>
     </div>
   </section>
-
 
   <!-- ===== MÉTHODOLOGIE ===== -->
   <section id="methodologie">
     <h2>Methodology</h2>
+    <p class="subtitle">Processing chain, from image acquisition to the prediction of changes around the sites.</p>
     <div class="flow">
       <div class="step">
         <div class="num">1</div>
         <div>
           <h3>Data</h3>
-          <p>Satellite images: Landsat 8-9 OLI-TIRS / Pléaides HIRI</p>
-          <span class="tools">Source: Earth Explorer (USGS) / Airbus Defence and Space (DS) </span>
-          <p> Vector data : KML file of the zone of the "site à fossées"</p>
+          <p>Satellite images: Sentinel-2 MSI (Copernicus) and Pléiades HiRI (Airbus DS).</p>
+          <p>Vector data: shapefile of the Ankadivory study area.</p>
+          <span class="tools">Sources: Copernicus Data Space Ecosystem · Airbus Defence and Space</span>
         </div>
       </div>
-      <div class="arrow">▼</div>
+      <div class="arrow" aria-hidden="true">▼</div>
       <div class="step">
         <div class="num">2</div>
         <div>
-          <h3>Indices and Ratio</h3>
+          <h3>Vegetation indices</h3>
           <p>
-            Calculation of indices: Normalized Difference Vegetation Index (NDVI) and
-            calculation of ratio: Corrected Transformed Vegetation Index (CTVI)
+            Normalized Difference Vegetation Index (NDVI) and Corrected
+            Transformed Vegetation Index (CTVI), an index derived from the NDVI.
           </p>
+          <span class="tools">NDVI = (NIR − Red) / (NIR + Red)</span>
         </div>
       </div>
-      <div class="arrow">▼</div>
+      <div class="arrow" aria-hidden="true">▼</div>
       <div class="step">
         <div class="num">3</div>
         <div>
-          <h3>Color Composite</h3>
-          <p>Calculation of color composites</p>
+          <h3>Colour composites</h3>
+          <p>Natural-colour and false-colour infrared composites of the Pléiades multispectral bands.</p>
         </div>
       </div>
-      <div class="arrow">▼</div>
+      <div class="arrow" aria-hidden="true">▼</div>
       <div class="step">
         <div class="num">4</div>
         <div>
-          <h3>Statistical Analysis (PCA)</h3>
-          <p>Calculation of Principal Component Analysis (PCA)</p>
+          <h3>Statistical analysis — PCA</h3>
+          <p>Principal Component Analysis, to concentrate the spectral information in a few components.</p>
         </div>
       </div>
-      <div class="arrow">▼</div>
+      <div class="arrow" aria-hidden="true">▼</div>
       <div class="step">
-        <div class="num green">5</div>
+        <div class="num">5</div>
         <div>
-          <h3>Statistical Analysis (Minimum Noise Fraction)</h3>
-          <p>Calculation of Minimum Noise Fraction (MNF)</p>
+          <h3>Statistical analysis — MNF</h3>
+          <p>Minimum Noise Fraction: components ranked by signal-to-noise ratio.</p>
         </div>
       </div>
-      <div class="arrow">▼</div>
+      <div class="arrow" aria-hidden="true">▼</div>
       <div class="step">
         <div class="num">6</div>
         <div>
-          <h3>Classification</h3>
-          <p>Calculation of a clustering</p>
+          <h3>Unsupervised classification (machine learning)</h3>
+          <p>K-Means and Isocluster clustering of the pixels into homogeneous classes.</p>
         </div>
       </div>
-      <div class="arrow">▼</div>
+      <div class="arrow" aria-hidden="true">▼</div>
       <div class="step">
-        <div class="num">7</div>
+        <div class="num green">7</div>
         <div>
-          <h3>Machine Learning algorithms of classification</h3>
-          <p>
-            Calculation of Machine Learning algorithm of unsupervised classification
-            (K-Means, Isocluster)
-          </p>
-        </div>
-      </div>
-      <div class="arrow">▼</div>
-      <div class="step">
-        <div class="num">8</div>
-        <div>
-          <h3>Deep Learning and cellular automata algorithms of prediction</h3>
-          <p>Calculation of Markov Chains and CA-Markov</p>
+          <h3>Prediction — Markov chains and CA-Markov</h3>
+          <p>Markov chains coupled with cellular automata (CA-Markov) to simulate future land-cover changes around the sites.</p>
         </div>
       </div>
     </div>
@@ -1260,16 +603,13 @@
   <!-- ===== REMOTE SENSING ===== -->
   <section id="remote-sensing">
     <h2>Remote Sensing</h2>
-    <p class="subtitle">
-      Satellite acquisition and preprocessing of the study-area images.
-    </p>
+    <p class="subtitle">Satellite acquisition and preprocessing of the study-area images.</p>
     <div class="grid">
       <div class="card">
         <h3>Sentinel-2 (MSI, 10 m)</h3>
         <p>
           Free Copernicus images: 13 spectral bands, 5-day revisit.
-          Ideal for vegetation analysis and wide-extent temporal monitoring
-          around the sites.
+          Used for vegetation analysis and the wider context around the sites.
         </p>
       </div>
       <div class="card">
@@ -1283,25 +623,24 @@
         <h3>Spectral indices</h3>
         <p>
           NDVI and CTVI to characterise the vegetation cover: the filled
-          ditches influence the moisture and vigour of the canopy, creating
-          detectable anomalies.
+          ditches influence the moisture and vigour of the vegetation,
+          creating detectable anomalies.
         </p>
       </div>
       <div class="card">
-        <h3>Color composites</h3>
+        <h3>Colour composites</h3>
         <p>
-          Color composites (true color, false-color infrared, specific
-          bands) to highlight the ground structures and
-          prepare the analysis.
+          Natural colours and false-colour infrared, to highlight the ground
+          structures and prepare the analysis.
         </p>
       </div>
     </div>
 
     <h3 class="subsection-title">The data used</h3>
     <p class="subsection-intro">
-      Two complementary sensors are used over the study area:
-      Sentinel-2 for spectral information and temporal monitoring, Pléiades
-      for the very high spatial resolution needed to read the ditches.
+      Two complementary sensors are used: Sentinel-2 for spectral information
+      and context, Pléiades for the very high spatial resolution needed to
+      read the ditches.
     </p>
     <div class="grid">
       <div class="card def-encart">
@@ -1312,13 +651,13 @@
           <li><span class="k">Sensor</span><span class="v">MSI (multispectral)</span></li>
           <li><span class="k">Spatial resolution</span><span class="v">10 / 20 / 60 m</span></li>
           <li><span class="k">Spectral bands</span><span class="v">13 bands (B1 to B12)</span></li>
-          <li><span class="k">Revisit</span><span class="v">5 days (2 satellites)</span></li>
-          <li><span class="k">Scene footprint</span><span class="v">100 × 100 km</span></li>
+          <li><span class="k">Revisit</span><span class="v">5 days</span></li>
+          <li><span class="k">Tile used</span><span class="v">T38KQE</span></li>
           <li><span class="k">Access</span><span class="v">Free — Copernicus Data Space</span></li>
         </ul>
         <p>
-          Used for the <strong>vegetation indices</strong> (NDVI, CTVI),
-          multi-date analysis and the contextualisation of the area around the sites.
+          Used for the <strong>vegetation indices</strong> (NDVI, CTVI)
+          and the contextualisation of the area around the sites.
         </p>
       </div>
       <div class="card def-encart">
@@ -1326,11 +665,11 @@
         <h3>Pléiades data</h3>
         <ul class="spec-list">
           <li><span class="k">Operator</span><span class="v">Airbus Defence &amp; Space</span></li>
-          <li><span class="k">Sensor</span><span class="v">HIRI (very high resolution)</span></li>
-          <li><span class="k">PAN resolution</span><span class="v">0,5 m</span></li>
-          <li><span class="k">MS resolution</span><span class="v">2 m (4 bands)</span></li>
-          <li><span class="k">Spectral bands</span><span class="v">PAN + B, V, R, IR</span></li>
-          <li><span class="k">Revisit</span><span class="v">Daily (on demand)</span></li>
+          <li><span class="k">Sensor</span><span class="v">HiRI (very high resolution)</span></li>
+          <li><span class="k">PAN resolution</span><span class="v">0.7 m (delivered at 0.5 m)</span></li>
+          <li><span class="k">MS resolution</span><span class="v">2.8 m (delivered at 2 m)</span></li>
+          <li><span class="k">Spectral bands</span><span class="v">PAN + blue, green, red, NIR</span></li>
+          <li><span class="k">Images used</span><span class="v">Pléiades 1B (2019-07-14), 1A (2025-04-25)</span></li>
           <li><span class="k">Access</span><span class="v">Paid — Airbus DS order</span></li>
         </ul>
         <p>
@@ -1341,37 +680,28 @@
       </div>
     </div>
 
-    <h3 class="subsection-title">Visual detection of the site &mdash; color composites</h3>
+    <h3 class="subsection-title">Visual detection — colour composites</h3>
     <p class="subsection-intro">
-      The two Sentinel-2 color composites are displayed on the same
-      interactive map. Click the buttons to add / remove (toggle) each
-      composite and compare the renderings:
+      Two colour composites were computed from the Pléiades 1A multispectral
+      image of 25 April 2025 (2 m, region of interest of about 800 × 620 m).
+      Both can be displayed on the <a href="#sites">detection map</a>.
     </p>
-    <div class="ndvi-map-container">
-      <div id="ccMap"></div>
-    </div>
-    <div class="ndvi-controls">
-      <button id="btnCc123" class="layer-toggle active" aria-pressed="true">Composite B1 / B2 / B3</button>
-      <button id="btnCc234" class="layer-toggle" aria-pressed="false">Composite B2 / B3 / B4</button>
-    </div>
     <div class="grid">
       <div class="card def-encart">
         <div class="num">1</div>
-        <h3>Composite B1 / B2 / B3</h3>
+        <h3>Natural colours — bands 1 / 2 / 3</h3>
         <p>
-          Coastal aerosol / blue / green combination: strong atmospheric and
-          water penetration, useful to reveal moisture anomalies and ditches
-          filled with water or dense vegetation.
+          Blue, green and red bands: a rendering close to what the eye sees,
+          used to read soils, paths, buildings and the overall shape of the hill.
         </p>
       </div>
       <div class="card def-encart">
         <div class="num">2</div>
-        <h3>Composite B2 / B3 / B4</h3>
+        <h3>False-colour infrared — bands 2 / 3 / 4</h3>
         <p>
-          Blue / green / red combination: near-natural rendering of the
-          vegetation and soils, ideal for reading the circular patterns of
-          the site and the contrast between the ditched hilltop and the
-          cultivated valleys.
+          Green, red and near-infrared bands: vegetation appears in red and its
+          vigour varies with soil moisture, so the ditches stand out as a
+          circular pattern around the hilltop.
         </p>
       </div>
     </div>
@@ -1380,16 +710,14 @@
   <!-- ===== DATA ANALYSIS ===== -->
   <section id="data-analysis">
     <h2>Data Analysis</h2>
-    <p class="subtitle">
-      Statistical processing and classification of the image data.
-    </p>
+    <p class="subtitle">Statistical processing and classification of the image data.</p>
     <div class="grid">
       <div class="card">
         <h3>Principal Component Analysis (PCA)</h3>
         <p>
           Dimensionality reduction of the spectral bands: the first
           components concentrate the useful information, making it easier to
-          read the structures (see the PCA layer of the demo).
+          read the structures.
         </p>
       </div>
       <div class="card">
@@ -1410,9 +738,8 @@
       <div class="card">
         <h3>Validation</h3>
         <p>
-          Comparison with the vector data (KML of the "ditched
-          site" areas) and computation of agreement statistics to assess the
-          detection.
+          Comparison with the vector data (study area) and computation of
+          agreement statistics to assess the detection.
         </p>
       </div>
     </div>
@@ -1421,9 +748,7 @@
   <!-- ===== DATA FUSION ===== -->
   <section id="data-fusion">
     <h2>Data Fusion</h2>
-    <p class="subtitle">
-      Multi-sensor and multi-level combination of the results.
-    </p>
+    <p class="subtitle">Multi-sensor and multi-level combination of the results.</p>
     <div class="grid">
       <div class="card">
         <h3>Multi-sensor fusion</h3>
@@ -1438,973 +763,389 @@
         <p>
           Injection of the high-resolution panchromatic band into the
           multispectral composites to obtain images that are both sharp
-          and colorful.
+          and colourful.
         </p>
       </div>
       <div class="card">
         <h3>Image / GIS fusion</h3>
         <p>
-          Integration of the raster layers (PCA, classifications) with the
-          vector data (KML, hydrography) in an interactive web GIS.
+          Integration of the raster layers (composites, PCA, classifications)
+          with the vector data (study area) in an interactive web GIS.
         </p>
       </div>
       <div class="card">
         <h3>Decision-level fusion</h3>
         <p>
           Majority vote between the classifications and the indices to produce
-          the final map of the probable sites, displayed in the visualisation
-          sections.
+          the final map of the probable sites.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- ===== 1) DÉTECTION DES SITES À FOSSÉS ===== -->
+  <!-- ===== CARTE DE DÉTECTION ===== -->
   <section id="sites">
-    <h2>1) Detection of ditched sites</h2>
+    <h2>Detection map</h2>
     <p class="subtitle">
-      Study area in Madagascar. Click the buttons to show / hide
-      (toggle) each image layer: Sentinel-2, Pléiades and PCA.
+      Pléiades region of interest (ROI) and Ankadivory study area. Use the
+      buttons to show or hide each layer, and the slider to change the
+      transparency of the images.
     </p>
-    <div class="ndvi-map-container">
-      <div id="sitesMap"></div>
+    <div class="map-panel">
+      <div id="detectionMap" class="map"></div>
+      <p class="map-status" id="detectionStatus" role="status"></p>
     </div>
-    <div class="ndvi-controls">
-      <button id="btnSentinel2" class="layer-toggle active" aria-pressed="true">Sentinel-2</button>
-      <button id="btnPleiades" class="layer-toggle" aria-pressed="false">Pléiades</button>
-      <button id="btnACP" class="layer-toggle active" aria-pressed="true">ACP</button>
-    </div>
-    <div class="roi-preview">
-      <img
-        id="roiPreviewImg"
-        alt="ROI — satellite image of the study area (ditched sites, Madagascar)"
-      />
-      <div class="caption">
-        <h4>ROI — Ditched sites (Madagascar)</h4>
-        <p>
-          Image extract of the region of interest (ROI), embedded directly in
-          the page (base64). It is used as the default PCA layer on the map above.
-        </p>
+    <div class="map-tools">
+      <div class="layer-bar" id="layerBar" aria-label="Map layers"></div>
+      <div class="map-actions">
+        <button type="button" class="chip" id="zoomRoi">Zoom to the ROI</button>
+        <button type="button" class="chip" id="zoomArea">Zoom to Ankadivory</button>
+        <label class="opacity">Image opacity
+          <input type="range" id="opacitySlider" min="0" max="100" value="90" />
+        </label>
       </div>
     </div>
-  </section>
-
-  <!-- ===== OBJECTIFS ===== -->
-  <section id="objectifs">
-    <h2>Project objectives</h2>
-    <p class="subtitle">Three research axes around satellite image analysis.</p>
     <div class="grid">
       <div class="card">
-        <h3>Acquisition & preprocessing</h3>
+        <h3>Reading the composites</h3>
         <p>
-          Download of Sentinel-2 scenes (MSI, 10 m), atmospheric corrections
-          and composition of cloud-free mosaics.
+          In the false-colour infrared composite, a circular pattern of about
+          170 m in diameter appears in the centre of the ROI. It is outlined on
+          the map as a visual interpretation, to be confirmed by the
+          statistical processing, the classifications and in the field.
         </p>
       </div>
       <div class="card">
-        <h3>Vegetation indices</h3>
+        <h3>Image footprint</h3>
         <p>
-          Computation of NDVI, EVI and NDWI to monitor the vegetation health and
-          water stress.
-        </p>
-      </div>
-      <div class="card">
-        <h3>Change detection</h3>
-        <p>
-          Multi-date comparison to identify deforestation, urbanisation and
-          agricultural change.
-        </p>
-      </div>
-      <div class="card">
-        <h3>Interactive mapping</h3>
-        <p>
-          Publication of the results as viewable and exportable web maps.
+          Each image is placed on its real footprint, computed from its
+          georeferencing (UTM zone 38S, WGS84): 401 × 311 pixels of 2 m,
+          i.e. about 800 × 620 m on the ground.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- ===== DONNÉES ===== -->
+  <!-- ===== CHIFFRES CLÉS ===== -->
   <section id="donnees">
-    <h2>Data & key figures</h2>
-    <p class="subtitle">Summary of the dataset used.</p>
+    <h2>Key figures</h2>
+    <p class="subtitle">Summary of the data used.</p>
     <div class="stats">
       <div class="stat">
-        <div class="value" data-target="120">0</div>
-        <div class="label">Sentinel-2 scenes</div>
+        <div class="value"><span data-target="2">0</span></div>
+        <div class="label">satellite sensors (Sentinel-2, Pléiades)</div>
       </div>
       <div class="stat">
-        <div class="value" data-target="10">0</div>
-        <div class="label">Resolution (m)</div>
+        <div class="value"><span data-target="0.5" data-decimals="1">0</span><small>m</small></div>
+        <div class="label">Pléiades panchromatic resolution</div>
       </div>
       <div class="stat">
-        <div class="value" data-target="5">0</div>
-        <div class="label">Years covered</div>
+        <div class="value"><span data-target="10">0</span><small>m</small></div>
+        <div class="label">Sentinel-2 resolution (visible and NIR)</div>
       </div>
       <div class="stat">
-        <div class="value" data-target="96">0</div>
-        <div class="label">% valid pixels</div>
+        <div class="value"><span data-target="0.90" data-decimals="2">0</span><small>km²</small></div>
+        <div class="label">Ankadivory study area</div>
       </div>
     </div>
   </section>
 
-  <!-- ===== VISUALISATION NDVI (SOLUTION ULTIME) ===== -->
-  <section id="visualisation">
-    <h2>2) Fire detection with NDVI</h2>
+  <!-- ===== PROJET ===== -->
+  <section id="projet">
+    <h2>Project &amp; contact</h2>
     <p class="subtitle">
-      Comparison of the NDVI indices before and after the fire on an OpenStreetMap basemap.
+      The data, processing files and documentation of the project are
+      available in its repository. Questions can be asked there.
     </p>
-    <div class="ndvi-map-container">
-      <!-- Message de chargement par défaut -->
-      <div id="ndviStatus" class="ndvi-status loading">
-        Loading NDVI images...
-      </div>
-      <div id="ndviMap"></div>
+    <div class="project-links">
+      <a class="btn btn-primary" href="https://github.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-" target="_blank" rel="noopener">GitHub repository</a>
+      <a class="btn btn-ghost" href="https://github.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-/issues" target="_blank" rel="noopener">Ask a question (GitHub issue)</a>
     </div>
-    <div class="ndvi-controls">
-      <button id="ndviBeforeBtn" class="btn btn-primary">NDVI Before</button>
-      <button id="ndviAfterBtn" class="btn btn-ghost">NDVI After</button>
-    </div>
-  </section>
-
-  <!-- ===== CARTE INTERACTIVE ===== -->
-  <section id="carte">
-    <h2>3) Color composite calculation for fire detection</h2>
-    <p class="subtitle">Study area with toggleable layers.</p>
-    <div class="map-wrap">
-      <div id="osmMap" style="height: 480px; border-radius: 10px; border: 1px solid #e2d8c3"></div>
-      <div class="map-side">
-        <h3>Layers</h3>
-        <label class="layer-item">
-          <input type="checkbox" data-layer="layer-occupation" checked />
-          <span class="dot" style="background: #7ec86a"></span>
-          <span class="label">Land cover</span>
-        </label>
-        <label class="layer-item">
-          <input type="checkbox" data-layer="layer-ndvi" checked />
-          <span class="dot" style="background: #8ab17d"></span>
-          <span class="label">NDVI (vegetation)</span>
-        </label>
-        <label class="layer-item">
-          <input type="checkbox" data-layer="layer-hydro" checked />
-          <span class="dot" style="background: #4a7c59"></span>
-          <span class="label">Hydrography</span>
-        </label>
-        <label class="layer-item">
-          <input type="checkbox" data-layer="layer-limites" />
-          <span class="dot" style="background: #33362a"></span>
-          <span class="label">Administrative boundaries</span>
-        </label>
-        <label class="layer-item">
-          <input type="checkbox" data-layer="layer-feu" checked />
-          <span class="dot" style="background: #ef4444"></span>
-          <span class="label">Fire trace</span>
-        </label>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== MODÉLISATION CA-MARKOV ===== -->
-  <section id="modelisation">
-    <h2>CA-Markov modeling of future changes</h2>
-    <p class="subtitle">Land-cover projection by cellular automata.</p>
-    <div class="model-wrap">
-      <div id="markovMap"></div>
-      <div class="model-side">
-        <h3>Share of classes at horizon <span id="markovYearLabel">10 years</span></h3>
-        <div class="model-year" id="markovYear"></div>
-        <div class="scenario-bar">
-          <div class="bar-head">
-            <span>Vegetation</span>
-            <span id="pctVeg">–</span>
-          </div>
-          <div class="bar-track">
-            <div class="bar-fill" id="barVeg" style="background: #1f8a4c"></div>
-          </div>
-        </div>
-        <div class="scenario-bar">
-          <div class="bar-head">
-            <span>Agriculture</span>
-            <span id="pctAgri">–</span>
-          </div>
-          <div class="bar-track">
-            <div class="bar-fill" id="barAgri" style="background: #f4c542"></div>
-          </div>
-        </div>
-        <div class="scenario-bar">
-          <div class="bar-head">
-            <span>Urban</span>
-            <span id="pctUrb">–</span>
-          </div>
-          <div class="bar-track">
-            <div class="bar-fill" id="barUrb" style="background: #55616f"></div>
-          </div>
-        </div>
-        <div class="scenario-bar">
-          <div class="bar-head">
-            <span>Water</span>
-            <span id="pctEau">–</span>
-          </div>
-          <div class="bar-track">
-            <div class="bar-fill" id="barEau" style="background: #1e5aa8"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="timeline">
-      <select id="markovSelect" aria-label="Horizon selection">
-        <option value="10">Projection: +10 years (2036)</option>
-        <option value="20">Projection: +20 years (2046)</option>
-        <option value="30">Projection: +30 years (2056)</option>
-        <option value="40">Projection: +40 years (2066)</option>
-        <option value="60">Projection: +60 years (2086)</option>
-        <option value="100">Projection: +100 years (2126)</option>
-      </select>
-      <button class="play" id="markovPlay">Play</button>
-      <input type="range" id="markovSlider" min="0" max="5" step="1" value="0" />
-      <div class="years">
-        <button data-years="10">10 years</button>
-        <button data-years="20">20 years</button>
-        <button data-years="30">30 years</button>
-        <button data-years="40">40 years</button>
-        <button data-years="60">60 years</button>
-        <button data-years="100">100 years</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== TIMELAPSE ===== -->
-  <section id="timelapse">
-    <h2>Timelapse of the CA-Markov projections</h2>
-    <p class="subtitle">Animated playback of the projected maps.</p>
-    <div class="timelapse-panel">
-      <div class="tl-frame" id="tlFrame">
-        <div class="tl-badge" id="tlBadge">+10 years (2036)</div>
-        <div class="tl-progress" id="tlProgress"></div>
-        <div id="tlMap"></div>
-      </div>
-      <div class="tl-controls">
-        <button id="tlPrev">Previous</button>
-        <button id="tlPlayPause" class="play">Play</button>
-        <button id="tlNext">Next</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CONTACT ===== -->
-  <section id="contact">
-    <h2>Contact</h2>
-    <p class="subtitle">A question about the project?</p>
-    <form id="contactForm">
-      <div>
-        <label for="name">Name</label>
-        <input id="name" type="text" required placeholder="Your name" />
-      </div>
-      <div>
-        <label for="email">Email</label>
-        <input id="email" type="email" required placeholder="you@example.com" />
-      </div>
-      <div>
-        <label for="message">Message</label>
-        <textarea id="message" rows="4" required placeholder="Your message…"></textarea>
-      </div>
-      <button type="submit">Send</button>
-      <p class="form-msg" id="formMsg">Thank you! Your message has been taken into account.</p>
-    </form>
   </section>
 
   <footer>
-    © 2026 – 2027 Remote Sensing Project — Frery Alexis &amp; Doumbia Matie
+    <p>© 2026 – 2027 Remote Sensing project (HGAAU39) — Frery Alexis &amp; Doumbia Matie</p>
+    <p>Pléiades © CNES, distribution Airbus DS · Contains modified Copernicus Sentinel data · Basemap © OpenStreetMap contributors</p>
   </footer>
 
   <!-- Leaflet JS -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <!-- shpjs : lecture des shapefiles (zone Ankadivory) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- shpjs : lecture du shapefile Ankadivory (reprojeté automatiquement grâce au .prj) -->
   <script src="https://unpkg.com/shpjs@4.0.4/dist/shp.min.js"></script>
 
   <script>
     // =============================================
-    // 1. GESTION DU MENU MOBILE
+    // 0. CONFIGURATION
+    // =============================================
+    const REPO_RAW = "https://raw.githubusercontent.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-/main/";
+    const CC_DIR = REPO_RAW + "Processings%20/Modified%20Data%20/Color%20Composite/";
+    const STUDY_AREA_SHP = REPO_RAW + "Ankadivory"; // shpjs ajoute .shp / .dbf / .prj
+    const STUDY_AREA_CENTER = [-18.839199, 47.493650];
+
+    // Emprise réelle de la ROI Pléiades, calculée depuis CC-B1B2B3-LSP-Pleaides.RDC
+    // (UTM 38S : X 770701 → 771503 m, Y 7921137 → 7921759 m), convertie en WGS84.
+    const ROI_BOUNDS = [[-18.783827, 47.567998], [-18.778107, 47.575516]];
+
+    // Structure circulaire repérée visuellement sur la composite fausses couleurs
+    const CIRCLE_CENTER = [-18.78115, 47.57232];
+    const CIRCLE_RADIUS_M = 84;
+
+    // Couches image de la carte de détection.
+    // Pour ajouter un résultat (ACP, MNF, K-Means…) : exportez-le en PNG/JPG sur la même
+    // emprise que la ROI, déposez-le dans le dépôt GitHub, puis ajoutez une ligne, par ex. :
+    // { label: "PCA — component 1", color: "#7a6a9a", url: REPO_RAW + "chemin/PCA_CMP1.png", bounds: ROI_BOUNDS, visible: false },
+    const IMAGE_LAYERS = [
+      {
+        label: "False colour (B2/B3/B4)", color: "#a8443a",
+        url: CC_DIR + "CC-B2B3B4/CC-B2B3B4-LSP-Pleaides_JPG.jpg",
+        bounds: ROI_BOUNDS, visible: true
+      },
+      {
+        label: "Natural colours (B1/B2/B3)", color: "#4d6f96",
+        url: CC_DIR + "CC-B1B2B3-LSP-Pleaides_JPG.jpg",
+        bounds: ROI_BOUNDS, visible: false, className: "img-brighten"
+      }
+    ];
+
+    const LEAFLET_OK = typeof L !== "undefined";
+    const OSM_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+    const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+    const STUDY_AREA_STYLE = { color: "#b08968", weight: 2.5, fillColor: "#b08968", fillOpacity: 0.15 };
+
+    function mapUnavailable(id) {
+      document.getElementById(id).innerHTML =
+        '<div class="map-message">The map library (Leaflet) could not be loaded. Check your internet connection.</div>';
+    }
+
+    // =============================================
+    // 1. MENU MOBILE
     // =============================================
     const burger = document.getElementById("burger");
     const navLinks = document.getElementById("navLinks");
-    burger.addEventListener("click", () => navLinks.classList.toggle("open"));
-    navLinks.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => navLinks.classList.remove("open"))
-    );
+    function setMenu(open) {
+      navLinks.classList.toggle("open", open);
+      burger.setAttribute("aria-expanded", String(open));
+    }
+    burger.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
+    navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
 
     // =============================================
-    // 2. NAVIGATION ACTIVE AU SCROLL
+    // 2. LIEN ACTIF SELON LA SECTION VISIBLE
     // =============================================
-    const sections = document.querySelectorAll("section");
-    const navAnchors = document.querySelectorAll(".nav-links a");
-    window.addEventListener("scroll", () => {
+    const navAnchors = [...navLinks.querySelectorAll("a")];
+    const navSections = navAnchors.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    let navTicking = false;
+    function updateActiveLink() {
       let current = "";
-      sections.forEach((s) => {
-        if (window.scrollY >= s.offsetTop - 120) current = s.id;
-      });
-      navAnchors.forEach((a) =>
-        a.classList.toggle("active", a.getAttribute("href") === "#" + current)
-      );
-    });
+      navSections.forEach((s) => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+      navAnchors.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+      navTicking = false;
+    }
+    window.addEventListener("scroll", () => {
+      if (!navTicking) { navTicking = true; requestAnimationFrame(updateActiveLink); }
+    }, { passive: true });
 
     // =============================================
-    // 3. COMPTEURS ANIMÉS
+    // 3. ZONE D'ÉTUDE (shapefile Ankadivory) + KML
     // =============================================
+    // Chargé une seule fois, partagé par les deux cartes et le lien KML
+    const studyAreaPromise = (typeof shp === "function")
+      ? shp(STUDY_AREA_SHP)
+      : Promise.reject(new Error("shpjs not loaded"));
+    studyAreaPromise.catch((err) => console.warn("Ankadivory shapefile failed to load:", err));
+
+    function studyAreaLayer(geojson) {
+      return L.geoJSON(geojson, {
+        style: STUDY_AREA_STYLE,
+        onEachFeature: (f, layer) => layer.bindPopup("<strong>Study area — Ankadivory</strong><br>Fokontany boundary (Ankadivory.shp)")
+      });
+    }
+
+    function geojsonToKml(geojson, name) {
+      const ring = (coords) => coords.map(([x, y]) => `${x.toFixed(7)},${y.toFixed(7)},0`).join(" ");
+      const polygon = (rings) =>
+        `<Polygon><outerBoundaryIs><LinearRing><coordinates>${ring(rings[0])}</coordinates></LinearRing></outerBoundaryIs>` +
+        rings.slice(1).map((r) => `<innerBoundaryIs><LinearRing><coordinates>${ring(r)}</coordinates></LinearRing></innerBoundaryIs>`).join("") +
+        `</Polygon>`;
+      const geometry = (g) =>
+        g.type === "Polygon" ? polygon(g.coordinates)
+        : g.type === "MultiPolygon" ? `<MultiGeometry>${g.coordinates.map(polygon).join("")}</MultiGeometry>`
+        : "";
+      const features = (geojson.features || [geojson])
+        .map((f) => `<Placemark><name>${name}</name><styleUrl>#area</styleUrl>${geometry(f.geometry)}</Placemark>`)
+        .join("\n");
+      return `<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document>
+<name>${name}</name>
+<Style id="area"><LineStyle><color>ff6889b0</color><width>2.5</width></LineStyle><PolyStyle><color>336889b0</color></PolyStyle></Style>
+${features}
+</Document>
+</kml>`;
+    }
+
+    // Le lien KML s'active quand le shapefile est chargé
+    studyAreaPromise.then((geojson) => {
+      const link = document.getElementById("kmlDownload");
+      const kml = geojsonToKml(geojson, "Ankadivory — study area");
+      link.href = URL.createObjectURL(new Blob([kml], { type: "application/vnd.google-earth.kml+xml" }));
+      link.classList.remove("is-disabled");
+      link.removeAttribute("aria-disabled");
+    }).catch(() => {});
+
+    // Carte de l'introduction
+    let zoneMap = null;
+    if (LEAFLET_OK) {
+      zoneMap = L.map("zoneMap", { scrollWheelZoom: false }).setView(STUDY_AREA_CENTER, 14);
+      L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR }).addTo(zoneMap);
+      studyAreaPromise
+        .then((geojson) => {
+          const layer = studyAreaLayer(geojson).addTo(zoneMap);
+          zoneMap.fitBounds(layer.getBounds(), { padding: [24, 24] });
+        })
+        .catch(() => {
+          document.getElementById("zoneStatus").textContent =
+            "The Ankadivory shapefile could not be loaded (check Ankadivory.shp, .dbf and .prj in the repository).";
+        });
+    } else {
+      mapUnavailable("zoneMap");
+    }
+
+    // =============================================
+    // 4. CARTE DE DÉTECTION (couches activables)
+    // =============================================
+    let detectionMap = null;
+    const imageLayers = [];
+
+    // Crée un bouton qui ajoute / retire une couche de la carte
+    function addToggle(bar, def, layer, map) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "layer-toggle";
+      btn.style.setProperty("--c", def.color);
+      btn.innerHTML = '<span class="swatch" aria-hidden="true"></span>';
+      btn.appendChild(document.createTextNode(def.label));
+      const set = (on) => {
+        if (on) layer.addTo(map); else map.removeLayer(layer);
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", String(on));
+      };
+      btn.addEventListener("click", () => set(!map.hasLayer(layer)));
+      bar.appendChild(btn);
+      set(def.visible !== false);
+      return btn;
+    }
+
+    if (LEAFLET_OK) {
+      detectionMap = L.map("detectionMap", { scrollWheelZoom: false });
+      L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR }).addTo(detectionMap);
+      detectionMap.fitBounds(ROI_BOUNDS, { padding: [20, 20] });
+
+      const bar = document.getElementById("layerBar");
+      const status = document.getElementById("detectionStatus");
+      const slider = document.getElementById("opacitySlider");
+
+      // Images (composites, puis futurs résultats)
+      IMAGE_LAYERS.forEach((def) => {
+        const layer = L.imageOverlay(def.url, def.bounds, {
+          opacity: slider.value / 100,
+          className: def.className || "",
+          alt: def.label
+        });
+        imageLayers.push(layer);
+        let btn = null;
+        layer.on("error", () => {
+          detectionMap.removeLayer(layer);
+          if (btn) {
+            btn.disabled = true;
+            btn.classList.remove("active");
+            btn.setAttribute("aria-pressed", "false");
+            btn.title = "Image not found";
+          }
+          status.textContent = `Image not found: ${def.label} (${def.url})`;
+        });
+        btn = addToggle(bar, def, layer, detectionMap);
+      });
+
+      // Cadre de la ROI
+      const roiLayer = L.rectangle(ROI_BOUNDS, {
+        color: "#4a7c59", weight: 2, dashArray: "6 4", fill: false
+      }).bindPopup("<strong>Pléiades ROI</strong><br>Pléiades 1A, 2025-04-25 — 2 m");
+      addToggle(bar, { label: "ROI frame", color: "#4a7c59", visible: true }, roiLayer, detectionMap);
+
+      // Structure circulaire (interprétation visuelle)
+      const circleLayer = L.circle(CIRCLE_CENTER, {
+        radius: CIRCLE_RADIUS_M, color: "#f4c542", weight: 2.5, dashArray: "4 4", fill: false
+      }).bindPopup("<strong>Circular structure</strong><br>Visual interpretation of the false-colour composite (to be confirmed)");
+      addToggle(bar, { label: "Circular structure", color: "#9a7410", visible: true }, circleLayer, detectionMap);
+
+      // Zone d'étude (asynchrone : le groupe se remplit quand le shapefile est chargé)
+      const areaGroup = L.featureGroup();
+      addToggle(bar, { label: "Ankadivory study area", color: "#8f6b4e", visible: true }, areaGroup, detectionMap);
+      studyAreaPromise.then((geojson) => studyAreaLayer(geojson).addTo(areaGroup)).catch(() => {});
+
+      // Outils
+      slider.addEventListener("input", () => imageLayers.forEach((l) => l.setOpacity(slider.value / 100)));
+      document.getElementById("zoomRoi").addEventListener("click", () => detectionMap.fitBounds(ROI_BOUNDS, { padding: [20, 20] }));
+      document.getElementById("zoomArea").addEventListener("click", () => {
+        if (areaGroup.getLayers().length) detectionMap.fitBounds(areaGroup.getBounds(), { padding: [20, 20] });
+        else detectionMap.setView(STUDY_AREA_CENTER, 15);
+      });
+    } else {
+      mapUnavailable("detectionMap");
+    }
+
+    // =============================================
+    // 5. COMPTEURS ANIMÉS (chiffres clés)
+    // =============================================
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function animateCounters() {
-      document.querySelectorAll(".stat .value").forEach((el) => {
-        const target = +el.dataset.target;
+      document.querySelectorAll(".stat [data-target]").forEach((el) => {
+        const target = parseFloat(el.dataset.target);
+        const decimals = parseInt(el.dataset.decimals || "0", 10);
+        if (reduceMotion) { el.textContent = target.toFixed(decimals); return; }
         let start = null;
         const duration = 1200;
         function step(ts) {
-          if (!start) start = ts;
+          if (start === null) start = ts;
           const p = Math.min((ts - start) / duration, 1);
-          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          el.textContent = (target * (1 - Math.pow(1 - p, 3))).toFixed(decimals);
           if (p < 1) requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
       });
     }
-    const statsSection = document.getElementById("donnees");
-    const statsObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            animateCounters();
-            statsObserver.disconnect();
-          }
-        });
-      },
-      { threshold: 0.3 }
-    );
-    statsObserver.observe(statsSection);
+    const statsObserver = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { animateCounters(); statsObserver.disconnect(); }
+    }, { threshold: 0.3 });
+    statsObserver.observe(document.getElementById("donnees"));
 
     // =============================================
-    // 4. SECTION 1 : DÉTECTION DES SITES À FOSSÉS
-    // Boutons cliquables / décliquables :
-    // Sentinel-2, Pléiades, ACP
+    // 6. APPARITION AU SCROLL
     // =============================================
-
-    // Image ROI intégrée directement dans la page (base64, aucune URL externe requise)
-    const ROI_IMAGE_URI = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCABQAFADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDkZLZtXhX7YiwDLBXkbaPbjrj3qHSdFnt76aKYBcRMy7Gzv57EV7JrPg7RdP0y4Mse+4KcTOxY561wlvZiyhleW9heIKxVVILAH0+vpQBUtY5rXRlt5X3zNIzlmPsOP8+lUhfT2tyiqyrCzfPIF3EAjsKvPcw3NxLEu8RqFCjj0qB0gAXDkHr93pQBX0uxgkN4JIxcMih03D36/lViNWAkG0vub7o6fhVVpo7WQTR3JRwQAwXof8mtG68m4ut8Cu6sqswX5VBIBPNAFVbGzgvPMZZUaQ7mQitWBJo9LkkiLfZbiTyzvXDYGT+tUr2R7maARMsU+7jbknAHQGr85urhYLWUFRIf3pDcj6UAFolnC0Rkwk0jcKxzkVfntzDpUl7a7ZfmY7QfvH1+lZTaP9gdZIZFlfd8vmYO0f41JeXl1bRxIqBLduVIOAPrQBj61rurag8uo3lxK4jy+0nCg+wrBtr46/BCrR4UMd2w4ZvfipGuJriFrnzIxGBhl5yfwpILFLOSOaz5yvzRscMo9qAN2BIkWXycpHHHwHGdxHbNQxXDy27zLFyh28HNQ6bqUurCe2ni8pYyXYYwfqavWFuba5MSOGilIz2xmgDPe2Zp/s7MJFXBKp+tbiPBG6pEWYGBdySdR2x7dKhFrL9ukMTMIUmZWYcswPHX+tWtdgtrWeORGCeZFtUIxPPXJ457j8KAKTNskW6Eke1WKoH6HPb+dJd3e9SzYC4zu6gVkPfytCbeXaCVyuOA3oa0POjlt7ZNiKFAQgjqfX3oAW3kWCfe90d7p8noDn07CrAuWecR3YSXqqgElfrVGW6S1u3KQB5COHIyOvoadAsrGS6kZUc8mLoAPQUATf2Hpt3p06WUqxXmd2x2K5wOi9ua5+C1uHuQitIJlbABHTHXP0rUvVMvlSAkF1BbHr6/pWomxbRJ3Ygqpxg/eKn/AAoAiljnTW0K7VM8SozMB8w7/jWlNBDYfZRJMq738iQMMlge4x3zUC3KaqtuYFWABCxyMlRnH8qsSxQ3bGMy7ngYTIR6jrQBntNbR2SpIGxJv2upI5ycZ/EZqjOoubuFbm6kO0DO0YwB6VfXy0CRzOqu5Odwzxknj0qWWKPasUcbNn7rNwF55OaAOevEic2kWdyo2BKo+Zlp11K9qtvNDvXLYVWPKjrWiRGjb5VXzAMDA7VlahLJcT+QgCmM5znqTjv9KAHQ3Uovg2f3pU8EdRU84E6sQxAySc8YrMEoMgjOBx8zVfAJhYFjyOo9aAHTStnEYxxhR7VqzQbdLsyxPypuZB33HP8ALFZd5qlpanatsxlU42u/A+uKmXUFvo8lxucgkDooHQfpQBZ04SRWdxcH5X8nJUnAAzwAPfrVWyubiTznZcyQ8r2yT6/SrFxZXCvDbW+98qCwJwGz/QcUQJFHF5TyEPuO7Pr3JoAQMTJO09uzRBNyOvXPfNXUMV3En2eM+mwOTSWh+zgQNuWfkBnYENx29qSKMwXE9xnErDMaqcD9OlAGfbPJLfSW8nSOQqCevB6VWvrNTN5KFh3Y+55P86mubiX7XvuLY7O8ijGD9asL5dwivDv3M2ME5/HmgDHGmESB9xyKuo/lqEIwcZp9wbmORdwKAHJXHB9KybueUguXADZyRQBPqulNsM6P+8VtpVuQx9D6GtSSwj0fTbKa4iDicElUYjp3o1l4hMVDZk+VGIIwCAN349akutbk137NpzqZGtk8tHAAG3sP/r0Aa1hL9ria4ijxJKmNoOCF/GqFykcjtM+V7OMdTV2YG2iTYrKWBRSnoMDNVGkeWZUMeEbAZnPJFAE0MMbtGQhwv8XXA/8Ar00xQpOgcsmAdwB7f0q/BixBVJkeOVgNmRx70klmHtn2QtMxAU9gMn1oA50yF0aLdmPd8vOStWIUktvLR4yrEZTcD849Qa0JdNtraQw4LnJZivJFU7qO6EEW7AUH5TJywOeAPagA83zD5MjD5lO45xtrktUtpEuCu7Oxsbc10hs7hTPJOFbEYCk8ZJGea5i4kuDfTC6JGDuBP8We9AH/2Q==";
-
-    // Injecte l'image ROI dans l'aperçu de la section "Sites à fossés"
-    const roiPreviewImg = document.getElementById("roiPreviewImg");
-    if (roiPreviewImg) roiPreviewImg.src = ROI_IMAGE_URI;
-    // Emprise de la ROI à Madagascar (zone d'Ankadivory, Antananarivo)
-    const sitesBounds = [[-18.864, 47.474], [-18.814, 47.514]];
-    const sitesCenter = [-18.839199, 47.493650];
-
-    // Composite B1/B2/B3 : fichier JPG présent dans le dépôt (vérifié)
-    const CC_B123_URL = "https://raw.githubusercontent.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-/main/Processings%20/Modified%20Data%20/Color%20Composite/CC-B1B2B3-LSP-Pleaides_JPG.jpg";
-    // Composite B2/B3/B4 : fichier JPG présent dans le dépôt (sous-dossier CC-B2B3B4)
-    const CC_B234_URL = "https://raw.githubusercontent.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-/main/Processings%20/Modified%20Data%20/Color%20Composite/CC-B2B3B4/CC-B2B3B4-LSP-Pleaides_JPG.jpg";
-
-    // Carte unique de la partie "Visual detection" : les deux color composites
-    // s'ajoutent / s'enlèvent avec les boutons (même principe que la carte démo)
-    let ccMap = null;
-    const ccLayers = {};
-    const CC_LAYERS_DEF = {
-      cc123: {
-        btnId: "btnCc123",
-        label: "Composite B1 / B2 / B3",
-        constName: "CC_B123_URL",
-        make: () => loadImageWithFallback(CC_B123_URL, sitesBounds, { opacity: 0.9 })
-      },
-      cc234: {
-        btnId: "btnCc234",
-        label: "Composite B2 / B3 / B4",
-        constName: "CC_B234_URL",
-        make: () => loadImageWithFallback(CC_B234_URL, sitesBounds, { opacity: 0.9 })
-      }
-    };
-
-    function addCcLayer(key) {
-      const def = CC_LAYERS_DEF[key];
-      const btn = document.getElementById(def.btnId);
-      if (!ccMap || !def || ccLayers[key]) return;
-      if (btn) {
-        btn.disabled = true;
-        btn.classList.add("active");
-        btn.setAttribute("aria-pressed", "true");
-      }
-      def.make()
-        .then((layer) => {
-          ccLayers[key] = layer;
-          layer.addTo(ccMap);
-          if (btn) btn.disabled = false;
-        })
-        .catch(() => {
-          if (btn) {
-            btn.classList.remove("active");
-            btn.setAttribute("aria-pressed", "false");
-            btn.disabled = false;
-          }
-          L.popup({ maxWidth: 320 })
-            .setLatLng(sitesCenter)
-            .setContent(
-              "<strong>" + def.label + " : image not found</strong><br>" +
-              "<small>Add its URL in the code (constant " + def.constName + ").</small>"
-            )
-            .openOn(ccMap);
-        });
-    }
-
-    function removeCcLayer(key) {
-      const def = CC_LAYERS_DEF[key];
-      const btn = document.getElementById(def.btnId);
-      if (ccLayers[key]) {
-        ccMap.removeLayer(ccLayers[key]);
-        delete ccLayers[key];
-      }
-      if (btn) {
-        btn.classList.remove("active");
-        btn.setAttribute("aria-pressed", "false");
-      }
-    }
-
-    // Initialisation de la carte des color composites
-    const ccMapEl = document.getElementById("ccMap");
-    if (ccMapEl && typeof L !== "undefined") {
-      ccMap = L.map("ccMap", { scrollWheelZoom: false });
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap contributors"
-      }).addTo(ccMap);
-      ccMap.fitBounds(sitesBounds);
-      Object.keys(CC_LAYERS_DEF).forEach((key) => {
-        document.getElementById(CC_LAYERS_DEF[key].btnId).addEventListener("click", () => {
-          if (ccLayers[key]) {
-            removeCcLayer(key);
-          } else {
-            addCcLayer(key);
-          }
-        });
-      });
-      // Composite B1/B2/B3 affiché par défaut
-      addCcLayer("cc123");
-    }
-
-    // Délimitation administrative (KML) du district du site :
-    // Antananarivo Renivohitra (Analamanga, Madagascar) — source : GADM v4.1
-    const DISTRICT_KML = `<?xml version="1.0" encoding="UTF-8"?>
-<kml xmlns="http://www.opengis.net/kml/2.2">
-  <Document>
-    <name>District of Antananarivo Renivohitra (Analamanga, Madagascar)</name>
-    <Style id="styleDistrict">
-      <LineStyle><color>ff2a7c4a</color><width>3</width></LineStyle>
-      <PolyStyle><color>332a7c4a</color></PolyStyle>
-    </Style>
-    <Placemark>
-      <name>District Antananarivo Renivohitra</name>
-      <description>Administrative boundary of the district (source: GADM v4.1). Contains the Ankadivory study area (-18.839199, 47.493650).</description>
-      <styleUrl>#styleDistrict</styleUrl>
-      <MultiGeometry>
-        <Polygon>
-          <tessellate>1</tessellate>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>
-                47.4754,-18.8739,0 47.4697,-18.8704,0 47.4655,-18.8607,0 47.4731,-18.861,0 47.4771,-18.8567,0 47.4796,-18.8462,0 47.4862,-18.8457,0 47.4858,-18.8434,0 47.4821,-18.8431,0 47.4791,-18.8404,0 47.4837,-18.8347,0 47.4937,-18.838,0 47.4979,-18.8429,0 47.4936,-18.8497,0 47.495,-18.8516,0 47.5223,-18.8482,0 47.5307,-18.851,0 47.5503,-18.8745,0 47.5584,-18.8794,0 47.5579,-18.8865,0 47.5601,-18.8907,0 47.5677,-18.894,0 47.5737,-18.9119,0 47.577,-18.9164,0 47.5773,-18.9308,0 47.5603,-18.9326,0 47.5493,-18.9378,0 47.5473,-18.9441,0 47.5427,-18.9484,0 47.539,-18.9482,0 47.5386,-18.9507,0 47.5354,-18.9508,0 47.5323,-18.9548,0 47.5293,-18.954,0 47.5254,-18.9477,0 47.5109,-18.9454,0 47.5013,-18.9421,0 47.4923,-18.9234,0 47.4987,-18.9091,0 47.4948,-18.8961,0 47.4885,-18.8869,0 47.4754,-18.8739,0
-              </coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-  </Document>
-</kml>`;
-
-    // Carte de la partie Introduction : zone du site (shapefile Ankadivory.shp)
-    let zoneKmlMap = null;
-    const zoneKmlMapEl = document.getElementById("zoneKmlMap");
-    if (zoneKmlMapEl && typeof L !== "undefined") {
-      zoneKmlMap = L.map("zoneKmlMap");
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      }).addTo(zoneKmlMap);
-
-      // Vue centrée sur le site (le shapefile de la zone se charge juste après)
-      zoneKmlMap.setView(sitesCenter, 14);
-
-      // Shapefile de la zone du site (hébergé sur GitHub) — Ankadivory.shp
-      // shpjs reconstruit l'URL en ajoutant .shp / .dbf / .prj / .cpg
-      const ANKADIVORY_SHP_URL = "https://raw.githubusercontent.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-/main/Ankadivory";
-      if (typeof shp !== "undefined") {
-        shp(ANKADIVORY_SHP_URL)
-          .then((geojson) => {
-            const shpLayer = L.geoJSON(geojson, {
-              style: { color: "#b08968", weight: 2.5, fillColor: "#b08968", fillOpacity: 0.15 },
-              onEachFeature: (feature, layer) =>
-                layer.bindPopup("<strong>Site area — Ankadivory</strong><br>Shapefile: Ankadivory.shp")
-            }).addTo(zoneKmlMap);
-            zoneKmlMap.fitBounds(shpLayer.getBounds(), { padding: [24, 24] });
-          })
-          .catch((err) => {
-            console.warn("Ankadivory shapefile failed to load:", err);
-            L.popup({ maxWidth: 320 })
-              .setLatLng(sitesCenter)
-              .setContent("<strong>Ankadivory.shp shapefile not found</strong><br><small>Check that the file is present at the root of the GitHub repository (with .dbf, .prj, .cpg).</small>")
-              .openOn(zoneKmlMap);
-          });
-      }
-    }
-
-    // Lien de téléchargement du fichier KML (généré depuis la page)
-    const kmlDownload = document.getElementById("kmlDownload");
-    if (kmlDownload) {
-      kmlDownload.href =
-        "data:application/vnd.google-earth.kml+xml;charset=utf-8," +
-        encodeURIComponent(DISTRICT_KML);
-    }
-
-    // À MODIFIER : URLs de vos images Sentinel-2 et Pléiades (ex: raw.githubusercontent.com)
-    const SENTINEL2_IMAGE_URL = "https://raw.githubusercontent.com/ton-user/Remote-Sensing-Project-Frery-Doumbia-/main/Processings/Sentinel2/ROI_SENTINEL2_JPG.jpg";
-    const PLEIADES_IMAGE_URL = "https://raw.githubusercontent.com/ton-user/Remote-Sensing-Project-Frery-Doumbia-/main/Processings/Pleiades/ROI_PLEIADES_JPG.jpg";
-
-    let sitesMap = null;
-    const siteLayers = {};
-    const siteLoaded = {};
-
-    // GeoJSON de la trace du feu, partagé par toutes les cartes
-    const FIRE_GEOJSON = {
-      type: "FeatureCollection",
-      features: [{
-        type: "Feature",
-        properties: {
-          name: "Fire trace — Gironde 2026",
-          date: "2026-07-14",
-          surface_ha: 385,
-          cause: "Simulated fire"
-        },
-        geometry: {
-          type: "Polygon",
-          coordinates: [[[2.35, 48.86], [2.41, 48.855], [2.44, 48.83], [2.42, 48.79], [2.36, 48.795], [2.33, 48.82], [2.325, 48.85], [2.35, 48.86]]]
-        }
-      }]
-    };
-
-    function loadImageWithFallback(url, bounds, options) {
-      return new Promise((resolve, reject) => {
-        fetch(url, { method: 'HEAD' })
-          .then((response) => {
-            if (response.ok) resolve(L.imageOverlay(url, bounds, options));
-            else reject(new Error(`Image not found: ${url} (HTTP ${response.status})`));
-          })
-          .catch(() => {
-            const testImg = new Image();
-            testImg.crossOrigin = "anonymous";
-            testImg.onload = () => resolve(L.imageOverlay(url, bounds, options));
-            testImg.onerror = () => reject(new Error(`Failed to load image: ${url}`));
-            testImg.src = url;
-          });
-      });
-    }
-
-    // Définition des 3 couches de la section "Sites à fossés"
-    const SITE_LAYERS_DEF = {
-      sentinel2: {
-        btnId: "btnSentinel2",
-        label: "Sentinel-2",
-        make: () => loadImageWithFallback(SENTINEL2_IMAGE_URL, sitesBounds, { opacity: 0.75 })
-      },
-      pleiades: {
-        btnId: "btnPleiades",
-        label: "Pléiades",
-        make: () => loadImageWithFallback(PLEIADES_IMAGE_URL, sitesBounds, { opacity: 0.85 })
-      },
-      acp: {
-        btnId: "btnACP",
-        label: "ACP",
-        make: () => Promise.resolve(L.imageOverlay(ROI_IMAGE_URI, sitesBounds, { opacity: 0.8 }))
-      }
-    };
-
-    if (typeof L !== "undefined") {
-      sitesMap = L.map("sitesMap").setView(sitesCenter, 14);
-
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      }).addTo(sitesMap);
-
-      // Emprise de la ROI + marqueur du site
-      L.rectangle(sitesBounds, {
-        color: "#4a7c59",
-        weight: 2,
-        fill: false,
-        dashArray: "6 4"
-      }).addTo(sitesMap).bindPopup("ROI extent — ditched sites");
-
-      L.marker(sitesCenter).addTo(sitesMap)
-        .bindPopup("<strong>Ditched site — Ankadivory</strong><br>Antananarivo, Madagascar");
-
-      // Ajoute une couche (cliquage) — sans basculer l'état du bouton
-      function addSiteLayer(key) {
-        const def = SITE_LAYERS_DEF[key];
-        const btn = document.getElementById(def.btnId);
-        if (siteLayers[key]) return;
-        btn.classList.add("active");
-        btn.setAttribute("aria-pressed", "true");
-        if (siteLoaded[key]) {
-          siteLayers[key] = siteLoaded[key];
-          siteLayers[key].addTo(sitesMap);
-        } else {
-          btn.disabled = true;
-          def.make()
-            .then((layer) => {
-              siteLoaded[key] = layer;
-              siteLayers[key] = layer;
-              layer.addTo(sitesMap);
-            })
-            .catch((err) => {
-              console.error(`Layer error ${def.label}:`, err);
-              btn.classList.remove("active");
-              btn.setAttribute("aria-pressed", "false");
-              L.popup({ maxWidth: 320 })
-                .setLatLng(sitesCenter)
-                .setContent(
-                  `<strong>Image ${def.label} not found</strong><br>` +
-                  `<small>Check the image URL in the code.</small>`
-                )
-                .openOn(sitesMap);
-            })
-            .finally(() => { btn.disabled = false; });
-        }
-      }
-
-      // Retire une couche (décliquage) — sans basculer l'état du bouton
-      function removeSiteLayer(key) {
-        const def = SITE_LAYERS_DEF[key];
-        const btn = document.getElementById(def.btnId);
-        if (siteLayers[key]) {
-          sitesMap.removeLayer(siteLayers[key]);
-          delete siteLayers[key];
-        }
-        btn.classList.remove("active");
-        btn.setAttribute("aria-pressed", "false");
-      }
-
-      // Gestion cliquable / décliquable de chaque bouton
-      Object.keys(SITE_LAYERS_DEF).forEach((key) => {
-        document.getElementById(SITE_LAYERS_DEF[key].btnId).addEventListener("click", () => {
-          if (siteLayers[key]) removeSiteLayer(key);
-          else addSiteLayer(key);
-        });
-      });
-
-      // État initial : active réellement les couches des boutons marqués .active
-      Object.keys(SITE_LAYERS_DEF).forEach((key) => {
-        const btn = document.getElementById(SITE_LAYERS_DEF[key].btnId);
-        if (btn.classList.contains("active")) {
-          btn.classList.remove("active");
-          btn.setAttribute("aria-pressed", "false");
-          addSiteLayer(key);
-        }
-      });
-    } else {
-      document.getElementById("sitesMap").innerHTML =
-        '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#8b8266; font-size:0.9rem; padding:1.5rem;">Leaflet not loaded. The map cannot be displayed.</div>';
-    }
-
-    // =============================================
-    // 5. CARTE NDVI AVEC SOLUTION ULTIME
-    // =============================================
-    let ndviMap = null;
-    let ndviBeforeLayer = null;
-    let ndviAfterLayer = null;
-    const girondeBounds = [[44.5, -1.0], [45.5, 0.5]]; // Coordonnées de la Gironde (À AJUSTER SI NÉCESSAIRE)
-
-    // ==== INITIALISATION DE LA CARTE NDVI ====
-    if (typeof L !== "undefined") {
-      ndviMap = L.map("ndviMap").setView([44.8378, -0.5792], 10);
-
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      }).addTo(ndviMap);
-
-      // =============================================
-      // À MODIFIER ICI
-      // =============================================
-      const beforeImageUrl = "https://raw.githubusercontent.com/ton-user/Remote-Sensing-Project-Frery-Doumbia-/main/Processings/Modified%20Data/Indices/NDVI/Before%20the%20fire/ROI_CC_NDVI_AV_CUT_JPG.jpg";
-      const afterImageUrl = "https://raw.githubusercontent.com/ton-user/Remote-Sensing-Project-Frery-Doumbia-/main/Processings/Modified%20Data/Indices/NDVI/After%20the%20fire/ROI_CC_NDVI_AP_CUT_JPG.jpg";
-      // =============================================
-
-      const statusElement = document.getElementById("ndviStatus");
-      statusElement.classList.add("loading");
-      statusElement.textContent = "Loading NDVI images...";
-
-      Promise.all([
-        loadImageWithFallback(beforeImageUrl, girondeBounds, {
-          opacity: 0.7,
-          zIndex: 10,
-          interactive: false
-        }),
-        loadImageWithFallback(afterImageUrl, girondeBounds, {
-          opacity: 0.7,
-          zIndex: 10,
-          interactive: false
-        })
-      ])
-        .then(([beforeLayer, afterLayer]) => {
-          ndviBeforeLayer = beforeLayer;
-          ndviAfterLayer = afterLayer;
-
-          ndviBeforeLayer.addTo(ndviMap);
-          statusElement.style.display = "none";
-
-          document.getElementById("ndviBeforeBtn").addEventListener("click", () => {
-            ndviMap.removeLayer(ndviAfterLayer);
-            ndviBeforeLayer.addTo(ndviMap);
-            document.getElementById("ndviBeforeBtn").classList.add("active");
-            document.getElementById("ndviAfterBtn").classList.remove("active");
-          });
-
-          document.getElementById("ndviAfterBtn").addEventListener("click", () => {
-            ndviMap.removeLayer(ndviBeforeLayer);
-            ndviAfterLayer.addTo(ndviMap);
-            document.getElementById("ndviBeforeBtn").classList.remove("active");
-            document.getElementById("ndviAfterBtn").classList.add("active");
-          });
-        })
-        .catch((error) => {
-          console.error("NDVI error:", error);
-          statusElement.classList.remove("loading");
-          statusElement.classList.add("error");
-          statusElement.innerHTML = `
-            <strong>Error loading the NDVI images</strong><br>
-            <small>Please check that:</small><br>
-            <ol style="text-align: left; margin: 0.5rem 0;">
-              <li>The images exist on GitHub</li>
-              <li>The URLs are correct (case-sensitive)</li>
-              <li>The repository is public</li>
-            </ol>
-            <small>Tested URL: ${beforeImageUrl}</small>
-          `;
-        });
-    } else {
-      document.getElementById("ndviMap").innerHTML =
-        '<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#8b8266; font-size:0.9rem; padding:1.5rem;">Leaflet not loaded. The map cannot be displayed.</div>';
-    }
-
-    // =============================================
-    // 6. CARTE INTERACTIVE LEAFLET
-    // =============================================
-    let osmMap = null;
-    if (typeof L !== "undefined") {
-      osmMap = L.map("osmMap").setView([48.8566, 2.3522], 12);
-
-      const osmBase = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      }).addTo(osmMap);
-
-      const occupationLayer = L.geoJSON({
-        type: "FeatureCollection",
-        features: [
-          {
-            type: "Feature",
-            properties: { name: "Agricultural zone", type: "Agriculture" },
-            geometry: {
-              type: "Polygon",
-              coordinates: [[[2.30, 48.87], [2.40, 48.87], [2.40, 48.83], [2.30, 48.83], [2.30, 48.87]]]
-            }
-          },
-          {
-            type: "Feature",
-            properties: { name: "Urban zone", type: "Urban" },
-            geometry: {
-              type: "Polygon",
-              coordinates: [[[2.32, 48.86], [2.37, 48.86], [2.37, 48.84], [2.32, 48.84], [2.32, 48.86]]]
-            }
-          }
-        ]
-      }, {
-        style: (f) => ({
-          color: "#4a7c59",
-          weight: 2,
-          fillOpacity: 0.25,
-          fillColor: { Agriculture: "#f4c542", Urban: "#55616f" }[f.properties.type]
-        }),
-        onEachFeature: (f, layer) => layer.bindPopup(`<strong>${f.properties.name}</strong><br>${f.properties.type}`)
-      }).addTo(osmMap);
-
-      const hydroLayer = L.polyline([[48.86, 2.32], [48.85, 2.38], [48.83, 2.42], [48.81, 2.47]], {
-        color: "#4a7c59",
-        weight: 4,
-        opacity: 0.8
-      }).bindPopup("Main watercourse");
-
-      const feuLayer = L.geoJSON(FIRE_GEOJSON, {
-        style: {
-          color: "#ef4444",
-          weight: 3,
-          fillOpacity: 0.3,
-          fillColor: "#ef4444",
-          dashArray: "6 4"
-        },
-        onEachFeature: (f, layer) => layer.bindPopup(
-          `<strong>${f.properties.name}</strong><br>` +
-          `Date: ${f.properties.date}<br>Area: ${f.properties.surface_ha} ha<br>` +
-          `<em>${f.properties.cause}</em>`
-        )
-      }).addTo(osmMap);
-
-      const layerMap = {
-        "layer-occupation": occupationLayer,
-        "layer-ndvi": L.tileLayer(""), // Placeholder
-        "layer-hydro": hydroLayer,
-        "layer-feu": feuLayer
-      };
-
-      document.querySelectorAll('.layer-item input[data-layer]').forEach(cb => {
-        cb.addEventListener("change", () => {
-          const layer = layerMap[cb.dataset.layer];
-          if (!layer) return;
-          if (cb.checked) layer.addTo(osmMap);
-          else osmMap.removeLayer(layer);
-        });
-      });
-    }
-
-    // =============================================
-    // 7. MODÉLISATION CA-MARKOV
-    // =============================================
-    const HORIZONS = [10, 20, 30, 40, 60, 100];
-    const MARKOV_STATS = {
-      10: { veg: 38, agri: 32, urb: 20, eau: 10 },
-      20: { veg: 35, agri: 29, urb: 26, eau: 10 },
-      30: { veg: 32, agri: 26, urb: 32, eau: 10 },
-      40: { veg: 29, agri: 23, urb: 38, eau: 10 },
-      60: { veg: 24, agri: 18, urb: 48, eau: 10 },
-      100: { veg: 17, agri: 12, urb: 61, eau: 10 }
-    };
-
-    const MARKOV_ZONES = [
-      { coords: [[2.30, 48.87], [2.46, 48.87], [2.46, 48.82], [2.30, 48.82]], from: "agri", to: "urb", switchYear: 30 },
-      { coords: [[2.40, 48.86], [2.50, 48.86], [2.50, 48.81], [2.40, 48.81]], from: "veg", to: "agri", switchYear: 40 },
-      { coords: [[2.30, 48.82], [2.42, 48.82], [2.42, 48.77], [2.30, 48.77]], from: "agri", to: "urb", switchYear: 20 }
-    ];
-    const CLASS_COLORS = { veg: "#1f8a4c", agri: "#f4c542", urb: "#55616f", eau: "#1e5aa8" };
-    const CLASS_NAMES = { veg: "Vegetation", agri: "Agriculture", urb: "Urban", eau: "Water" };
-
-    let markovMap = null, markovLayers = {}, playTimer = null;
-    const markovSlider = document.getElementById("markovSlider");
-    const markovPlay = document.getElementById("markovPlay");
-
-    if (typeof L !== "undefined") {
-      markovMap = L.map("markovMap").setView([48.82, 2.42], 12);
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      }).addTo(markovMap);
-
-      const feuMarkovLayer = L.geoJSON(FIRE_GEOJSON, {
-        style: { color: "#ef4444", weight: 3, fillOpacity: 0.35, fillColor: "#ef4444", dashArray: "6 4" },
-        onEachFeature: (f, layer) => layer.bindPopup(
-          `<strong>${f.properties.name}</strong><br>Area: ${f.properties.surface_ha} ha`
-        )
-      }).addTo(markovMap);
-
-      function getLayer(years) {
-        if (!markovLayers[years]) {
-          markovLayers[years] = L.layerGroup(
-            MARKOV_ZONES.map(z => {
-              const cls = years >= z.switchYear ? z.to : z.from;
-              return L.polygon(z.coords, {
-                color: "#4b4433",
-                weight: 1.5,
-                fillColor: CLASS_COLORS[cls],
-                fillOpacity: 0.65
-              }).bindPopup(`<strong>${CLASS_NAMES[cls]}</strong><br>Horizon: +${years} years`);
-            })
-          );
-        }
-        return markovLayers[years];
-      }
-
-      function showHorizon(years) {
-        Object.values(markovLayers).forEach(l => markovMap.removeLayer(l));
-        getLayer(years).addTo(markovMap);
-        const s = MARKOV_STATS[years];
-        document.getElementById("markovYear").textContent = `Year: ${2026 + years}`;
-        document.getElementById("markovYearLabel").textContent = `+${years} years`;
-        ["Veg", "Agri", "Urb", "Eau"].forEach(key => {
-          document.getElementById(`pct${key}`).textContent = s[key.toLowerCase()] + " %";
-          document.getElementById(`bar${key}`).style.width = s[key.toLowerCase()] + "%";
-        });
-        markovSlider.value = HORIZONS.indexOf(years);
-        markovSelect.value = String(years);
-        document.querySelectorAll('.timeline .years button').forEach(b =>
-          b.classList.toggle("active", +b.dataset.years === years)
-        );
-      }
-
-      const markovSelect = document.getElementById("markovSelect");
-      markovSlider.addEventListener("input", () => showHorizon(HORIZONS[+markovSlider.value]));
-      markovSelect.addEventListener("change", () => showHorizon(+markovSelect.value));
-      document.querySelectorAll('.timeline .years button').forEach(b =>
-        b.addEventListener("click", () => showHorizon(+b.dataset.years))
-      );
-      markovPlay.addEventListener("click", () => {
-        if (playTimer) {
-          clearInterval(playTimer);
-          playTimer = null;
-          markovPlay.textContent = "Play";
-          return;
-        }
-        markovPlay.textContent = "Pause";
-        let i = 0;
-        playTimer = setInterval(() => {
-          showHorizon(HORIZONS[i % HORIZONS.length]);
-          i++;
-        }, 1600);
-      });
-      showHorizon(10);
-    }
-
-    // =============================================
-    // 8. ANIMATIONS AU SCROLL
-    // =============================================
-    document.querySelectorAll("section, .card, .step, .stat").forEach(el => el.classList.add("reveal"));
-    document.querySelectorAll(".grid .card, .stats .stat").forEach((el, i) => {
+    document.querySelectorAll("section, .card, .step, .stat").forEach((el) => el.classList.add("reveal"));
+    document.querySelectorAll(".grid .card, .stats .stat").forEach((el) => {
+      const i = [...el.parentElement.children].indexOf(el);
       el.classList.add("delay-" + ((i % 3) + 1));
     });
     const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add("visible");
-          revealObserver.unobserve(e.target);
-        }
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("visible"); revealObserver.unobserve(e.target); }
       });
     }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
     // =============================================
-    // 9. REDIMENSIONNEMENT DES CARTES
+    // 7. REDIMENSIONNEMENT DES CARTES
     // =============================================
     let resizeTimer = null;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        if (typeof L !== "undefined") {
-          [sitesMap, osmMap, markovMap, ndviMap, zoneKmlMap, ccMap].forEach(map => map && map.invalidateSize());
-        }
+        [zoneMap, detectionMap].forEach((m) => m && m.invalidateSize());
       }, 200);
-    });
-
-    // =============================================
-    // 10. FORMULAIRE DE CONTACT
-    // =============================================
-    document.getElementById("contactForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      document.getElementById("formMsg").style.display = "block";
-      e.target.reset();
-      setTimeout(() => {
-        document.getElementById("formMsg").style.display = "none";
-      }, 3000);
     });
   </script>
 </body>
