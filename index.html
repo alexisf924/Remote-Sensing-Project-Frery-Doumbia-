@@ -594,13 +594,26 @@
       <div class="step">
         <div class="num">7</div>
         <div>
+          <h3>Machine learning — KNN regression</h3>
+          <p>
+            K-nearest neighbours (KNN) regression: the value of each pixel is
+            predicted from the k most spectrally similar reference pixels,
+            producing continuous surfaces (vegetation fraction, moisture) that
+            reveal the ditch signatures.
+          </p>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">▼</div>
+      <div class="step">
+        <div class="num">8</div>
+        <div>
           <h3>Deep learning — convolutional neural network</h3>
           <p>A convolutional neural network (CNN), trained on Pléiades image patches, detects the circular ditch structures automatically.</p>
         </div>
       </div>
       <div class="arrow" aria-hidden="true">▼</div>
       <div class="step">
-        <div class="num">8</div>
+        <div class="num">9</div>
         <div>
           <h3>Data fusion</h3>
           <p>Pan-sharpening of the Pléiades images, Sentinel-2 / Pléiades overlay and majority vote between the classifications to map the probable sites.</p>
@@ -608,7 +621,7 @@
       </div>
       <div class="arrow" aria-hidden="true">▼</div>
       <div class="step">
-        <div class="num green">9</div>
+        <div class="num green">10</div>
         <div>
           <h3>Prediction — Markov chains and CA-Markov</h3>
           <p>Markov chains coupled with cellular automata (CA-Markov) to simulate future land-cover changes around the sites.</p>
@@ -722,6 +735,53 @@
         </p>
       </div>
     </div>
+
+    <h3 class="subsection-title">Land-cover classification — K-Means (Corine Land Cover nomenclature)</h3>
+    <p class="subsection-intro">
+      An unsupervised <strong>K-Means</strong> classification is applied to
+      the site zone to produce a land-cover map (land occupation). The
+      resulting spectral classes are then interpreted using the
+      <strong>Corine Land Cover (CLC)</strong> nomenclature, adapted to the
+      context of the Madagascar Highlands.
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>K-Means classification of the zone</h3>
+        <p>
+          The K-Means algorithm clusters the pixels of the site zone by
+          spectral similarity, using the satellite bands and the vegetation
+          indices (NDVI, CTVI) as input variables. Without any prior training
+          samples, it iteratively assigns each pixel to the nearest cluster
+          centre, producing <strong>homogeneous land-cover classes</strong>.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>Classes interpreted with the Corine Land Cover nomenclature</h3>
+        <p>
+          Each K-Means cluster is labelled with the CLC classes closest to the
+          local reality: <strong>rice fields</strong> (CLC 213 — rice paddies),
+          <strong>non-irrigated arable land and dry crops</strong> (CLC 211),
+          <strong>complex cultivation patterns</strong> (CLC 242),
+          <strong>broad-leaved forest and shrubland</strong> (CLC 311 / 324),
+          <strong>bare soils</strong> (CLC 332) and
+          <strong>discontinuous urban fabric</strong> (CLC 112).
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">3</div>
+        <h3>Reading the site occupation</h3>
+        <p>
+          The land-cover map locates the units of the ditched site:
+          <strong>rice fields</strong> in the valleys (tara),
+          <strong>dry crops</strong> on the slopes, natural vegetation and
+          bare soils on the hilltop. The filled ditches appear as narrow,
+          concentric <strong>class anomalies</strong> inside the surrounding
+          occupation, which completes the visual detection on the composites.
+        </p>
+      </div>
+    </div>
   </section>
 
   <!-- ===== DATA ANALYSIS ===== -->
@@ -750,6 +810,16 @@
           K-Means and Isocluster group the pixels into homogeneous classes
           (vegetation, bare soils, structures) without prior training
           samples.
+        </p>
+      </div>
+      <div class="card">
+        <h3>KNN regression</h3>
+        <p>
+          K-nearest neighbours regression predicts, for every pixel, a
+          continuous value from the k most similar reference pixels. It
+          maps the ditch signatures as continuous anomalies (vegetation
+          fraction, moisture) instead of hard classes — detailed in the
+          <a href="#data-fusion">Data Fusion</a> part.
         </p>
       </div>
       <div class="card">
@@ -804,6 +874,52 @@
           Majority vote between the machine learning and deep learning
           classifications and the indices to produce the final map of the
           probable sites.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">KNN-Regression models</h3>
+    <p class="subsection-intro">
+      The KNN regression (k-nearest neighbours) completes the machine
+      learning chain: it provides continuous prediction surfaces that feed
+      the fusion, alongside the hard classifications and the CNN detection.
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>Principle of the model</h3>
+        <p>
+          KNN regression is a <strong>non-parametric</strong> method: no
+          equation is learned. For each pixel, the algorithm searches in the
+          spectral space (Pléiades and Sentinel-2 bands, NDVI, CTVI) for the
+          <strong>k reference pixels most similar</strong> to it, and predicts
+          the value as the <strong>distance-weighted average</strong> of these
+          neighbours. The result is a continuous surface, not a class map.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>Application to ditched sites</h3>
+        <p>
+          Reference pixels taken inside and outside the known ditches allow
+          the model to estimate, for every pixel of the ROI, continuous
+          variables such as the <strong>vegetation fraction</strong> and the
+          <strong>soil moisture</strong>. The filled ditches then appear as
+          <strong>continuous anomalies</strong> rather than hard classes,
+          which preserves the subtlety of their signature (gradient between
+          the ditch, the embankment and the surrounding fields).
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">3</div>
+        <h3>Role in the fusion</h3>
+        <p>
+          The KNN prediction surfaces are combined with the K-Means and
+          Isocluster classes, the PCA / MNF components and the CNN
+          detections. This <strong>soft information</strong> complements the
+          hard classifications: it weights the <strong>majority vote</strong>
+          of the decision-level fusion and helps to separate a true ditch
+          signature from simple soil or moisture variations.
         </p>
       </div>
     </div>
