@@ -782,6 +782,24 @@
         </p>
       </div>
     </div>
+
+    <h3 class="subsection-title">Interactive map — K-Means land cover vs Google Satellite</h3>
+    <p class="subsection-intro">
+      The K-Means land-cover map can be displayed on its real footprint and
+      compared with the very high resolution Google Satellite imagery:
+      activate the layers with the buttons below (K-Means classification,
+      OpenStreetMap and Google Satellite basemaps).
+    </p>
+    <div class="map-panel">
+      <div id="kmeansMap" class="map"></div>
+      <p class="map-status" id="kmeansStatus" role="status"></p>
+    </div>
+    <div class="map-tools">
+      <div class="layer-bar" id="kmeansBar" aria-label="K-Means map layers"></div>
+      <div class="map-actions">
+        <button type="button" class="chip" id="zoomKmeans">Zoom to the site</button>
+      </div>
+    </div>
   </section>
 
   <!-- ===== DATA ANALYSIS ===== -->
@@ -1050,6 +1068,17 @@
       }
     ];
 
+    // Classification K-Means (occupation du sol) : À MODIFIER — le raster Idrisi
+    // (K_Means_AF_CUT_Reclass.rst) n'est pas affichable par un navigateur. Exportez la
+    // classification en JPG géoréférencé (avec un .jgw), déposez-le dans
+    // classifications/kmeans/ et remplacez l'URL ci-dessous. Ajustez aussi les bounds
+    // (KMEANS_BOUNDS) si l'emprise de la classification diffère de la ROI Pléiades.
+    const KMEANS_URL = REPO_RAW + "classifications/kmeans/K-Means-LC_JPG.jpg";
+    const KMEANS_BOUNDS = ROI_BOUNDS;
+
+    // Fond Google Satellite (tuiles XYZ, pour comparaison avec la classification)
+    const GOOGLE_SAT_URL = "https://mt{rand}/vt/lyrs=s&x={x}&y={y}&z={z}";
+
     const LEAFLET_OK = typeof L !== "undefined";
     const OSM_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
     const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
@@ -1240,7 +1269,51 @@ ${features}
     }
 
     // =============================================
-    // 5. COMPTEURS ANIMÉS (chiffres clés)
+    // 5. CARTE K-MEANS (occupation du sol) + FOND GOOGLE SATELLITE
+    // =============================================
+    let kmeansMap = null;
+
+    if (LEAFLET_OK) {
+      kmeansMap = L.map("kmeansMap", { scrollWheelZoom: false });
+      const osmKm = L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR }).addTo(kmeansMap);
+      kmeansMap.fitBounds(KMEANS_BOUNDS, { padding: [20, 20] });
+
+      const kmBar = document.getElementById("kmeansBar");
+      const kmStatus = document.getElementById("kmeansStatus");
+
+      // Image de la classification K-Means (activable, avec message d'erreur si absente)
+      const kmeansLayer = L.imageOverlay(KMEANS_URL, KMEANS_BOUNDS, {
+        opacity: 0.85, alt: "K-Means land cover"
+      });
+      let kmeansBtn = null;
+      kmeansLayer.on("error", () => {
+        kmeansMap.removeLayer(kmeansLayer);
+        if (kmeansBtn) {
+          kmeansBtn.disabled = true;
+          kmeansBtn.classList.remove("active");
+          kmeansBtn.setAttribute("aria-pressed", "false");
+          kmeansBtn.title = "Image not found";
+        }
+        kmStatus.textContent = "K-Means image not found: export the classification as a georeferenced JPG, upload it to classifications/kmeans/ in the repository, then update KMEANS_URL in the code.";
+      });
+      kmeansBtn = addToggle(kmBar, { label: "K-Means land cover", color: "#7a6a9a", visible: true }, kmeansLayer, kmeansMap);
+
+      // Fonds de carte comparables : Google Satellite et OpenStreetMap
+      const googleLayer = L.tileLayer(GOOGLE_SAT_URL, {
+        maxZoom: 20, attribution: "Imagery &copy; Google", subdomains: ["mt0", "mt1", "mt2", "mt3"]
+      });
+      addToggle(kmBar, { label: "Google Satellite", color: "#446a92", visible: false }, googleLayer, kmeansMap);
+      addToggle(kmBar, { label: "OpenStreetMap", color: "#4a7c59", visible: true }, osmKm, kmeansMap);
+
+      document.getElementById("zoomKmeans").addEventListener("click", () => {
+        kmeansMap.fitBounds(KMEANS_BOUNDS, { padding: [20, 20] });
+      });
+    } else {
+      mapUnavailable("kmeansMap");
+    }
+
+    // =============================================
+    // 6. COMPTEURS ANIMÉS (chiffres clés)
     // =============================================
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function animateCounters() {
@@ -1265,7 +1338,7 @@ ${features}
     statsObserver.observe(document.getElementById("donnees"));
 
     // =============================================
-    // 6. APPARITION AU SCROLL
+    // 7. APPARITION AU SCROLL
     // =============================================
     document.querySelectorAll("section, .card, .step, .stat").forEach((el) => el.classList.add("reveal"));
     document.querySelectorAll(".grid .card, .stats .stat").forEach((el) => {
@@ -1280,13 +1353,13 @@ ${features}
     document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
     // =============================================
-    // 7. REDIMENSIONNEMENT DES CARTES
+    // 8. REDIMENSIONNEMENT DES CARTES
     // =============================================
     let resizeTimer = null;
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        [zoneMap, detectionMap].forEach((m) => m && m.invalidateSize());
+        [zoneMap, detectionMap, kmeansMap].forEach((m) => m && m.invalidateSize());
       }, 200);
     });
   </script>
