@@ -164,6 +164,12 @@
     .map-status { color: #9b3d2e; font-size: 0.85rem; margin-top: 0.6rem; min-height: 1.2em; }
     .map-status:empty { display: none; }
 
+    /* Encart spécifique : land use / land cover de la zone */
+    .map-encart { margin-top: 1.6rem; }
+    .map-encart h3 { padding-right: 3.2rem; }
+    .map-encart .map-panel { margin: 1.2rem 0 0; }
+    .map-encart .map-tools { margin-bottom: 0; }
+
     /* Composite couleurs naturelles : l'export JPG est très sombre, on l'éclaircit à l'affichage */
     .leaflet-image-layer.img-brighten { filter: brightness(2.6) saturate(1.15); }
 
@@ -736,7 +742,7 @@
       </div>
     </div>
 
-    <h3 class="subsection-title">Land-cover classification — K-Means (Corine Land Cover nomenclature)</h3>
+<h3 class="subsection-title">Land-cover classification — K-Means (Corine Land Cover nomenclature)</h3>
     <p class="subsection-intro">
       An unsupervised <strong>K-Means</strong> classification is applied to
       the site zone to produce a land-cover map (land occupation). The
@@ -783,21 +789,25 @@
       </div>
     </div>
 
-    <h3 class="subsection-title">Interactive map — K-Means land cover vs Google Satellite</h3>
-    <p class="subsection-intro">
-      The K-Means land-cover map can be displayed on its real footprint and
-      compared with the very high resolution Google Satellite imagery:
-      activate the layers with the buttons below (K-Means classification,
-      OpenStreetMap and Google Satellite basemaps).
-    </p>
-    <div class="map-panel">
-      <div id="kmeansMap" class="map"></div>
-      <p class="map-status" id="kmeansStatus" role="status"></p>
-    </div>
-    <div class="map-tools">
-      <div class="layer-bar" id="kmeansBar" aria-label="K-Means map layers"></div>
-      <div class="map-actions">
-        <button type="button" class="chip" id="zoomKmeans">Zoom to the site</button>
+    <h3 class="subsection-title">Interactive map — Land use / Land cover of the zone</h3>
+    <div class="card def-encart map-encart">
+      <div class="num">LC</div>
+      <h3>Land-use, land cover of the zone</h3>
+      <p>
+        The K-Means land-cover classification of the site area is displayed on
+        its real footprint. Use the buttons to compare it with the very high
+        resolution Google Satellite imagery: the K-Means land-cover image, the
+        OpenStreetMap basemap and the Google Satellite basemap.
+      </p>
+      <div class="map-panel">
+        <div id="kmeansMap" class="map"></div>
+        <p class="map-status" id="kmeansStatus" role="status"></p>
+      </div>
+      <div class="map-tools">
+        <div class="layer-bar" id="kmeansBar" aria-label="Land-use / land cover map layers"></div>
+        <div class="map-actions">
+          <button type="button" class="chip" id="zoomKmeans">Zoom to the site</button>
+        </div>
       </div>
     </div>
   </section>
