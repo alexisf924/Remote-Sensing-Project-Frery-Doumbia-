@@ -17,7 +17,7 @@
       --card: #fffdf6;
       --border: #e2d8c3;
       --text: #33362a;
-      --muted: #6b6450;          /* assombri : contraste suffisant sur le fond beige */
+      --muted: #6b6450;
       --accent: #4a7c59;
       --accent-2: #8ab17d;
       --light: #fbf7ee;
@@ -169,6 +169,11 @@
     .map-encart h3 { padding-right: 3.2rem; }
     .map-encart .map-panel { margin: 1.2rem 0 0; }
     .map-encart .map-tools { margin-bottom: 0; }
+
+    /* Légende des classes K-Means (lues dans le GeoTIFF) */
+    .legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 0.7rem; }
+    .legend-item { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--muted); }
+    .legend-swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(51, 54, 42, 0.25); flex-shrink: 0; }
 
     /* Composite couleurs naturelles : l'export JPG est très sombre, on l'éclaircit à l'affichage */
     .leaflet-image-layer.img-brighten { filter: brightness(2.6) saturate(1.15); }
@@ -794,14 +799,17 @@
       <div class="num">LC</div>
       <h3>Land-use, land cover of the zone</h3>
       <p>
-        The K-Means land-cover classification of the site area is displayed on
-        its real footprint. Use the buttons to compare it with the very high
-        resolution Google Satellite imagery: the K-Means land-cover image, the
-        OpenStreetMap basemap and the Google Satellite basemap.
+        The K-Means land-cover classification is read directly from the
+        GeoTIFF file (Land Use / Land Cover of the site area): the classes,
+        their colours and the real footprint are extracted from the file, and
+        the legend below lists each class with its share of the zone. Use the
+        buttons to compare it with the very high resolution Google Satellite
+        imagery.
       </p>
       <div class="map-panel">
         <div id="kmeansMap" class="map"></div>
         <p class="map-status" id="kmeansStatus" role="status"></p>
+        <div class="legend" id="kmeansLegend" aria-label="K-Means classes"></div>
       </div>
       <div class="map-tools">
         <div class="layer-bar" id="kmeansBar" aria-label="Land-use / land cover map layers"></div>
@@ -1043,6 +1051,12 @@
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <!-- shpjs : lecture du shapefile Ankadivory (reprojeté automatiquement grâce au .prj) -->
   <script src="https://unpkg.com/shpjs@4.0.4/dist/shp.min.js"></script>
+  <!-- proj4js : reprojection UTM 38S (EPSG:32738) -> WGS84 pour l'emprise du GeoTIFF -->
+  <script src="https://unpkg.com/proj4@2.9.2/dist/proj4.js"
+          integrity="sha384-ya9rOV6flD2e7foN1ut7/l/2s6X6qzHni8jM2di15mILoBTx+nT9/u/FGLOcNFQG" crossorigin=""></script>
+  <!-- geotiff.js : lecture du GeoTIFF de classification K-Means directement dans le navigateur -->
+  <script src="https://unpkg.com/geotiff@2/dist-browser/geotiff.js"
+          integrity="sha384-m5adk5PRgt3JjiYbYoG8oXxc3EgRFKc1aCBgKzyxqxnbYpdiAMlHkR0gVDp03Q/H" crossorigin=""></script>
 
   <script>
     // =============================================
@@ -1078,13 +1092,23 @@
       }
     ];
 
-    // Classification K-Means (occupation du sol) : À MODIFIER — le raster Idrisi
-    // (K_Means_AF_CUT_Reclass.rst) n'est pas affichable par un navigateur. Exportez la
-    // classification en JPG géoréférencé (avec un .jgw), déposez-le dans
-    // classifications/kmeans/ et remplacez l'URL ci-dessous. Ajustez aussi les bounds
-    // (KMEANS_BOUNDS) si l'emprise de la classification diffère de la ROI Pléiades.
-    const KMEANS_URL = REPO_RAW + "classifications/kmeans/K-Means-LC_JPG.jpg";
-    const KMEANS_BOUNDS = ROI_BOUNDS;
+    // Classification K-Means « Land Use / Land Cover » : GeoTIFF avec palette (export
+    // TerrSet), lu directement dans le navigateur avec geotiff.js. Les classes, leurs
+    // couleurs (palette du TIFF), l'emprise réelle (ModelTiepoint + ModelPixelScale,
+    // reprojetée UTM 38S -> WGS84 avec proj4) et la légende sont extraites du fichier.
+    const KMEANS_TIFF_URL = REPO_RAW +
+      "Processings%20/Modified%20Data%20/Machine_Learning_Models%20of%20Classification%20/" +
+      "Unsupervised%20classification/K-Means/tmp004.tif";
+    const KMEANS_CRS = "EPSG:32738"; // UTM zone 38S (Madagascar) — lu dans les GeoKeys du TIFF
+    proj4.defs(KMEANS_CRS, "+proj=utm +zone=38 +south +datum=WGS84 +units=m +no_defs");
+
+    // Noms des classes (nomenclature Corine Land Cover). La légende liste automatiquement
+    // les classes lues dans le TIFF ; laissez "" pour afficher « Class N ». Modifiez les
+    // libellés selon votre interprétation, par ex. : 12: "Rice fields (CLC 213)".
+    const KMEANS_CLASS_NAMES = {
+      1: "", 2: "", 3: "", 4: "", 5: "", 6: "",
+      7: "", 8: "", 9: "", 10: "", 11: "", 12: ""
+    };
 
     // Fond Google Satellite (tuiles XYZ, pour comparaison avec la classification)
     const GOOGLE_SAT_URL = "https://mt{rand}/vt/lyrs=s&x={x}&y={y}&z={z}";
@@ -1279,34 +1303,89 @@ ${features}
     }
 
     // =============================================
-    // 5. CARTE K-MEANS (occupation du sol) + FOND GOOGLE SATELLITE
+    // 5. CARTE K-MEANS (GeoTIFF Land Use / Land Cover) + FOND GOOGLE SATELLITE
     // =============================================
     let kmeansMap = null;
+    let kmeansBounds = ROI_BOUNDS; // remplacée par l'emprise lue dans le GeoTIFF
 
     if (LEAFLET_OK) {
       kmeansMap = L.map("kmeansMap", { scrollWheelZoom: false });
       const osmKm = L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR }).addTo(kmeansMap);
-      kmeansMap.fitBounds(KMEANS_BOUNDS, { padding: [20, 20] });
+      kmeansMap.fitBounds(kmeansBounds, { padding: [20, 20] });
 
       const kmBar = document.getElementById("kmeansBar");
       const kmStatus = document.getElementById("kmeansStatus");
+      const kmLegend = document.getElementById("kmeansLegend");
 
-      // Image de la classification K-Means (activable, avec message d'erreur si absente)
-      const kmeansLayer = L.imageOverlay(KMEANS_URL, KMEANS_BOUNDS, {
-        opacity: 0.85, alt: "K-Means land cover"
-      });
-      let kmeansBtn = null;
-      kmeansLayer.on("error", () => {
-        kmeansMap.removeLayer(kmeansLayer);
-        if (kmeansBtn) {
-          kmeansBtn.disabled = true;
-          kmeansBtn.classList.remove("active");
-          kmeansBtn.setAttribute("aria-pressed", "false");
-          kmeansBtn.title = "Image not found";
+      // Lecture du GeoTIFF dans le navigateur : classes, palette, emprise UTM
+      (async () => {
+        try {
+          if (typeof GeoTIFF === "undefined" || typeof proj4 === "undefined") {
+            throw new Error("the geotiff.js / proj4js libraries could not be loaded (CDN)");
+          }
+          kmStatus.textContent = "Loading the K-Means GeoTIFF and extracting the classes…";
+
+          const tiff = await GeoTIFF.fromURL(KMEANS_TIFF_URL);
+          const image = await tiff.getImage();
+          const width = image.getWidth();
+          const height = image.getHeight();
+          const band = await image.readRasters({ samples: [0] });
+          const values = band[0];
+
+          // Palette (ColorMap du TIFF) : triplets R,V,B sur 16 bits -> 0-255
+          const cmap = image.fileDirectory.ColorMap;
+          const to255 = (c) => (c || 0) / 257;
+
+          // Emprise réelle : origine + pas (UTM 38S), reprojetée en WGS84
+          const [ox, oy] = image.getOrigin();
+          const [sx, sy] = image.fileDirectory.ModelPixelScale;
+          const topLeft = proj4(KMEANS_CRS, "EPSG:4326", [ox, oy]);
+          const bottomRight = proj4(KMEANS_CRS, "EPSG:4326", [ox + width * sx, oy - height * sy]);
+          kmeansBounds = [
+            [topLeft[1], topLeft[0]],
+            [bottomRight[1], bottomRight[0]]
+          ];
+          kmeansMap.fitBounds(kmeansBounds, { padding: [20, 20] });
+
+          // Rendu des classes dans un canvas, avec les couleurs de la palette du TIFF
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          const rgba = ctx.createImageData(width, height);
+          for (let i = 0; i < width * height; i++) {
+            const v = values[i];
+            rgba.data[4 * i] = to255(cmap[v * 3]);
+            rgba.data[4 * i + 1] = to255(cmap[v * 3 + 1]);
+            rgba.data[4 * i + 2] = to255(cmap[v * 3 + 2]);
+            rgba.data[4 * i + 3] = 255;
+          }
+          ctx.putImageData(rgba, 0, 0);
+          const kmeansLayer = L.imageOverlay(canvas.toDataURL("image/png"), kmeansBounds, {
+            opacity: 0.85, alt: "K-Means land cover"
+          });
+          addToggle(kmBar, { label: "K-Means land cover", color: "#7a6a9a", visible: true }, kmeansLayer, kmeansMap);
+
+          // Légende : classes et superficies lues directement dans le GeoTIFF
+          const counts = new Map();
+          for (let i = 0; i < values.length; i++) {
+            counts.set(values[i], (counts.get(values[i]) || 0) + 1);
+          }
+          const total = values.length;
+          kmLegend.innerHTML = [...counts.keys()].sort((a, b) => a - b).map((v) => {
+            const pct = ((counts.get(v) / total) * 100).toFixed(1);
+            const color = "rgb(" + Math.round(to255(cmap[v * 3])) + ", " +
+              Math.round(to255(cmap[v * 3 + 1])) + ", " + Math.round(to255(cmap[v * 3 + 2])) + ")";
+            const name = KMEANS_CLASS_NAMES[v] || ("Class " + v);
+            return '<span class="legend-item"><span class="legend-swatch" style="background:' +
+              color + '"></span>' + name + " — " + pct + "&nbsp;%</span>";
+          }).join("");
+          kmStatus.textContent = "";
+        } catch (err) {
+          console.warn("K-Means GeoTIFF failed to load:", err);
+          kmStatus.textContent = "The K-Means GeoTIFF could not be loaded: " + err.message;
         }
-        kmStatus.textContent = "K-Means image not found: export the classification as a georeferenced JPG, upload it to classifications/kmeans/ in the repository, then update KMEANS_URL in the code.";
-      });
-      kmeansBtn = addToggle(kmBar, { label: "K-Means land cover", color: "#7a6a9a", visible: true }, kmeansLayer, kmeansMap);
+      })();
 
       // Fonds de carte comparables : Google Satellite et OpenStreetMap
       const googleLayer = L.tileLayer(GOOGLE_SAT_URL, {
@@ -1316,7 +1395,7 @@ ${features}
       addToggle(kmBar, { label: "OpenStreetMap", color: "#4a7c59", visible: true }, osmKm, kmeansMap);
 
       document.getElementById("zoomKmeans").addEventListener("click", () => {
-        kmeansMap.fitBounds(KMEANS_BOUNDS, { padding: [20, 20] });
+        kmeansMap.fitBounds(kmeansBounds, { padding: [20, 20] });
       });
     } else {
       mapUnavailable("kmeansMap");
