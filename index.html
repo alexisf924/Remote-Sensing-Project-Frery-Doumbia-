@@ -122,6 +122,22 @@
       padding-left: 0.8rem; border-left: 4px solid var(--accent);
     }
     .subsection-intro { color: var(--muted); max-width: 760px; margin-bottom: 1.4rem; font-size: 0.97rem; }
+    .focus-banner {
+      background: linear-gradient(135deg, rgba(74, 124, 89, 0.10), rgba(138, 177, 125, 0.06));
+      border: 1px solid var(--accent); border-left: 6px solid var(--accent);
+      border-radius: 12px; padding: 1.2rem 1.4rem; margin: 0 0 2rem; max-width: 900px;
+    }
+    .focus-banner .tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 800;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #fff; background: var(--accent);
+      border-radius: 999px; padding: 0.25rem 0.8rem; margin-bottom: 0.7rem;
+    }
+    .focus-banner p { margin: 0.3rem 0; font-size: 0.98rem; }
+    .focus-banner .question {
+      font-size: 1.05rem; font-weight: 700; color: var(--text);
+      border-top: 1px dashed var(--border); padding-top: 0.8rem; margin-top: 0.8rem;
+    }
     .def-encart { position: relative; overflow: hidden; }
     .def-encart .num {
       position: absolute; top: 0.6rem; right: 1rem;
@@ -359,6 +375,26 @@
   <section id="introduction">
     <h2>Introduction</h2>
     <p class="subtitle">Context, problem statement and general approach of the project.</p>
+    <div class="focus-banner" id="introduction-focus">
+      <span class="tag">Founding question of the study &mdash; Hypothesis 3</span>
+      <p>
+        This study is based on <strong>Hypothesis 3</strong>: the presence of
+        forest areas and their disappearance &mdash; used as
+        <strong>materials</strong> and <strong>energy (fire)</strong> &mdash;
+        is a concomitant environmental factor to be modelled. Only wooded
+        spaces (said to be in <strong>"semi-orange"</strong>) remain on the
+        <strong>royal ditched sites</strong>; their exploitation and
+        disappearance have a direct impact on the <strong>erosion of the
+        sites</strong> and on the landscape units <strong>S2</strong> and
+        <strong>S3</strong> (see the
+        <a href="#environmental-focus">Environmental focus</a> subsection).
+      </p>
+      <p class="question">
+        Central research question: what would be the impact &mdash; or not
+        &mdash; of the disappearance of an essential primary resource on the
+        abandonment or the maintenance of the uses of the ditched sites?
+      </p>
+    </div>
     <div class="grid">
       <div class="card">
         <h3>Context</h3>
@@ -375,7 +411,12 @@
         <p>
           How can these archaeological structures be detected, characterised
           and mapped from satellite images, without any prior fieldwork, by
-          combining several sensors and digital processing techniques?
+          combining several sensors and digital processing techniques? This
+          detection capability is placed at the service of the founding
+          environmental question of the study
+          (<a href="#introduction-focus">Hypothesis 3</a>): the disappearance
+          of the forest resource on the ditched sites and its impact on their
+          abandonment or the maintenance of their uses.
         </p>
       </div>
       <div class="card">
@@ -528,13 +569,15 @@
       </div>
     </div>
 
-    <h3 class="subsection-title">Environmental focus — forest dynamics (Hypothesis 3)</h3>
+    <h3 class="subsection-title" id="environmental-focus">Environmental focus — forest dynamics (Hypothesis 3)</h3>
     <p class="subsection-intro">
       Beyond the detection of the structures themselves, the project gives a
       growing place to the <strong>environmental and forest component</strong>
       of the ditched sites: wooded areas are a primary resource whose
-      evolution conditions the conservation of the sites. Three elements
-      frame this research axis:
+      evolution conditions the conservation of the sites. Five elements
+      frame this research axis, building on the geographical objects and
+      indicators identified during the <strong>July 2024 field
+      mission</strong> (<a href="#field-context">see Field context</a>):
     </p>
     <div class="grid">
       <div class="card def-encart">
@@ -570,6 +613,106 @@
           sought through the <strong>NDVI diachrony (2016 – 2026)</strong>
           presented in the <a href="#remote-sensing">Remote Sensing</a>
           part, the land-cover classifications and the CA-Markov prediction.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">4</div>
+        <h3>GEOBIA perspective — applied AI models</h3>
+        <p>
+          Within a <strong>GEOBIA</strong> perspective (Geographic
+          Object-Based Image Analysis), <strong>applied
+          artificial-intelligence models</strong> will be used to detect the
+          <strong>evolution of the forest structures</strong> — on the
+          ditched-site zones, but also <strong>outside the sites</strong> —
+          so that the forest dynamics <strong>inside</strong> and
+          <strong>around</strong> the ditched sites can be compared and the
+          role of the sites in the preservation of the wooded relics can be
+          assessed. These GEOBIA models build on the geographical objects
+          and indicators identified in the field in July 2024 with the IRP
+          MADINTER team (<a href="#field-context">see Field context</a>).
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">5</div>
+        <h3>Spectral bands, vegetation indices and prediction horizons</h3>
+        <p>
+          To carry out this study of the <strong>evolution of deforestation
+          within the ditched sites</strong>, the spectral bands
+          <strong>most favourable to vegetation detection</strong> will be
+          used — the <strong>red band</strong> (Pléiades Band 3,
+          Sentinel-2 B4) and the <strong>near-infrared band</strong>
+          (Sentinel-2 B8) — together with the computation of
+          <strong>vegetation indices</strong> (NDVI, CTVI). These data make
+          it possible to detect the <strong>evolution of the wooded
+          surfaces</strong> on the different sites and <strong>the forms it
+          takes</strong>, and then to predict the evolution of these
+          surfaces. <strong>Three types of deforestation evolution</strong>
+          will be identified — including a <strong>very strong
+          deforestation already present on the site</strong> — and the
+          <strong>future scenario of the zone</strong> will be simulated
+          with <strong>CA-Markov</strong>, based on the evolution already
+          observed between <strong>2016 and 2026</strong>, with predictions
+          at <strong>10, 20, 30 and 50 years</strong> and an extension of
+          the scenario up to a <strong>100-year horizon</strong>.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title" id="field-context">Field context — July 2024 field mission (IRP MADINTER)</h3>
+    <p class="subsection-intro">
+      The study is rooted in the <strong>first field mission carried out in
+      July 2024</strong> in the Central Highlands, with the team of the
+      <strong>IRP MADINTER</strong>. This mission defined the three
+      foundations on which the whole detection and environmental chain of
+      the project is built:
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">F1</div>
+        <h3>Geographical objects and indicators</h3>
+        <p>
+          Identify the <strong>geographical objects</strong> and the
+          <strong>territorial and environmental indicators</strong> that
+          make it possible to recognise, identify and characterise the
+          <strong>ditched sites of the Highlands</strong> by space remote
+          sensing. The objects and indicators identified in the field serve
+          as the basis for the <strong>GEOBIA
+          (Object-Based Image Analysis) artificial-intelligence recognition
+          models</strong>, for their identification, characterisation,
+          geolocation and mapping within their geographical environment.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">F2</div>
+        <h3>Geographical and landscape rules</h3>
+        <p>
+          Search for and build <strong>geographical and landscape
+          rules</strong> explaining the <strong>locations, permanences,
+          supposed functions and temporalities</strong> of the sites. These
+          rules underpin <strong>spatial-analysis models</strong> of the
+          forms of organisation and structuring of past and present
+          territories, which in turn will serve as the basis for future
+          <strong>geo-simulation models</strong>: protection of the
+          historical and archaeological heritage (ditched sites),
+          reconstruction of the forms of territorial organisation, and
+          identification of the <strong>environmental factors (climatic,
+          etc.)</strong> that may have contributed to their disappearance or
+          to changes of use.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">F3</div>
+        <h3>First generic model — IRP MADINTER</h3>
+        <p>
+          The construction of these spatial-analysis models relies on the
+          first field analyses carried out in <strong>July with the IRP
+          MADINTER team</strong>, together with the creation of a
+          <strong>first generic model of the types of spatial and
+          territorial organisations</strong>. This generic model will serve
+          as the basis for the <strong>artificial-intelligence recognition
+          and mapping of the ditched sites</strong> from space
+          remote-sensing imagery — the very chain applied in this
+          project.
         </p>
       </div>
     </div>
@@ -614,7 +757,7 @@
       The map below gathers the sites studied for the monitoring of
       <strong>deforestation on the ditched sites</strong> (environmental axis,
       <a href="#introduction">Hypothesis 3</a>). It starts with the site
-      already detected at <strong>Ankadivory</strong>, and will host every
+      already detected at <strong>Ankadivory</strong> and at <strong>Ankadivory 2</strong> (18°46' S / 47°34' E), and will host every
       newly detected site: the goal is a progressive <strong>cartography of
       the detected sites</strong> and a panorama of the possible evolution of
       the different site types (royal, seigneurial, family) present in the
@@ -733,6 +876,72 @@
           <h3>Prediction — Markov chains and CA-Markov</h3>
           <p>Markov chains coupled with cellular automata (CA-Markov) to simulate future land-cover changes around the sites.</p>
         </div>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Methodological choices — justification of the processing chain</h3>
+    <p class="subsection-intro">
+      The processing chain of this study is not a catalogue of techniques:
+      each step is justified by the environmental question of the study
+      (<a href="#introduction-focus">Hypothesis 3</a>). Three methodological
+      choices structure the whole approach, from the measurement of the
+      vegetation to the classification of the deforestation and
+      urbanisation dynamics on the sites.
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>Spectral indices — NDVI and CTVI to detect the chlorophyll levels</h3>
+        <p>
+          The first choice is to <strong>measure the vegetation directly</strong>
+          with spectral indices. The <strong>NDVI</strong> exploits the strong
+          contrast between the red band, absorbed by the
+          <strong>chlorophyll</strong> during photosynthesis, and the
+          near-infrared band, reflected by the leaf structure: it therefore
+          measures the <strong>chlorophyll activity</strong> and the vigour of
+          the vegetation cover. The <strong>CTVI</strong>, corrected for the
+          soil background, refines this measurement on sparse vegetation.
+          These indices give the <strong>quantitative baseline</strong> of the
+          study: they locate the forested areas, quantify their density and,
+          by diachronic comparison (2016 → 2026), measure their
+          <strong>disappearance</strong> — the core phenomenon of Hypothesis 3.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>Data reconstruction — PCA before the classifications</h3>
+        <p>
+          The second choice is to <strong>reconstruct the data</strong>
+          before classifying it. Satellite bands are strongly correlated and
+          noisy: the <strong>PCA</strong> (with the MNF, noise-oriented)
+          builds new synthetic components that <strong>concentrate the
+          useful spectral information</strong> in the first axes while
+          isolating the noise in the last ones. Classifying these components
+          instead of the raw bands produces <strong>more stable and more
+          legible classes</strong>, and it enhances the subtle structures of
+          the sites — filled ditches, embankments, vegetation rings — that
+          individual bands show poorly. The PCA is therefore the
+          <strong>bridge</strong> between the raw indices and the land-cover
+          classifications.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">3</div>
+        <h3>Classifications of deforestation, vegetation and urbanisation</h3>
+        <p>
+          The third choice is to <strong>classify the level of deforestation
+          and of vegetation on the sites</strong> (K-Means / Isocluster,
+          interpreted with the Corine Land Cover nomenclature). The classes
+          identify: the zones with <strong>strong deforestation</strong>
+          (regression of the wooded classes towards crops and bare soils),
+          the areas where the <strong>forest presence has become much
+          weaker</strong> (only "semi-orange" wooded relics remain on the
+          royal sites), and the <strong>development of urbanisation</strong>
+          with <strong>urban zones growing inside the ditched sites</strong>
+          (discontinuous urban fabric classes). These classifications feed
+          the Markov / CA-Markov modelling and directly answer the research
+          question on the abandonment or the maintenance of the sites.
+        </p>
       </div>
     </div>
   </section>
@@ -1047,7 +1256,7 @@
         <p>
           Coupling both approaches, <strong>CA-Markov</strong> produces
           <strong>predicted land-cover maps</strong> at chosen horizons
-          (2030, 2036…). The simulations test the continuation of the current
+          (10, 20, 30, 50 years…). The simulations test the continuation of the current
           trend: disappearance or persistence of the <strong>"semi-orange"
           wooded relics</strong> on the royal ditched sites, exposure of the
           landscape units <strong>S2</strong> and <strong>S3</strong>, and
@@ -1432,7 +1641,15 @@ ${features}
         radius: CIRCLE_RADIUS_M,
         type: "royal",
         status: "candidate",
-        info: "Circular pattern (about 170 m in diameter) detected by visual interpretation on the Pléiades false-colour composite. To be confirmed by the classifications and fieldwork."
+        info: "Circular pattern (about 170 m in diameter) detected by visual interpretation on the Pl\u00e9iades false-colour composite. To be confirmed by the classifications and fieldwork."
+      },
+      {
+        label: "Ankadivory 2 — GPS point",
+        coords: [-18.7667, 47.5667], // 18°46' S, 47°34' E
+        radius: 100,
+        type: "royal",
+        status: "candidate",
+        info: "Second studied site, located from the GPS point 18°46' S / 47°34' E. Included in the deforestation monitoring of the ditched sites (Hypothesis 3)."
       }
       // Exemple pour ajouter un futur site détecté :
       // , { label: "New site", coords: [-18.80, 47.50], radius: 150, type: "seigneurial", status: "detected", info: "Description of the detection." }
@@ -1587,7 +1804,7 @@ ${features}
           if (typeof GeoTIFF === "undefined" || typeof proj4 === "undefined") {
             throw new Error("the geotiff.js / proj4js libraries could not be loaded (CDN)");
           }
-          kmStatus.textContent = "Loading the K-Means GeoTIFF and extracting the classes…";
+          kmStatus.textContent = "Loading the K-Means GeoTIFF and extracting the classes\u2026";
 
           const tiff = await GeoTIFF.fromURL(KMEANS_TIFF_URL);
           const image = await tiff.getImage();
@@ -1642,7 +1859,7 @@ ${features}
               Math.round(to255(cmap[v * 3 + 1])) + ", " + Math.round(to255(cmap[v * 3 + 2])) + ")";
             const name = KMEANS_CLASS_NAMES[v] || ("Class " + v);
             return '<span class="legend-item"><span class="legend-swatch" style="background:' +
-              color + '"></span>' + name + " — " + pct + "&nbsp;%</span>";
+              color + '"></span>' + name + " \u2014 " + pct + "&nbsp;%</span>";
           }).join("");
           kmStatus.textContent = "";
         } catch (err) {
@@ -1666,22 +1883,22 @@ ${features}
     }
 
     // =============================================
-    // 7. CARTE NDVI INTERACTIVE (2016 Sentinel-2 / 2025 Pléiades / 2026 Sentinel-2)
+    // 7. CARTE NDVI INTERACTIVE (2016 Sentinel-2 / 2025 Pl\u00e9iades / 2026 Sentinel-2)
     // =============================================
     const NDVI_DIR = REPO_RAW + "Processings%20/Modified%20Data%20/Indices%20/NDVI/";
-    // NDVI 2016 (Sentinel-2) : fichier présent dans le dépôt (vérifié).
+    // NDVI 2016 (Sentinel-2) : fichier pr\u00e9sent dans le d\u00e9p\u00f4t (v\u00e9rifi\u00e9).
     const NDVI_2016_URL = NDVI_DIR + "2016/Sentinel_2/ROI-NDVI-2016_AnkadivoryJPG.JPG";
-    // NDVI 2025 (Pléiades) : chemin à adapter après upload de l'export JPG géoréférencé.
+    // NDVI 2025 (Pl\u00e9iades) : chemin \u00e0 adapter apr\u00e8s upload de l'export JPG g\u00e9or\u00e9f\u00e9renc\u00e9.
     const NDVI_2025_URL = NDVI_DIR + "2025/Pleiades/ROI-NDVI-2025_Ankadivory.JPG";
-    // NDVI 2026 (Sentinel-2) : chemin à adapter après upload de l'export JPG géoréférencé.
+    // NDVI 2026 (Sentinel-2) : chemin \u00e0 adapter apr\u00e8s upload de l'export JPG g\u00e9or\u00e9f\u00e9renc\u00e9.
     const NDVI_2026_URL = NDVI_DIR + "2026/Sentinel_2/ROI-NDVI-2026_Ankadivory.JPG";
 
     let ndviMap = null;
     const NDVI_BOUNDS = ROI_BOUNDS;
     const NDVI_DATASETS = [
-      { label: "NDVI 2016 — Sentinel-2", color: "#b5893b", url: NDVI_2016_URL, visible: true },
-      { label: "NDVI 2025 — Pléiades", color: "#8ab17d", url: NDVI_2025_URL, visible: false },
-      { label: "NDVI 2026 — Sentinel-2", color: "#4a7c59", url: NDVI_2026_URL, visible: false }
+      { label: "NDVI 2016 \u2014 Sentinel-2", color: "#b5893b", url: NDVI_2016_URL, visible: true },
+      { label: "NDVI 2025 \u2014 Pl\u00e9iades", color: "#8ab17d", url: NDVI_2025_URL, visible: false },
+      { label: "NDVI 2026 \u2014 Sentinel-2", color: "#4a7c59", url: NDVI_2026_URL, visible: false }
     ];
 
     if (LEAFLET_OK) {
@@ -1694,7 +1911,7 @@ ${features}
       const ndviMissing = [];
 
       NDVI_DATASETS.forEach((def) => {
-        // Préchargement : la couche n'est ajoutée que si l'image existe réellement
+        // Pr\u00e9chargement : la couche n'est ajout\u00e9e que si l'image existe r\u00e9ellement
         const probe = new Image();
         probe.onload = () => {
           const layer = L.imageOverlay(def.url, NDVI_BOUNDS, { opacity: 0.85, alt: def.label });
