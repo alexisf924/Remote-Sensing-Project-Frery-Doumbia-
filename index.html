@@ -1235,7 +1235,10 @@
           evolution of the phenomenon: persistence of each class, regression
           of the wooded and forest spaces, extension of crops and bare soils
           — i.e. the probability for a class of 2016 to become another class
-          in 2026.
+          in 2026. The matrix captures <strong>both directions of the
+          change</strong>: the losses (deforestation) and the
+          <strong>gains</strong> (regrowth of wooded areas), detailed in the
+          forest-gains scenario below.
         </p>
       </div>
       <div class="card def-encart">
@@ -1274,6 +1277,28 @@
           ditched sites? The prediction will be validated by comparing the
           simulated 2026 state with the observed one (agreement statistics:
           Kappa, Kno, Klocation).
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">5</div>
+        <h3>Forest gains scenario — 2016 → 2026</h3>
+        <p>
+          The transition matrix also reads in the <strong>opposite
+          direction</strong>: it identifies the classes that
+          <strong>gained wooded and forest surface</strong> between 2016 and
+          2026 — regrowth on abandoned or fallow plots, natural
+          recolonisation, plantations. These <strong>forest gains</strong>
+          are mapped class by class, then integrated into the CA-Markov
+          scenario so that the prediction does not extrapolate the
+          deforestation trend alone: the simulation combines the
+          <strong>losses</strong> and the <strong>gains</strong> of wooded
+          areas, giving the <strong>net forest balance</strong> of the zone.
+          On the ditched sites, this balance is decisive for Hypothesis 3:
+          gains outside the sites and persistence of the
+          <strong>"semi-orange" relics</strong> inside them would show that
+          the sites still play a <strong>protective role</strong>, whereas
+          gains that stop at their boundaries would confirm the
+          <strong>continued pressure</strong> on their primary resource.
         </p>
       </div>
     </div>
@@ -1733,7 +1758,10 @@ ${features}
       const status = document.getElementById("detectionStatus");
       const slider = document.getElementById("opacitySlider");
 
-      // Images (composites, puis futurs résultats)
+      // Images (composites, puis futurs résultats).
+      // Robustesse : en cas d'échec transitoire (rate-limit raw.githubusercontent,
+      // réseau…), chaque image est rechargée automatiquement jusqu'à 3 fois avec un
+      // cache-buster ; le bouton n'est désactivé qu'après l'échec des 3 tentatives.
       IMAGE_LAYERS.forEach((def) => {
         const layer = L.imageOverlay(def.url, def.bounds, {
           opacity: slider.value / 100,
@@ -1742,7 +1770,19 @@ ${features}
         });
         imageLayers.push(layer);
         let btn = null;
+        let attempts = 0;
         layer.on("error", () => {
+          attempts++;
+          if (attempts <= 3) {
+            status.textContent = `Loading failed for "${def.label}" — retry ${attempts}/3…`;
+            setTimeout(() => {
+              const img = layer.getElement();
+              if (img) {
+                img.src = def.url + (def.url.indexOf("?") === -1 ? "?" : "&") + "retry=" + attempts;
+              }
+            }, 1500 * attempts);
+            return;
+          }
           detectionMap.removeLayer(layer);
           if (btn) {
             btn.disabled = true;
@@ -1750,7 +1790,7 @@ ${features}
             btn.setAttribute("aria-pressed", "false");
             btn.title = "Image not found";
           }
-          status.textContent = `Image not found: ${def.label} (${def.url})`;
+          status.textContent = `Image not found after 3 attempts: ${def.label} (${def.url})`;
         });
         btn = addToggle(bar, def, layer, detectionMap);
       });
@@ -1982,9 +2022,6 @@ ${features}
         [zoneMap, sitesMap, detectionMap, kmeansMap, ndviMap].forEach((m) => m && m.invalidateSize());
       }, 200);
     });
-  </script>
-</body>
-</html>
   </script>
 </body>
 </html>
