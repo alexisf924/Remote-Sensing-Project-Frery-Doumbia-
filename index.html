@@ -800,6 +800,12 @@
       at 18.78° S / 47.57° E. Each site is drawn as a circle at its real location, with a
       dashed outline while its detection is still a candidate interpretation.
     </p>
+    <div class="map-actions" style="margin: 1rem 0 0.4rem;">
+      <label class="chip" for="sitesSel" style="cursor: default;">Select a site:</label>
+      <select id="sitesSel" class="chip" aria-label="Site selector of the location map">
+        <option value="">— select a site —</option>
+      </select>
+    </div>
     <div class="map-panel">
       <div id="sitesMap" class="map"></div>
       <p class="map-status" id="sitesStatus" role="status"></p>
@@ -1542,6 +1548,7 @@
     var KMEANS_CLASS_NAMES = ["", "", "", "", "", "", "", "", "", "", "", ""];
 
     var GOOGLE_SAT_URL = "https://mt{rand}/vt/lyrs=s&x={x}&y={y}&z={z}";
+    var GOOGLE_TERRAIN_URL = "https://mt{rand}/vt/lyrs=p&x={x}&y={y}&z={z}";
     var OSM_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
     var OSM_ATTR = '&copy; OpenStreetMap contributors';
     var STUDY_AREA_STYLE = { color: "#b08968", weight: 2.5, fillColor: "#b08968", fillOpacity: 0.15 };
@@ -1554,8 +1561,12 @@
         maxZoom: 20,
         attribution: "Imagery &copy; Google"
       });
+      var terrain = L.tileLayer(GOOGLE_TERRAIN_URL, {
+        maxZoom: 20,
+        attribution: "Imagery &copy; Google"
+      });
       var osm = L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR });
-      return { "Google Satellite": sat, "OpenStreetMap": osm };
+      return { "Google Satellite": sat, "Google Terrain": terrain, "OpenStreetMap": osm };
     }
 
     /* ================= 1. MENU ================= */
@@ -1643,7 +1654,7 @@
     var zoneMapEl = document.getElementById("zoneMap");
     if (LEAFLET_OK && zoneMapEl) {
       var zBase = baseMaps();
-      zoneMap = L.map(zoneMapEl, { center: STUDY_AREA_CENTER, zoom: 13, layers: [zBase["Google Satellite"]] });
+      zoneMap = L.map(zoneMapEl, { center: STUDY_AREA_CENTER, zoom: 13, layers: [zBase["OpenStreetMap"]] });
       L.control.layers(zBase, null, { collapsed: true }).addTo(zoneMap);
       L.circleMarker(STUDY_AREA_CENTER, { radius: 6, color: "#b08968", fillOpacity: 0.9 }).addTo(zoneMap);
       L.circleMarker(AMBOHIMANGA_LOCATION, { radius: 7, color: "#c1121f", weight: 2.5, fillColor: "#c1121f", fillOpacity: 0.9 })
@@ -1695,8 +1706,9 @@
     var sitesMapEl = document.getElementById("sitesMap");
     if (LEAFLET_OK && sitesMapEl) {
       var sBase = baseMaps();
-      sitesMap = L.map(sitesMapEl, { layers: [sBase["Google Satellite"]] });
+      sitesMap = L.map(sitesMapEl, { layers: [sBase["OpenStreetMap"]] });
       L.control.layers(sBase, null, { collapsed: true }).addTo(sitesMap);
+      var siteEntries = [];
       SITES.forEach(function (s) {
         var color = SITE_TYPES[s.type] || "#4a7c59";
         var layer = L.circle(s.coords, {
@@ -1711,10 +1723,31 @@
           "<br>Status: " + s.status + "<br>Source: " + s.source
         );
         layer.addTo(sitesMap);
+        siteEntries.push({ name: s.name, layer: layer, latlng: s.coords });
       });
-      L.circleMarker(AMBOHIMANGA_LOCATION, { radius: 7, color: "#c1121f", weight: 2.5, fillColor: "#c1121f", fillOpacity: 0.9 })
+      var amboMarker = L.circleMarker(AMBOHIMANGA_LOCATION, { radius: 7, color: "#c1121f", weight: 2.5, fillColor: "#c1121f", fillOpacity: 0.9 })
         .bindPopup("<strong>Ankadivory ditched site</strong><br>Commune of Ambohimanga<br>Location: 18.78\u00b0 S / 47.57\u00b0 E")
         .addTo(sitesMap);
+      siteEntries.push({ name: "Ankadivory (Ambohimanga)", layer: amboMarker, latlng: AMBOHIMANGA_LOCATION });
+      var siteSelector = document.getElementById("sitesSel");
+      if (siteSelector) {
+        var opt0 = document.createElement("option");
+        opt0.value = "";
+        opt0.textContent = "\u2014 select a site \u2014";
+        siteSelector.appendChild(opt0);
+        siteEntries.forEach(function (e, i) {
+          var opt = document.createElement("option");
+          opt.value = String(i);
+          opt.textContent = e.name;
+          siteSelector.appendChild(opt);
+        });
+        siteSelector.addEventListener("change", function () {
+          var entry = siteEntries[parseInt(siteSelector.value, 10)];
+          if (!entry) return;
+          sitesMap.flyTo(entry.latlng, 16);
+          entry.layer.openPopup();
+        });
+      }
       var bar = document.getElementById("sitesBar");
       if (bar) {
         Object.keys(SITE_TYPES).forEach(function (t) {
@@ -1765,7 +1798,8 @@
     var detectionMapEl = document.getElementById("detectionMap");
     if (LEAFLET_OK && detectionMapEl) {
       var dBase = baseMaps();
-      detectionMap = L.map(detectionMapEl, { layers: [dBase["Google Satellite"]] });
+      detectionMap = L.map(detectionMapEl, { layers: [dBase["OpenStreetMap"]] });
+      L.control.layers(dBase, null, { collapsed: true }).addTo(detectionMap);
       detectionMap.fitBounds(ROI_BOUNDS);
       L.rectangle(ROI_BOUNDS, { color: "#e07a5f", weight: 1.5, fill: false, dashArray: "4 4" }).addTo(detectionMap);
       var circleLayer = L.circle(CIRCLE_CENTER, {
@@ -1860,7 +1894,7 @@
     var kmeansMapEl = document.getElementById("kmeansMap");
     if (LEAFLET_OK && kmeansMapEl && typeof GeoTIFF !== "undefined" && typeof proj4 !== "undefined") {
       var kBase = baseMaps();
-      kmeansMap = L.map(kmeansMapEl, { layers: [kBase["Google Satellite"]] });
+      kmeansMap = L.map(kmeansMapEl, { layers: [kBase["OpenStreetMap"]] });
       L.control.layers(kBase, null, { collapsed: true }).addTo(kmeansMap);
 
       (async function () {
@@ -2214,7 +2248,7 @@
     var forestMapEl = document.getElementById("forestMap");
     if (LEAFLET_OK && forestMapEl && typeof GeoTIFF !== "undefined" && typeof proj4 !== "undefined") {
       var fBase = baseMaps();
-      forestMap = L.map(forestMapEl, { layers: [fBase["Google Satellite"]] });
+      forestMap = L.map(forestMapEl, { layers: [fBase["OpenStreetMap"]] });
       L.control.layers(fBase, null, { collapsed: true }).addTo(forestMap);
       forestInitSelectors();
     }
@@ -2246,7 +2280,7 @@
     var ndviMapEl = document.getElementById("ndviMap");
     if (LEAFLET_OK && ndviMapEl) {
       var nBase = baseMaps();
-      ndviMap = L.map(ndviMapEl, { layers: [nBase["Google Satellite"]] });
+      ndviMap = L.map(ndviMapEl, { layers: [nBase["OpenStreetMap"]] });
       L.control.layers(nBase, null, { collapsed: true }).addTo(ndviMap);
       L.rectangle(ROI_BOUNDS, { color: "#e07a5f", weight: 1.5, fill: false, dashArray: "4 4" }).addTo(ndviMap);
       ndviMap.fitBounds(ROI_BOUNDS);
@@ -2340,6 +2374,9 @@
       }, 200);
     });
   })();
+  </script>
+</body>
+</html>
   </script>
 </body>
 </html>
