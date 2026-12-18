@@ -574,7 +574,7 @@
       Beyond the detection of the structures themselves, the project gives a
       growing place to the <strong>environmental and forest component</strong>
       of the ditched sites: wooded areas are a primary resource whose
-      evolution conditions the conservation of the sites. Five elements
+      evolution conditions the conservation of the sites. Six elements
       frame this research axis, building on the geographical objects and
       indicators identified during the <strong>July 2024 field
       mission</strong> (<a href="#field-context">see Field context</a>):
@@ -654,6 +654,40 @@
           observed between <strong>2016 and 2026</strong>, with predictions
           at <strong>10, 20, 30 and 50 years</strong> and an extension of
           the scenario up to a <strong>100-year horizon</strong>.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">6</div>
+        <h3>SWIR bands, NBR and wetland indices</h3>
+        <p>
+          The <strong>SWIR bands</strong> of Sentinel-2 — <strong>SWIR1 (B11,
+          ~1610 nm)</strong> and <strong>SWIR2 (B12, ~2190 nm)</strong> — are
+          sensitive to the <strong>water content</strong> of the vegetation
+          and of the soils: they make the <strong>forest structures</strong>
+          stand out from the other land covers and complete the red and
+          near-infrared bands already used for the vegetation detection.
+          Two families of <strong>spectral indices</strong> will be computed
+          with Sentinel-2 to detect the forest structures more easily:
+        </p>
+        <p>
+          <strong>NBR (Normalized Burn Ratio)</strong> = (B8 − B12) /
+          (B8 + B12), which highlights the <strong>burned areas</strong> and
+          the <strong>health of the forest structures</strong>; its
+          diachronous version, the <strong>dNBR</strong> (pre-fire NBR minus
+          post-fire NBR), measures the <strong>fire severity</strong> — a
+          direct link with the use of wood as <strong>energy (fire)</strong>
+          in Hypothesis 3. First indices on the SWIR bands (B5 / B10) have
+          already been computed on the ROI <strong>before and after the
+          fire</strong> (Before / After the fire processing folders).
+        </p>
+        <p>
+          <strong>NDWI</strong> (Normalized Difference Water Index) =
+          (B3 − B8) / (B3 + B8) and <strong>MNDWI</strong> (Modified NDWI) =
+          (B3 − B11) / (B3 + B11), for the <strong>detection of wetlands</strong>
+          and of the <strong>surface moisture</strong>: moisture anomalies in
+          the <strong>filled ditches</strong>, <strong>tara</strong> and
+          <strong>flooded rice-growing areas</strong> — indicators that help
+          delineate the ditched sites and their wet landscape units.
         </p>
       </div>
     </div>
@@ -804,8 +838,13 @@
           <p>
             Normalized Difference Vegetation Index (NDVI) and Corrected
             Transformed Vegetation Index (CTVI), an index derived from the NDVI.
+            With Sentinel-2, <strong>SWIR-based spectral indices</strong>
+            complete this step: the <strong>NBR</strong> (Normalized Burn
+            Ratio) to detect the burned areas and the forest structures, and
+            the <strong>NDWI / MNDWI</strong> water indices to detect the
+            wetlands and the moisture of the filled ditches.
           </p>
-          <span class="tools">NDVI = (NIR − Red) / (NIR + Red)</span>
+          <span class="tools">NDVI = (NIR − Red) / (NIR + Red) · NBR = (B8 − B12) / (B8 + B12) · NDWI = (B3 − B8) / (B3 + B8) · MNDWI = (B3 − B11) / (B3 + B11)</span>
         </div>
       </div>
       <div class="arrow" aria-hidden="true">▼</div>
@@ -880,8 +919,10 @@
             losses and gains of the wooded areas), then CA-Markov — Markov
             chains coupled with cellular automata — <strong>predicts the
             future evolution of the deforestation on the sites</strong> at
-            10, 20, 30 and 50 years, up to a 100-year horizon, and feeds the
-            environmental question of the study (Hypothesis 3).
+            10, 20, 30 and 50 years, up to a 100-year horizon, with the
+            <strong>climatic dynamics of the period</strong> integrated as
+            constraining factors for more realistic simulations, and feeds
+            the environmental question of the study (Hypothesis 3).
           </p>
         </div>
       </div>
@@ -1165,148 +1206,195 @@
         </div>
       </div>
     </div>
+
+    <h3 class="subsection-title" id="forest-evolution">Evolution of the forest areas — K-Means classifications (Ankadivory 1)</h3>
+    <p class="subsection-intro">
+      The evolution of the <strong>forest surfaces of the ditched site of
+      Ankadivory 1</strong> is measured directly on the <strong>K-Means
+      classifications</strong>. Two classified rasters are compared: the
+      reference classification of the site (tmp004.tif) and the
+      <strong>2025 classification</strong> (K_MEANS_Ankadivory_1_2026.tif —
+      the file keeps its 2026 name in the repository — stored in the
+      2025 / Ankadivory_Site_1 folder). Both
+      files are read in the browser: each class is counted pixel by pixel,
+      its share of the zone is displayed, and the class corresponding to the
+      <strong>wooded areas</strong> can be selected in each classification to
+      compute the <strong>forest areas in hectares</strong> and their
+      <strong>evolution</strong> between the two dates — the quantitative
+      core of Hypothesis 3.
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>The two K-Means classifications of the site</h3>
+        <p>
+          The <strong>reference classification</strong> (tmp004.tif) is the
+          land-cover map already displayed above: 12 spectral classes,
+          georeferenced in UTM 38S, read from the GeoTIFF file. The
+          <strong>2025 classification</strong> (K_MEANS_Ankadivory_1_2026.tif,
+          named 2026 in the repository)
+          covers the same site of Ankadivory 1 with the same unsupervised
+          K-Means method. Both classifications are rendered with their
+          original GeoTIFF colour table, so the classes can be compared
+          visually before being compared statistically.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>From classified pixels to forest surfaces</h3>
+        <p>
+          For each classification, every pixel is counted in its class and
+          each class share is converted into a <strong>surface in
+          hectares</strong> using the real pixel size read in the GeoTIFF
+          georeferencing. The <strong>forest class</strong> is selected in
+          each classification (selector below the map): the page then
+          computes the <strong>net evolution</strong> of the wooded areas
+          between the two dates — a loss feeds the deforestation scenario of
+          Hypothesis 3, a gain feeds the forest-gains scenario of the
+          CA-Markov modelling.
+        </p>
+      </div>
+    </div>
+    <div class="card def-encart map-encart">
+      <div class="num">FE</div>
+      <h3>Interactive map — classification selector by site and date</h3>
+      <p>
+        Choose the <strong>site</strong> and the <strong>date</strong> of the
+        K-Means classification to display: the map and the legend update
+        automatically. Then select the wooded class in the reference
+        classification and in the displayed classification to compute the
+        evolution of the forest surfaces.
+      </p>
+      <div class="map-actions" style="margin: 0.8rem 0;">
+        <select id="forestSiteSel" class="chip" aria-label="Site of the classification"></select>
+        <select id="forestDateSel" class="chip" aria-label="Date of the classification"></select>
+        <select id="forestClassRef" class="chip" aria-label="Forest class in the reference classification"></select>
+        <select id="forestClassCur" class="chip" aria-label="Forest class in the displayed classification"></select>
+        <button type="button" class="chip" id="forestZoomBtn">OK — Zoom to the site</button>
+      </div>
+      <p class="subsection-intro" id="forestResult" role="status"></p>
+      <div class="map-panel">
+        <div id="forestMap" class="map"></div>
+        <p class="map-status" id="forestStatus" role="status"></p>
+        <div class="legend" id="forestLegendSel" aria-label="Displayed classification classes"></div>
+        <div class="legend" id="forestLegendRef" aria-label="Reference classification classes"></div>
+      </div>
+    </div>
   </section>
 
   <!-- ===== DATA ANALYSIS ===== -->
   <section id="data-analysis">
     <h2>Data Analysis</h2>
-    <p class="subtitle">Statistical processing, machine learning and deep learning applied to the image data.</p>
+    <p class="subtitle">From the classified datasets to the modelling of the changes: transition matrices, cellular automata and prediction of the deforestation on the sites.</p>
     <div class="grid">
       <div class="card">
-        <h3>Principal Component Analysis (PCA)</h3>
-        <p>
-          Dimensionality reduction of the spectral bands: the first
-          components concentrate the useful information, making it easier to
-          read the structures.
-        </p>
+        <h3>Classified datasets</h3>
+        <p>The analysis relies on the classified products only: the K-Means land-cover classification of the site area and the classified datasets derived from the vegetation indices.</p>
       </div>
       <div class="card">
-        <h3>Minimum Noise Fraction (MNF)</h3>
-        <p>
-          Transformation similar to PCA but noise-oriented: it ranks the
-          components by signal-to-noise quality and prepares the fusion.
-        </p>
+        <h3>Transition matrices</h3>
+        <p>Between 2016 and 2026, each transition between land-cover classes is counted pixel by pixel and converted into probabilities.</p>
       </div>
       <div class="card">
-        <h3>Unsupervised classifications</h3>
-        <p>
-          K-Means and Isocluster group the pixels into homogeneous classes
-          (vegetation, bare soils, structures) without prior training
-          samples.
-        </p>
+        <h3>Cellular automata</h3>
+        <p>The local rules of neighbourhood convert the probabilities of change into a realistic spatial simulation around the ditched sites.</p>
       </div>
       <div class="card">
-        <h3>KNN regression</h3>
-        <p>
-          K-nearest neighbours regression predicts, for every pixel, a
-          continuous value from the k most similar reference pixels. It
-          maps the ditch signatures as continuous anomalies (vegetation
-          fraction, moisture) instead of hard classes — detailed in the
-          <a href="#data-fusion">Data Fusion</a> part.
-        </p>
+        <h3>Prediction horizons</h3>
+        <p>The simulation is projected at 10, 20, 30 and 50 years, up to a 100-year horizon, to test the persistence of the wooded relics.</p>
       </div>
       <div class="card">
-        <h3>Deep learning (CNN)</h3>
-        <p>
-          A convolutional neural network, trained on Pléiades image patches,
-          learns the spatial signature of the ditches (circular shapes,
-          shadows, vegetation rings) to detect candidate sites automatically.
-        </p>
+        <h3>Deforestation focus</h3>
+        <p>The modelling targets the evolution of the wooded areas on the ditched sites, in direct link with the founding question of the study.</p>
       </div>
       <div class="card">
-        <h3>Validation</h3>
-        <p>
-          Comparison with the vector data (study area) and computation of
-          agreement statistics to assess the detection.
-        </p>
+        <h3>Hypothesis 3</h3>
+        <p>The predicted disappearance — or the persistence — of the wooded areas feeds the environmental question of the study (Hypothesis 3).</p>
       </div>
     </div>
 
-    <h3 class="subsection-title">Evolution and prediction — Markov chains and CA-Markov (2016 → 2026)</h3>
-    <p class="subsection-intro">
-      The environmental dynamics documented by remote sensing are modelled
-      with two complementary stochastic tools: <strong>Markov chains</strong>,
-      which quantify the evolution of the land cover between 2016 and 2026,
-      and <strong>CA-Markov</strong> (Markov chains coupled with cellular
-      automata), which predicts its future evolution. This part is computed
-      on the classified datasets: it does not rely on the NDVI images
-      displayed above.
-    </p>
+    <h3 class="subsection-title">Markov chains and Cellular Automata — Markov (CA-Markov)</h3>
+    <p class="subsection-intro">This part is computed on the classified datasets (land-cover classifications), not on the NDVI rasters.</p>
     <div class="grid">
       <div class="card def-encart">
         <div class="num">1</div>
-        <h3>Markov chains — detecting the 2016 → 2026 evolution</h3>
+        <h3>Markov chains</h3>
         <p>
-          The land-cover states (wooded and forest areas, crops, bare soils,
-          built areas…) of 2016 and 2026 are compared pixel by pixel to build
-          a <strong>transition matrix</strong>. It quantifies the observed
-          evolution of the phenomenon: persistence of each class, regression
-          of the wooded and forest spaces, extension of crops and bare soils
-          — i.e. the probability for a class of 2016 to become another class
-          in 2026. The matrix captures <strong>both directions of the
-          change</strong>: the losses (deforestation) and the
-          <strong>gains</strong> (regrowth of wooded areas), detailed in the
-          forest-gains scenario below.
+          A transition matrix is computed between the two classified dates
+          (2016 and 2026): each cell stores the probability for a class to
+          become another class in ten years. The matrix captures
+          <strong>both directions of the change</strong>: the losses
+          (deforestation) and the gains (regrowth of wooded areas), detailed
+          in the forest-gains scenario below.
         </p>
       </div>
       <div class="card def-encart">
         <div class="num">2</div>
-        <h3>Cellular automata — spatialising the transitions</h3>
+        <h3>Cellular automata</h3>
         <p>
-          Markov chains are global: they give quantities but no location.
-          <strong>Cellular automata (CA)</strong> add the spatial dimension:
-          each pixel evolves according to <strong>neighbourhood rules</strong>
-          and constraining factors (distance to the ditched sites, villages
-          and paths, slope, erosion sensitivity), so the transitions are
-          applied where they are the most plausible.
+          A cellular automaton (CA) adds the spatial dimension: the evolution
+          of each pixel depends on the state of its neighbours and on
+          <strong>constraining factors</strong> (slopes, distances, protected
+          areas). The <strong>climatic dynamics of the period</strong>
+          (rainfall regimes, drought episodes) will be integrated among these
+          constraining factors for more realistic simulations
+          (<a href="#climate-dynamics">see the climate-dynamics encart
+          below</a>).
         </p>
       </div>
       <div class="card def-encart">
         <div class="num">3</div>
-        <h3>CA-Markov — predicting the future evolution</h3>
+        <h3>CA-Markov coupling</h3>
         <p>
-          Coupling both approaches, <strong>CA-Markov</strong> produces
-          <strong>predicted land-cover maps</strong> at chosen horizons
-          (10, 20, 30, 50 years…). The simulations test the continuation of the current
-          trend: disappearance or persistence of the <strong>"semi-orange"
-          wooded relics</strong> on the royal ditched sites, exposure of the
-          landscape units <strong>S2</strong> and <strong>S3</strong>, and
-          increased <strong>erosion</strong> of the structures.
+          CA-Markov combines both engines: Markov chains provide the
+          <strong>quantity</strong> of change, the cellular automaton
+          distributes it in <strong>space</strong>. The result is a simulated
+          land-cover map for each prediction horizon.
         </p>
       </div>
       <div class="card def-encart">
         <div class="num">4</div>
         <h3>Expected contribution</h3>
         <p>
-          The predicted maps directly feed the environmental research
-          question of the introduction: what would be the impact — or not —
-          of the disappearance of an essential primary resource on the
-          <strong>abandonment or the maintenance of the uses</strong> of the
-          ditched sites? The prediction will be validated by comparing the
-          simulated 2026 state with the observed one (agreement statistics:
-          Kappa, Kno, Klocation).
+          The simulation gives the future evolution of the deforestation on
+          the ditched sites: persistence, fragmentation or disappearance of
+          the wooded relics. It converts a static observation into a
+          <strong>dynamic scenario</strong> that can be discussed with the
+          field data.
         </p>
       </div>
       <div class="card def-encart">
         <div class="num">5</div>
-        <h3>Forest gains scenario — 2016 → 2026</h3>
+        <h3>Forest gains scenario &mdash; 2016 &rarr; 2026</h3>
         <p>
-          The transition matrix also reads in the <strong>opposite
-          direction</strong>: it identifies the classes that
-          <strong>gained wooded and forest surface</strong> between 2016 and
-          2026 — regrowth on abandoned or fallow plots, natural
-          recolonisation, plantations. These <strong>forest gains</strong>
-          are mapped class by class, then integrated into the CA-Markov
-          scenario so that the prediction does not extrapolate the
-          deforestation trend alone: the simulation combines the
-          <strong>losses</strong> and the <strong>gains</strong> of wooded
-          areas, giving the <strong>net forest balance</strong> of the zone.
-          On the ditched sites, this balance is decisive for Hypothesis 3:
-          gains outside the sites and persistence of the
-          <strong>"semi-orange" relics</strong> inside them would show that
-          the sites still play a <strong>protective role</strong>, whereas
-          gains that stop at their boundaries would confirm the
-          <strong>continued pressure</strong> on their primary resource.
+          The gains of the matrix are the <strong>regrowth of the wooded
+          areas</strong> between 2016 and 2026: regrowth on abandoned or
+          fallow plots, natural recolonisation around the surviving relics,
+          and planted trees. Integrated in the CA-Markov, they give a
+          <strong>net forest balance</strong> instead of a one-way
+          deforestation curve. Outside the ditched sites, the gains show where
+          the forest comes back; on the sites, the persistence of the
+          &laquo;&nbsp;semi-orange&nbsp;&raquo; relics against the stopping of
+          the gains at their limits indicates the protective role of the
+          ditches &mdash; or, on the contrary, a continuing pressure on the
+          last wooded areas.
+        </p>
+      </div>
+      <div class="card def-encart" id="climate-dynamics">
+        <div class="num">6</div>
+        <h3>Climate dynamics &mdash; a more realistic CA-Markov</h3>
+        <p>
+          A CA-Markov simulation driven only by the transition matrix assumes
+          a stable climate, which is unrealistic over decades. To gain in
+          realism, the <strong>climatic dynamics of the period</strong> are
+          integrated in the model: annual rainfall regimes, drought episodes
+          and wet sequences act as <strong>constraining factors</strong> of
+          the cellular automaton. A dry sequence slows the forest gains and
+          favours the fires (&laquo;&nbsp;energy &ndash; fire&nbsp;&raquo;
+          usages of Hypothesis 3), while a wet sequence supports the
+          regrowth. The scenarios therefore simulate contrasted sequences
+          (dry / wet) instead of a single average trajectory
+          (<a href="#field-context">see Field context, F2</a>).
         </p>
       </div>
     </div>
@@ -1315,721 +1403,933 @@
   <!-- ===== DATA FUSION ===== -->
   <section id="data-fusion">
     <h2>Data Fusion</h2>
-    <p class="subtitle">Multi-sensor and multi-level combination of the results.</p>
+    <p class="subtitle">Combining the optical, classified and field data into a single decision level.</p>
     <div class="grid">
       <div class="card">
-        <h3>Multi-sensor fusion</h3>
-        <p>
-          Geometric overlay of Sentinel-2 (spectral) and Pléiades
-          (spatial): the Pléiades fineness locates the ditches, Sentinel-2
-          puts them into context.
-        </p>
+        <h3>Multisource stack</h3>
+        <p>Composites, vegetation indices, SWIR-based indices and land-cover classifications are stacked on the same grid.</p>
       </div>
       <div class="card">
-        <h3>Pan-sharpening</h3>
-        <p>
-          Injection of the high-resolution panchromatic band into the
-          multispectral composites to obtain images that are both sharp
-          and colourful.
-        </p>
+        <h3>Geographical objects</h3>
+        <p>The indicators identified during the July 2024 field mission structure the segmentation of the images.</p>
       </div>
       <div class="card">
-        <h3>Image / GIS fusion</h3>
-        <p>
-          Integration of the raster layers (composites, PCA, classifications)
-          with the vector data (study area) in an interactive web GIS.
-        </p>
+        <h3>Classification</h3>
+        <p>A supervised K-Nearest Neighbors (KNN) classifier assigns each object to a site-occupation class.</p>
       </div>
       <div class="card">
-        <h3>Decision-level fusion</h3>
-        <p>
-          Majority vote between the machine learning and deep learning
-          classifications and the indices to produce the final map of the
-          probable sites.
-        </p>
+        <h3>Decision</h3>
+        <p>The fusion produces the detection map of the ditched sites and the evidence for Hypothesis 3.</p>
       </div>
     </div>
 
-    <h3 class="subsection-title">KNN-Regression models</h3>
-    <p class="subsection-intro">
-      The KNN regression (k-nearest neighbours) completes the machine
-      learning chain: it provides continuous prediction surfaces that feed
-      the fusion, alongside the hard classifications and the CNN detection.
-    </p>
+    <h3 class="subsection-title">K-Nearest Neighbors (KNN) classification</h3>
     <div class="grid">
       <div class="card def-encart">
         <div class="num">1</div>
-        <h3>Principle of the model</h3>
+        <h3>Principle</h3>
         <p>
-          KNN regression is a <strong>non-parametric</strong> method: no
-          equation is learned. For each pixel, the algorithm searches in the
-          spectral space (Pléiades and Sentinel-2 bands, NDVI, CTVI) for the
-          <strong>k reference pixels most similar</strong> to it, and predicts
-          the value as the <strong>distance-weighted average</strong> of these
-          neighbours. The result is a continuous surface, not a class map.
+          KNN classifies each geographical object by comparing its spectral
+          and contextual descriptors with the descriptors of the objects
+          labelled during the field mission; the class is decided by a vote of
+          the <strong>k nearest neighbours</strong>.
         </p>
       </div>
       <div class="card def-encart">
         <div class="num">2</div>
-        <h3>Application to ditched sites</h3>
+        <h3>Why KNN here</h3>
         <p>
-          Reference pixels taken inside and outside the known ditches allow
-          the model to estimate, for every pixel of the ROI, continuous
-          variables such as the <strong>vegetation fraction</strong> and the
-          <strong>soil moisture</strong>. The filled ditches then appear as
-          <strong>continuous anomalies</strong> rather than hard classes,
-          which preserves the subtlety of their signature (gradient between
-          the ditch, the embankment and the surrounding fields).
+          The number of labelled objects on the site is small: KNN is robust
+          in this configuration and makes no assumption on the distribution of
+          the data, unlike parametric classifiers.
         </p>
       </div>
       <div class="card def-encart">
         <div class="num">3</div>
-        <h3>Role in the fusion</h3>
+        <h3>Output</h3>
         <p>
-          The KNN prediction surfaces are combined with the K-Means and
-          Isocluster classes, the PCA / MNF components and the CNN
-          detections. This <strong>soft information</strong> complements the
-          hard classifications: it weights the <strong>majority vote</strong>
-          of the decision-level fusion and helps to separate a true ditch
-          signature from simple soil or moisture variations.
+          The output is an object-based map of the site occupation (ditches,
+          courtyards, tara, slopes), which completes the K-Means land-cover
+          classification and feeds the detection map of the ditched sites.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- ===== CARTE DE DÉTECTION ===== -->
+  <!-- ===== DITCHED SITES ===== -->
   <section id="sites">
-    <h2>Detection of ditched sites</h2>
-    <p class="subtitle">
-      Pléiades region of interest (ROI) and Ankadivory study area. Use the
-      buttons to show or hide each layer, and the slider to change the
-      transparency of the images.
-    </p>
+    <h2>Ditched sites</h2>
+    <p class="subtitle">Interactive detection map: very high resolution composites of the site, compared with the K-Means classification.</p>
     <div class="map-panel">
       <div id="detectionMap" class="map"></div>
       <p class="map-status" id="detectionStatus" role="status"></p>
     </div>
     <div class="map-tools">
-      <div class="layer-bar" id="layerBar" aria-label="Map layers"></div>
+      <div class="layer-bar" id="detectionBar" aria-label="Detection map layers"></div>
       <div class="map-actions">
         <button type="button" class="chip" id="zoomRoi">Zoom to the ROI</button>
-        <button type="button" class="chip" id="zoomArea">Zoom to Ankadivory</button>
-        <label class="opacity">Image opacity
-          <input type="range" id="opacitySlider" min="0" max="100" value="90" />
+        <button type="button" class="chip" id="zoomArea">Circular structure</button>
+        <label class="chip opacity-chip" for="detectionOpacity">Opacity
+          <input type="range" id="detectionOpacity" min="0" max="100" value="100" />
         </label>
       </div>
     </div>
     <div class="grid">
       <div class="card">
-        <h3>Reading the composites</h3>
-        <p>
-          In the false-colour infrared composite, a circular pattern of about
-          170 m in diameter appears in the centre of the ROI. It is outlined on
-          the map as a visual interpretation, to be confirmed by the
-          statistical processing, the classifications and in the field.
-        </p>
+        <h3>False colour composite</h3>
+        <p>The false-colour infrared composite (B2/B3/B4) highlights the vegetation in red and the soil structures of the site.</p>
       </div>
       <div class="card">
-        <h3>Image footprint</h3>
-        <p>
-          Each image is placed on its real footprint, computed from its
-          georeferencing (UTM zone 38S, WGS84): 401 × 311 pixels of 2 m,
-          i.e. about 800 × 620 m on the ground.
-        </p>
+        <h3>Reading the structures</h3>
+        <p>The filled ditches appear as concentric anomalies of the vegetation cover, confirmed by the K-Means classification of the same footprint.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===== CHIFFRES CLÉS ===== -->
+  <!-- ===== KEY FIGURES ===== -->
   <section id="donnees">
     <h2>Key figures</h2>
-    <p class="subtitle">Summary of the data used.</p>
+    <p class="subtitle">The study area in a few figures.</p>
     <div class="stats">
-      <div class="stat">
-        <div class="value"><span data-target="2">0</span></div>
-        <div class="label">satellite sensors (Sentinel-2, Pléiades)</div>
-      </div>
-      <div class="stat">
-        <div class="value"><span data-target="0.5" data-decimals="1">0</span><small>m</small></div>
-        <div class="label">Pléiades panchromatic resolution</div>
-      </div>
-      <div class="stat">
-        <div class="value"><span data-target="10">0</span><small>m</small></div>
-        <div class="label">Sentinel-2 resolution (visible and NIR)</div>
-      </div>
-      <div class="stat">
-        <div class="value"><span data-target="0.90" data-decimals="2">0</span><small>km²</small></div>
-        <div class="label">Ankadivory study area</div>
-      </div>
+      <div class="stat"><div class="value">2</div><div class="label">ditched sites detected</div></div>
+      <div class="stat"><div class="value">2016</div><div class="label">start of the observation period</div></div>
+      <div class="stat"><div class="value">12</div><div class="label">K-Means land-cover classes</div></div>
+      <div class="stat"><div class="value">100</div><div class="label">years prediction horizon</div></div>
     </div>
   </section>
 
-  <!-- ===== PROJET ===== -->
+  <!-- ===== PROJECT ===== -->
   <section id="projet">
-    <h2>Project &amp; contact</h2>
-    <p class="subtitle">
-      The data, processing files and documentation of the project are
-      available in its repository. Questions can be asked there.
-    </p>
+    <h2>Project</h2>
+    <p class="subtitle">Student project &mdash; remote sensing of the ditched sites of Madagascar.</p>
     <div class="project-links">
-      <a class="btn btn-primary" href="https://github.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-" target="_blank" rel="noopener">GitHub repository</a>
-      <a class="btn btn-ghost" href="https://github.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-/issues" target="_blank" rel="noopener">Ask a question (GitHub issue)</a>
+      <p><strong>Frery Alexis</strong> &middot; <strong>Doumbia Matie</strong></p>
+      <p>Module HGAAU39 &mdash; academic year 2026&ndash;2027.</p>
+      <p>Founding question of the study: the presence and the disappearance of the forest spaces (usages as materials and energy &ndash; fire) on the ditched sites, and their wooded &laquo;&nbsp;semi-orange&nbsp;&raquo; relics.</p>
     </div>
   </section>
 
   <footer>
-    <p>© 2026 – 2027 Remote Sensing project (HGAAU39) — Frery Alexis &amp; Doumbia Matie</p>
-    <p>Pléiades © CNES, distribution Airbus DS · Contains modified Copernicus Sentinel data · Basemap © OpenStreetMap contributors</p>
+    <p>GeoSense &mdash; Detection of ditched sites in Madagascar &middot; Frery Alexis &amp; Doumbia Matie &middot; HGAAU39 &middot; 2026&ndash;2027</p>
   </footer>
 
-  <!-- Leaflet JS -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <!-- shpjs : lecture du shapefile Ankadivory (reprojeté automatiquement grâce au .prj) -->
-  <script src="https://unpkg.com/shpjs@4.0.4/dist/shp.min.js"></script>
-  <!-- proj4js : reprojection UTM 38S (EPSG:32738) -> WGS84 pour l'emprise du GeoTIFF -->
-  <script src="https://unpkg.com/proj4@2.9.2/dist/proj4.js"
-          integrity="sha384-ya9rOV6flD2e7foN1ut7/l/2s6X6qzHni8jM2di15mILoBTx+nT9/u/FGLOcNFQG" crossorigin=""></script>
-  <!-- geotiff.js : lecture du GeoTIFF de classification K-Means directement dans le navigateur -->
-  <script src="https://unpkg.com/geotiff@2/dist-browser/geotiff.js"
-          integrity="sha384-m5adk5PRgt3JjiYbYoG8oXxc3EgRFKc1aCBgKzyxqxnbYpdiAMlHkR0gVDp03Q/H" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/shapefile@0.6.6/dist/shapefile.min.js"></script>
+  <script src="https://unpkg.com/proj4js@2.9.2/dist/proj4.js" integrity="sha384-bVYzRyH5mF3BI1wCtaiimRlSWQeEy9Xrid1jxJwClDYeLddCTbDJU6zNhfYlRCdm" crossorigin=""></script>
+  <script src="https://unpkg.com/geotiff@2.1.3/dist-browser/geotiff.js" integrity="sha384-KxME6CvKffNnDqcfXcwHkV+BAlyBAIA4uOkvh5f3vvcqB8lGR7AheyFkAJAKlxcF" crossorigin=""></script>
 
   <script>
-    // =============================================
-    // 0. CONFIGURATION
-    // =============================================
-    const REPO_RAW = "https://raw.githubusercontent.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-/main/";
-    const CC_DIR = REPO_RAW + "Processings%20/Modified%20Data%20/Color%20Composite/";
-    const STUDY_AREA_SHP = REPO_RAW + "Ankadivory"; // shpjs ajoute .shp / .dbf / .prj
-    const STUDY_AREA_CENTER = [-18.839199, 47.493650];
+  (function () {
+    "use strict";
 
-    // Emprise réelle de la ROI Pléiades, calculée depuis CC-B1B2B3-LSP-Pleaides.RDC
-    // (UTM 38S : X 770701 → 771503 m, Y 7921137 → 7921759 m), convertie en WGS84.
-    const ROI_BOUNDS = [[-18.783827, 47.567998], [-18.778107, 47.575516]];
+    /* ================= 0. CONFIG ================= */
+    var REPO_RAW = "https://raw.githubusercontent.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-/main/";
+    var CC_DIR = REPO_RAW + "Processings%20/Modified%20Data%20/Color%20Composite/";
+    var STUDY_AREA_SHP = REPO_RAW + "Ankadivory";
+    var STUDY_AREA_CENTER = [-18.839199, 47.493650];
+    var ROI_BOUNDS = [[-18.783827, 47.567998], [-18.778107, 47.575516]];
+    var CIRCLE_CENTER = [-18.78115, 47.57232];
+    var CIRCLE_RADIUS_M = 84;
+    var KMEANS_TIFF_URL = REPO_RAW + "Processings%20/Modified%20Data%20/Machine_Learning_Models%20of%20Classification%20/Unsupervised%20classification/K-Means/tmp004.tif";
+    var KMEANS_CRS = "EPSG:32738";
+    if (typeof proj4 !== "undefined") {
+      proj4.defs(KMEANS_CRS, "+proj=utm +zone=38 +south +datum=WGS84 +units=m +no_defs");
+    }
+    var KMEANS_CLASS_NAMES = ["", "", "", "", "", "", "", "", "", "", "", ""];
 
-    // Structure circulaire repérée visuellement sur la composite fausses couleurs
-    const CIRCLE_CENTER = [-18.78115, 47.57232];
-    const CIRCLE_RADIUS_M = 84;
+    var GOOGLE_SAT_URL = "https://mt{rand}/vt/lyrs=s&x={x}&y={y}&z={z}";
+    var OSM_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+    var OSM_ATTR = '&copy; OpenStreetMap contributors';
+    var STUDY_AREA_STYLE = { color: "#b08968", weight: 2.5, fillColor: "#b08968", fillOpacity: 0.15 };
 
-    // Couches image de la carte de détection.
-    // Pour ajouter un résultat (ACP, MNF, K-Means…) : exportez-le en PNG/JPG sur la même
-    // emprise que la ROI, déposez-le dans le dépôt GitHub, puis ajoutez une ligne, par ex. :
-    // { label: "PCA — component 1", color: "#7a6a9a", url: REPO_RAW + "chemin/PCA_CMP1.png", bounds: ROI_BOUNDS, visible: false },
-    const IMAGE_LAYERS = [
-      {
-        label: "False colour (B2/B3/B4)", color: "#a8443a",
-        url: CC_DIR + "CC-B2B3B4/CC-B2B3B4-LSP-Pleaides_JPG.jpg",
-        bounds: ROI_BOUNDS, visible: true
-      },
-      {
-        label: "Natural colours (B1/B2/B3)", color: "#4d6f96",
-        url: CC_DIR + "CC-B1B2B3-LSP-Pleaides_JPG.jpg",
-        bounds: ROI_BOUNDS, visible: false, className: "img-brighten"
-      }
-    ];
+    var LEAFLET_OK = typeof L !== "undefined";
 
-    // Classification K-Means « Land Use / Land Cover » : GeoTIFF avec palette (export
-    // TerrSet), lu directement dans le navigateur avec geotiff.js. Les classes, leurs
-    // couleurs (palette du TIFF), l'emprise réelle (ModelTiepoint + ModelPixelScale,
-    // reprojetée UTM 38S -> WGS84 avec proj4) et la légende sont extraites du fichier.
-    const KMEANS_TIFF_URL = REPO_RAW +
-      "Processings%20/Modified%20Data%20/Machine_Learning_Models%20of%20Classification%20/" +
-      "Unsupervised%20classification/K-Means/tmp004.tif";
-    const KMEANS_CRS = "EPSG:32738"; // UTM zone 38S (Madagascar) — lu dans les GeoKeys du TIFF
-    proj4.defs(KMEANS_CRS, "+proj=utm +zone=38 +south +datum=WGS84 +units=m +no_defs");
-
-    // Noms des classes (nomenclature Corine Land Cover). La légende liste automatiquement
-    // les classes lues dans le TIFF ; laissez "" pour afficher « Class N ». Modifiez les
-    // libellés selon votre interprétation, par ex. : 12: "Rice fields (CLC 213)".
-    const KMEANS_CLASS_NAMES = {
-      1: "", 2: "", 3: "", 4: "", 5: "", 6: "",
-      7: "", 8: "", 9: "", 10: "", 11: "", 12: ""
-    };
-
-    // Fond Google Satellite (tuiles XYZ, pour comparaison avec la classification)
-    const GOOGLE_SAT_URL = "https://mt{rand}/vt/lyrs=s&x={x}&y={y}&z={z}";
-
-    const LEAFLET_OK = typeof L !== "undefined";
-    const OSM_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-    const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-    const STUDY_AREA_STYLE = { color: "#b08968", weight: 2.5, fillColor: "#b08968", fillOpacity: 0.15 };
-
-    function mapUnavailable(id) {
-      document.getElementById(id).innerHTML =
-        '<div class="map-message">The map library (Leaflet) could not be loaded. Check your internet connection.</div>';
+    function baseMaps() {
+      if (!LEAFLET_OK) return null;
+      var sat = L.tileLayer(GOOGLE_SAT_URL, {
+        maxZoom: 20,
+        attribution: "Imagery &copy; Google"
+      });
+      var osm = L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR });
+      return { "Google Satellite": sat, "OpenStreetMap": osm };
     }
 
-    // =============================================
-    // 1. MENU MOBILE
-    // =============================================
-    const burger = document.getElementById("burger");
-    const navLinks = document.getElementById("navLinks");
-    function setMenu(open) {
-      navLinks.classList.toggle("open", open);
-      burger.setAttribute("aria-expanded", String(open));
-    }
-    burger.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
-    navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
-    window.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
-
-    // =============================================
-    // 2. LIEN ACTIF SELON LA SECTION VISIBLE
-    // =============================================
-    const navAnchors = [...navLinks.querySelectorAll("a")];
-    const navSections = navAnchors.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-    let navTicking = false;
-    function updateActiveLink() {
-      let current = "";
-      navSections.forEach((s) => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
-      navAnchors.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
-      navTicking = false;
-    }
-    window.addEventListener("scroll", () => {
-      if (!navTicking) { navTicking = true; requestAnimationFrame(updateActiveLink); }
-    }, { passive: true });
-
-    // =============================================
-    // 3. ZONE D'ÉTUDE (shapefile Ankadivory) + KML
-    // =============================================
-    // Chargé une seule fois, partagé par les deux cartes et le lien KML
-    const studyAreaPromise = (typeof shp === "function")
-      ? shp(STUDY_AREA_SHP)
-      : Promise.reject(new Error("shpjs not loaded"));
-    studyAreaPromise.catch((err) => console.warn("Ankadivory shapefile failed to load:", err));
-
-    function studyAreaLayer(geojson) {
-      return L.geoJSON(geojson, {
-        style: STUDY_AREA_STYLE,
-        onEachFeature: (f, layer) => layer.bindPopup("<strong>Study area — Ankadivory</strong><br>Fokontany boundary (Ankadivory.shp)")
+    /* ================= 1. MENU ================= */
+    var burger = document.getElementById("burger");
+    var navLinks = document.getElementById("navLinks");
+    if (burger && navLinks) {
+      burger.addEventListener("click", function () {
+        var open = navLinks.classList.toggle("open");
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      navLinks.addEventListener("click", function (e) {
+        if (e.target.tagName === "A") {
+          navLinks.classList.remove("open");
+          burger.setAttribute("aria-expanded", "false");
+        }
       });
     }
 
-    function geojsonToKml(geojson, name) {
-      const ring = (coords) => coords.map(([x, y]) => `${x.toFixed(7)},${y.toFixed(7)},0`).join(" ");
-      const polygon = (rings) =>
-        `<Polygon><outerBoundaryIs><LinearRing><coordinates>${ring(rings[0])}</coordinates></LinearRing></outerBoundaryIs>` +
-        rings.slice(1).map((r) => `<innerBoundaryIs><LinearRing><coordinates>${ring(r)}</coordinates></LinearRing></innerBoundaryIs>`).join("") +
-        `</Polygon>`;
-      const geometry = (g) =>
-        g.type === "Polygon" ? polygon(g.coordinates)
-        : g.type === "MultiPolygon" ? `<MultiGeometry>${g.coordinates.map(polygon).join("")}</MultiGeometry>`
-        : "";
-      const features = (geojson.features || [geojson])
-        .map((f) => `<Placemark><name>${name}</name><styleUrl>#area</styleUrl>${geometry(f.geometry)}</Placemark>`)
-        .join("\n");
-      return `<?xml version="1.0" encoding="UTF-8"?>
-<kml xmlns="http://www.opengis.net/kml/2.2">
-<Document>
-<name>${name}</name>
-<Style id="area"><LineStyle><color>ff6889b0</color><width>2.5</width></LineStyle><PolyStyle><color>336889b0</color></PolyStyle></Style>
-${features}
-</Document>
-</kml>`;
+    /* ================= 2. ACTIVE LINK ================= */
+    var sections = Array.prototype.slice.call(document.querySelectorAll("section[id]"));
+    var navAnchors = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+    function updateActive() {
+      var current = sections[0] ? sections[0].id : null;
+      var y = window.scrollY + 140;
+      sections.forEach(function (s) {
+        if (s.offsetTop <= y) current = s.id;
+      });
+      navAnchors.forEach(function (a) {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+      });
+    }
+    window.addEventListener("scroll", updateActive, { passive: true });
+    updateActive();
+
+    /* ================= 3. ZONE MAP + KML ================= */
+    var zoneMap = null;
+    var studyAreaLayer = null;
+    var studyAreaPromise = null;
+
+    function loadStudyArea() {
+      if (studyAreaPromise) return studyAreaPromise;
+      if (typeof shp === "undefined") {
+        studyAreaPromise = Promise.reject(new Error("shapefile library not loaded"));
+        return studyAreaPromise;
+      }
+      studyAreaPromise = shp(STUDY_AREA_SHP).then(function (geojson) {
+        return geojson;
+      });
+      return studyAreaPromise;
     }
 
-    // Le lien KML s'active quand le shapefile est chargé
-    studyAreaPromise.then((geojson) => {
-      const link = document.getElementById("kmlDownload");
-      const kml = geojsonToKml(geojson, "Ankadivory — study area");
-      link.href = URL.createObjectURL(new Blob([kml], { type: "application/vnd.google-earth.kml+xml" }));
-      link.classList.remove("is-disabled");
-      link.removeAttribute("aria-disabled");
-    }).catch(() => {});
-
-    // Carte de l'introduction
-    let zoneMap = null;
-    if (LEAFLET_OK) {
-      zoneMap = L.map("zoneMap", { scrollWheelZoom: false }).setView(STUDY_AREA_CENTER, 14);
-      L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR }).addTo(zoneMap);
-      studyAreaPromise
-        .then((geojson) => {
-          const layer = studyAreaLayer(geojson).addTo(zoneMap);
-          zoneMap.fitBounds(layer.getBounds(), { padding: [24, 24] });
-        })
-        .catch(() => {
-          document.getElementById("zoneStatus").textContent =
-            "The Ankadivory shapefile could not be loaded (check Ankadivory.shp, .dbf and .prj in the repository).";
-        });
-    } else {
-      mapUnavailable("zoneMap");
+    function geojsonToKml(geojson) {
+      function esc(t) {
+        return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      var kml = '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>ankadivory_study_area</name>';
+      function ringToKml(ring) {
+        return ring.map(function (c) { return c[0].toFixed(7) + "," + c[1].toFixed(7) + ",0"; }).join(" ");
+      }
+      function handleGeometry(g, name) {
+        if (g.type === "Polygon") {
+          kml += "<Placemark><name>" + esc(name) + "</name><Polygon><outerBoundaryIs><LinearGradientRing></LinearGradientRing></outerBoundaryIs></Polygon></Placemark>";
+        }
+      }
+      var feats = geojson.features || [];
+      feats.forEach(function (f) {
+        var g = f.geometry;
+        if (!g) return;
+        if (g.type === "Polygon") {
+          kml += "<Placemark><Polygon><outerBoundaryIs><LinearRing><coordinates>" + ringToKml(g.coordinates[0]) + "</coordinates></LinearRing></outerBoundaryIs>";
+          if (g.coordinates.length > 1) {
+            kml += "<innerBoundaryIs><LinearRing><coordinates>" + ringToKml(g.coordinates[1]) + "</coordinates></LinearRing></innerBoundaryIs>";
+          }
+          kml += "</Polygon></Placemark>";
+        } else if (g.type === "MultiPolygon") {
+          g.coordinates.forEach(function (poly) {
+            kml += "<Placemark><Polygon><outerBoundaryIs><LinearRing><coordinates>" + ringToKml(poly[0]) + "</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>";
+          });
+        }
+      });
+      kml += "</Document></kml>";
+      return kml;
     }
 
-    // =============================================
-    // 4. CARTOGRAPHIE DES SITES DÉTECTÉS (panorama, introduction)
-    // =============================================
-    // Un site = { label, coords, radius (m), type, status, info }.
-    // Types : "royal" (sites à fossés royaux, reliques boisées « semi-orange »),
-    //         "seigneurial" (sites de hauteur), "family" (sites familiaux de plaine).
-    // Status : "detected" (détection confirmée) ou "candidate" (interprétation à confirmer).
-    // Pour ajouter un site détecté plus tard : ajoutez simplement une ligne dans SITES.
-    const SITE_TYPES = {
-      royal: { label: "Royal ditched site", color: "#4a7c59" },
-      seigneurial: { label: "Seigneurial hilltop site", color: "#b5893b" },
-      family: { label: "Family site of the plains", color: "#446a92" }
-    };
-    const SITES = [
+    var zoneMapEl = document.getElementById("zoneMap");
+    if (LEAFLET_OK && zoneMapEl) {
+      var zBase = baseMaps();
+      zoneMap = L.map(zoneMapEl, { center: STUDY_AREA_CENTER, zoom: 13, layers: [zBase["Google Satellite"]] });
+      L.control.layers(zBase, null, { collapsed: true }).addTo(zoneMap);
+      L.circleMarker(STUDY_AREA_CENTER, { radius: 6, color: "#b08968", fillOpacity: 0.9 }).addTo(zoneMap);
+      loadStudyArea().then(function (geojson) {
+        studyAreaLayer = L.geoJSON(geojson, { style: function () { return STUDY_AREA_STYLE; } });
+        studyAreaLayer.addTo(zoneMap);
+        zoneMap.fitBounds(studyAreaLayer.getBounds().pad(0.15));
+        var status = document.getElementById("zoneStatus");
+        if (status) status.textContent = "";
+        var kmlLink = document.getElementById("kmlDownload");
+        if (kmlLink) {
+          var kml = geojsonToKml(geojson);
+          var blob = new Blob([kml], { type: "application/vnd.google-earth.kml+xml" });
+          kmlLink.href = URL.createObjectURL(blob);
+          kmlLink.classList.remove("is-disabled");
+          kmlLink.setAttribute("aria-disabled", "false");
+        }
+      }).catch(function () {
+        var status = document.getElementById("zoneStatus");
+        if (status) status.textContent = "Study area shapefile could not be loaded.";
+      });
+    }
+
+    /* ================= 4. SITES PANORAMA ================= */
+    var SITE_TYPES = { royal: "#4a7c59", seigneurial: "#b5893b", family: "#446a92" };
+    var SITES = [
       {
-        label: "Ankadivory — circular structure",
+        name: "Ankadivory",
         coords: CIRCLE_CENTER,
         radius: CIRCLE_RADIUS_M,
         type: "royal",
         status: "candidate",
-        info: "Circular pattern (about 170 m in diameter) detected by visual interpretation on the Pl\u00e9iades false-colour composite. To be confirmed by the classifications and fieldwork."
+        source: "Pl\u00e9iades"
       },
       {
-        label: "Ankadivory 2 — GPS point",
-        coords: [-18.7667, 47.5667], // 18°46' S, 47°34' E
+        // 18°46' S, 47°34' E
+        name: "Ankadivory 2",
+        coords: [-18.7667, 47.5667],
         radius: 100,
         type: "royal",
         status: "candidate",
-        info: "Second studied site, located from the GPS point 18°46' S / 47°34' E. Included in the deforestation monitoring of the ditched sites (Hypothesis 3)."
+        source: "Field GPS"
       }
-      // Exemple pour ajouter un futur site détecté :
-      // , { label: "New site", coords: [-18.80, 47.50], radius: 150, type: "seigneurial", status: "detected", info: "Description of the detection." }
     ];
 
-    let sitesMap = null;
-    if (LEAFLET_OK) {
-      sitesMap = L.map("sitesMap", { scrollWheelZoom: false });
-      L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR }).addTo(sitesMap);
-
-      const sitesBar = document.getElementById("sitesBar");
-      const siteMarkers = L.featureGroup();
-
-      SITES.forEach((s) => {
-        const t = SITE_TYPES[s.type] || SITE_TYPES.royal;
-        const marker = L.circle(s.coords, {
-          radius: s.radius || 100,
-          color: t.color, weight: 2.5,
-          fillColor: t.color,
-          fillOpacity: s.status === "detected" ? 0.35 : 0.15,
-          dashArray: s.status === "detected" ? null : "6 4"
+    var sitesMap = null;
+    var sitesMapEl = document.getElementById("sitesMap");
+    if (LEAFLET_OK && sitesMapEl) {
+      var sBase = baseMaps();
+      sitesMap = L.map(sitesMapEl, { layers: [sBase["Google Satellite"]] });
+      L.control.layers(sBase, null, { collapsed: true }).addTo(sitesMap);
+      SITES.forEach(function (s) {
+        var color = SITE_TYPES[s.type] || "#4a7c59";
+        var layer = L.circle(s.coords, {
+          radius: s.radius,
+          color: color,
+          weight: 2.5,
+          fillColor: color,
+          fillOpacity: 0.25
         });
-        marker.bindPopup(
-          "<strong>" + s.label + "</strong><br>" +
-          "<span style='color:" + t.color + "'>&#9679;</span> " + t.label +
-          (s.status === "detected" ? " — detected" : " — candidate (to be confirmed)") +
-          "<br>" + (s.info || "")
+        layer.bindPopup(
+          "<strong>" + s.name + "</strong><br>Type: " + s.type +
+          "<br>Status: " + s.status + "<br>Source: " + s.source
         );
-        marker.addTo(siteMarkers);
+        layer.addTo(sitesMap);
       });
-      siteMarkers.addTo(sitesMap);
-      addToggle(sitesBar, { label: "Detected sites", color: "#4a7c59", visible: true }, siteMarkers, sitesMap);
-
-      // Fond Google Satellite pour la comparaison
-      const googleSites = L.tileLayer(GOOGLE_SAT_URL, {
-        maxZoom: 20, attribution: "Imagery &copy; Google", subdomains: ["mt0", "mt1", "mt2", "mt3"]
-      });
-      addToggle(sitesBar, { label: "Google Satellite", color: "#446a92", visible: false }, googleSites, sitesMap);
-
-      const fitSites = () => {
-        if (siteMarkers.getLayers().length) sitesMap.fitBounds(siteMarkers.getBounds().pad(0.4));
-        else sitesMap.setView(STUDY_AREA_CENTER, 13);
-      };
+      var bar = document.getElementById("sitesBar");
+      if (bar) {
+        Object.keys(SITE_TYPES).forEach(function (t) {
+          var chip = document.createElement("span");
+          chip.className = "chip legend-chip";
+          chip.innerHTML = '<span class="swatch" style="--c:' + SITE_TYPES[t] + '"></span>' + t;
+          bar.appendChild(chip);
+        });
+      }
+      var group = L.featureGroup(sitesMap.eachLayer(function () {}));
+      function fitSites() {
+        var bounds = null;
+        sitesMap.eachLayer(function (l) {
+          if (l instanceof L.Circle) {
+            var b = l.getBounds().pad(0.4);
+            bounds = bounds ? bounds.extend(b) : b;
+          }
+        });
+        if (bounds) sitesMap.fitBounds(bounds);
+      }
       fitSites();
-      document.getElementById("zoomSites").addEventListener("click", fitSites);
-    } else {
-      mapUnavailable("sitesMap");
+      var zoomSites = document.getElementById("zoomSites");
+      if (zoomSites) zoomSites.addEventListener("click", fitSites);
     }
 
-    // =============================================
-    // 5. CARTE DE DÉTECTION (couches activables)
-    // =============================================
-    let detectionMap = null;
-    const imageLayers = [];
+    /* ================= 5. DETECTION MAP ================= */
+    var detectionMap = null;
 
-    // Crée un bouton qui ajoute / retire une couche de la carte
     function addToggle(bar, def, layer, map) {
-      const btn = document.createElement("button");
+      var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "layer-toggle";
-      btn.style.setProperty("--c", def.color);
-      btn.innerHTML = '<span class="swatch" aria-hidden="true"></span>';
-      btn.appendChild(document.createTextNode(def.label));
-      const set = (on) => {
-        if (on) layer.addTo(map); else map.removeLayer(layer);
+      btn.className = "chip layer-toggle";
+      btn.innerHTML = '<span class="swatch" style="--c:' + def.color + '"></span>' + def.label;
+      var on = !!def.visible;
+      function refresh() {
         btn.classList.toggle("active", on);
-        btn.setAttribute("aria-pressed", String(on));
-      };
-      btn.addEventListener("click", () => set(!map.hasLayer(layer)));
+      }
+      btn.addEventListener("click", function () {
+        on = !on;
+        if (on) layer.addTo(map); else map.removeLayer(layer);
+        refresh();
+      });
+      refresh();
       bar.appendChild(btn);
-      set(def.visible !== false);
       return btn;
     }
 
-    if (LEAFLET_OK) {
-      detectionMap = L.map("detectionMap", { scrollWheelZoom: false });
-      L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR }).addTo(detectionMap);
-      detectionMap.fitBounds(ROI_BOUNDS, { padding: [20, 20] });
+    var detectionMapEl = document.getElementById("detectionMap");
+    if (LEAFLET_OK && detectionMapEl) {
+      var dBase = baseMaps();
+      detectionMap = L.map(detectionMapEl, { layers: [dBase["Google Satellite"]] });
+      detectionMap.fitBounds(ROI_BOUNDS);
+      L.rectangle(ROI_BOUNDS, { color: "#e07a5f", weight: 1.5, fill: false, dashArray: "4 4" }).addTo(detectionMap);
+      var circleLayer = L.circle(CIRCLE_CENTER, {
+        radius: CIRCLE_RADIUS_M,
+        color: "#e0b45f",
+        weight: 2,
+        fill: false,
+        dashArray: "6 4"
+      }).addTo(detectionMap);
 
-      const bar = document.getElementById("layerBar");
-      const status = document.getElementById("detectionStatus");
-      const slider = document.getElementById("opacitySlider");
+      var IMAGE_LAYERS = [
+        {
+          label: "False colour",
+          color: "#c1121f",
+          url: CC_DIR + "CC-B2B3B4/CC-B2B3B4-LSP-Pleaides_JPG.jpg",
+          bounds: ROI_BOUNDS,
+          visible: true
+        },
+        {
+          label: "Natural colours",
+          color: "#3a7ca5",
+          url: CC_DIR + "CC-B1B2B3/CC-B1B2B3-LSP-Pleaides_JPG.jpg",
+          bounds: ROI_BOUNDS,
+          visible: false,
+          className: "img-brighten"
+        },
+        {
+          label: "K-Means classification",
+          color: "#7a6a9a",
+          url: REPO_RAW + "Processings%20/Modified%20Data%20/Machine_Learning_Models%20of%20Classification%20/Unsupervised%20classification/K-Means/tmp005.jpg",
+          bounds: ROI_BOUNDS,
+          visible: false
+        }
+      ];
 
-      // Images (composites, puis futurs résultats).
-      // Robustesse : en cas d'échec transitoire (rate-limit raw.githubusercontent,
-      // réseau…), chaque image est rechargée automatiquement jusqu'à 3 fois avec un
-      // cache-buster ; le bouton n'est désactivé qu'après l'échec des 3 tentatives.
-      IMAGE_LAYERS.forEach((def) => {
-        const layer = L.imageOverlay(def.url, def.bounds, {
-          opacity: slider.value / 100,
-          className: def.className || "",
-          alt: def.label
-        });
-        imageLayers.push(layer);
-        let btn = null;
-        let attempts = 0;
-        layer.on("error", () => {
+      var bar = document.getElementById("detectionBar");
+      var status = document.getElementById("detectionStatus");
+
+      IMAGE_LAYERS.forEach(function (def) {
+        var attempts = 0;
+        var layer = L.imageOverlay(def.url, def.bounds, def.className ? { className: def.className } : {});
+        layer.on("error", function () {
           attempts++;
           if (attempts <= 3) {
-            status.textContent = `Loading failed for "${def.label}" — retry ${attempts}/3…`;
-            setTimeout(() => {
-              const img = layer.getElement();
-              if (img) {
-                img.src = def.url + (def.url.indexOf("?") === -1 ? "?" : "&") + "retry=" + attempts;
-              }
+            if (status) status.textContent = 'Loading failed for "' + def.label + '" \u2014 retry ' + attempts + "/3\u2026";
+            setTimeout(function () {
+              var img = layer.getElement();
+              if (img) img.src = def.url + (def.url.indexOf("?") === -1 ? "?" : "&") + "retry=" + attempts;
             }, 1500 * attempts);
             return;
           }
           detectionMap.removeLayer(layer);
+          var btn = layer._toggleBtn;
           if (btn) {
             btn.disabled = true;
             btn.classList.remove("active");
-            btn.setAttribute("aria-pressed", "false");
-            btn.title = "Image not found";
           }
-          status.textContent = `Image not found after 3 attempts: ${def.label} (${def.url})`;
+          if (status) status.textContent = "Image not found after 3 attempts: " + def.label + " (" + def.url + ")";
         });
-        btn = addToggle(bar, def, layer, detectionMap);
+        if (def.visible) layer.addTo(detectionMap);
+        if (bar) {
+          var btn = addToggle(bar, def, layer, detectionMap);
+          layer._toggleBtn = btn;
+        }
       });
 
-      // Cadre de la ROI
-      const roiLayer = L.rectangle(ROI_BOUNDS, {
-        color: "#4a7c59", weight: 2, dashArray: "6 4", fill: false
-      }).bindPopup("<strong>Pléiades ROI</strong><br>Pléiades 1A, 2025-04-25 — 2 m");
-      addToggle(bar, { label: "ROI frame", color: "#4a7c59", visible: true }, roiLayer, detectionMap);
+      var opacityInput = document.getElementById("detectionOpacity");
+      if (opacityInput) {
+        opacityInput.addEventListener("input", function () {
+          var v = opacityInput.value / 100;
+          detectionMap.eachLayer(function (l) {
+            if (l instanceof L.ImageOverlay) {
+              var img = l.getElement();
+              if (img) img.style.opacity = v;
+            }
+          });
+        });
+      }
 
-      // Structure circulaire (interprétation visuelle)
-      const circleLayer = L.circle(CIRCLE_CENTER, {
-        radius: CIRCLE_RADIUS_M, color: "#f4c542", weight: 2.5, dashArray: "4 4", fill: false
-      }).bindPopup("<strong>Circular structure</strong><br>Visual interpretation of the false-colour composite (to be confirmed)");
-      addToggle(bar, { label: "Circular structure", color: "#9a7410", visible: true }, circleLayer, detectionMap);
-
-      // Zone d'étude (asynchrone : le groupe se remplit quand le shapefile est chargé)
-      const areaGroup = L.featureGroup();
-      addToggle(bar, { label: "Ankadivory study area", color: "#8f6b4e", visible: true }, areaGroup, detectionMap);
-      studyAreaPromise.then((geojson) => studyAreaLayer(geojson).addTo(areaGroup)).catch(() => {});
-
-      // Outils
-      slider.addEventListener("input", () => imageLayers.forEach((l) => l.setOpacity(slider.value / 100)));
-      document.getElementById("zoomRoi").addEventListener("click", () => detectionMap.fitBounds(ROI_BOUNDS, { padding: [20, 20] }));
-      document.getElementById("zoomArea").addEventListener("click", () => {
-        if (areaGroup.getLayers().length) detectionMap.fitBounds(areaGroup.getBounds(), { padding: [20, 20] });
-        else detectionMap.setView(STUDY_AREA_CENTER, 15);
+      var zoomRoi = document.getElementById("zoomRoi");
+      if (zoomRoi) zoomRoi.addEventListener("click", function () {
+        detectionMap.fitBounds(ROI_BOUNDS);
       });
-    } else {
-      mapUnavailable("detectionMap");
+      var zoomArea = document.getElementById("zoomArea");
+      if (zoomArea) zoomArea.addEventListener("click", function () {
+        detectionMap.fitBounds(circleLayer.getBounds().pad(0.6));
+      });
     }
 
-    // =============================================
-    // 6. CARTE K-MEANS (GeoTIFF Land Use / Land Cover) + FOND GOOGLE SATELLITE
-    // =============================================
-    let kmeansMap = null;
-    let kmeansBounds = ROI_BOUNDS; // remplacée par l'emprise lue dans le GeoTIFF
+    /* ================= 6. K-MEANS GEOTIFF ================= */
+    var kmeansMap = null;
+    var kmeansMapEl = document.getElementById("kmeansMap");
+    if (LEAFLET_OK && kmeansMapEl && typeof GeoTIFF !== "undefined" && typeof proj4 !== "undefined") {
+      var kBase = baseMaps();
+      kmeansMap = L.map(kmeansMapEl, { layers: [kBase["Google Satellite"]] });
+      L.control.layers(kBase, null, { collapsed: true }).addTo(kmeansMap);
 
-    if (LEAFLET_OK) {
-      kmeansMap = L.map("kmeansMap", { scrollWheelZoom: false });
-      const osmKm = L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR }).addTo(kmeansMap);
-      kmeansMap.fitBounds(kmeansBounds, { padding: [20, 20] });
-
-      const kmBar = document.getElementById("kmeansBar");
-      const kmStatus = document.getElementById("kmeansStatus");
-      const kmLegend = document.getElementById("kmeansLegend");
-
-      // Lecture du GeoTIFF dans le navigateur : classes, palette, emprise UTM
-      (async () => {
+      (async function () {
         try {
-          if (typeof GeoTIFF === "undefined" || typeof proj4 === "undefined") {
-            throw new Error("the geotiff.js / proj4js libraries could not be loaded (CDN)");
-          }
-          kmStatus.textContent = "Loading the K-Means GeoTIFF and extracting the classes\u2026";
+          var resp = await fetch(KMEANS_TIFF_URL);
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          var buf = await resp.arrayBuffer();
+          var tiff = await GeoTIFF.fromArrayBuffer(buf);
+          var image = await tiff.getImage();
+          var width = image.getWidth();
+          var height = image.getHeight();
+          var tie = image.getTiePoint();
+          var scale = image.getResolution();
+          var fileDir = image.getFileDirectory();
+          var west = tie[3];
+          var north = tie[4];
+          var east = west + scale[0] * width;
+          var south = north - Math.abs(scale[1]) * height;
 
-          const tiff = await GeoTIFF.fromURL(KMEANS_TIFF_URL);
-          const image = await tiff.getImage();
-          const width = image.getWidth();
-          const height = image.getHeight();
-          const band = await image.readRasters({ samples: [0] });
-          const values = band[0];
+          var p = proj4(KMEANS_CRS, "EPSG:4326");
+          var nw = p.forward([west, north]);
+          var se = p.forward([east, south]);
+          var bounds = [[se[1], nw[0]], [nw[1], se[0]]];
 
-          // Palette (ColorMap du TIFF) : triplets R,V,B sur 16 bits -> 0-255
-          const cmap = image.fileDirectory.ColorMap;
-          const to255 = (c) => (c || 0) / 257;
-
-          // Emprise réelle : origine + pas (UTM 38S), reprojetée en WGS84
-          const [ox, oy] = image.getOrigin();
-          const [sx, sy] = image.fileDirectory.ModelPixelScale;
-          const topLeft = proj4(KMEANS_CRS, "EPSG:4326", [ox, oy]);
-          const bottomRight = proj4(KMEANS_CRS, "EPSG:4326", [ox + width * sx, oy - height * sy]);
-          kmeansBounds = [
-            [topLeft[1], topLeft[0]],
-            [bottomRight[1], bottomRight[0]]
-          ];
-          kmeansMap.fitBounds(kmeansBounds, { padding: [20, 20] });
-
-          // Rendu des classes dans un canvas, avec les couleurs de la palette du TIFF
-          const canvas = document.createElement("canvas");
+          var data = await image.readRasters({ samples: [0] });
+          var vals = data[0];
+          var colorMap = fileDir.ColorMap;
+          var counts = {};
+          var canvas = document.createElement("canvas");
           canvas.width = width;
           canvas.height = height;
-          const ctx = canvas.getContext("2d");
-          const rgba = ctx.createImageData(width, height);
-          for (let i = 0; i < width * height; i++) {
-            const v = values[i];
-            rgba.data[4 * i] = to255(cmap[v * 3]);
-            rgba.data[4 * i + 1] = to255(cmap[v * 3 + 1]);
-            rgba.data[4 * i + 2] = to255(cmap[v * 3 + 2]);
-            rgba.data[4 * i + 3] = 255;
+          var ctx = canvas.getContext("2d");
+          var imgData = ctx.createImageData(width, height);
+          for (var i = 0; i < vals.length; i++) {
+            var v = vals[i];
+            counts[v] = (counts[v] || 0) + 1;
+            var r = 0, g = 0, b = 0, a = 255;
+            if (colorMap) {
+              var idx = (v + 1) * 4;
+              r = colorMap[idx] || 0;
+              g = colorMap[idx + 1] || 0;
+              b = colorMap[idx + 2] || 0;
+              a = colorMap[idx + 3] !== undefined ? colorMap[idx + 3] : 255;
+            } else {
+              var shade = (v * 20) % 256;
+              r = shade; g = 255 - shade; b = shade;
+            }
+            var o = i * 4;
+            imgData.data[o] = r;
+            imgData.data[o + 1] = g;
+            imgData.data[o + 2] = b;
+            imgData.data[o + 3] = a;
           }
-          ctx.putImageData(rgba, 0, 0);
-          const kmeansLayer = L.imageOverlay(canvas.toDataURL("image/png"), kmeansBounds, {
-            opacity: 0.85, alt: "K-Means land cover"
-          });
-          addToggle(kmBar, { label: "K-Means land cover", color: "#7a6a9a", visible: true }, kmeansLayer, kmeansMap);
+          ctx.putImageData(imgData, 0, 0);
+          var url = canvas.toDataURL();
+          L.imageOverlay(url, bounds, { opacity: 0.8 }).addTo(kmeansMap);
+          kmeansMap.fitBounds(bounds);
 
-          // Légende : classes et superficies lues directement dans le GeoTIFF
-          const counts = new Map();
-          for (let i = 0; i < values.length; i++) {
-            counts.set(values[i], (counts.get(values[i]) || 0) + 1);
+          var legend = document.getElementById("kmeansLegend");
+          var status = document.getElementById("kmeansStatus");
+          if (legend) {
+            var total = vals.length;
+            var keys = Object.keys(counts).map(Number).sort(function (a, b) { return counts[b] - counts[a]; });
+            keys.forEach(function (k) {
+              var pct = (100 * counts[k] / total).toFixed(1);
+              var item = document.createElement("div");
+              item.className = "legend-item";
+              var cIdx = (k + 1) * 4;
+              var col = colorMap
+                ? "rgb(" + (colorMap[cIdx] || 0) + "," + (colorMap[cIdx + 1] || 0) + "," + (colorMap[cIdx + 2] || 0) + ")"
+                : "#888";
+              var name = KMEANS_CLASS_NAMES[k] || ("Class " + (k + 1));
+              item.innerHTML = '<span class="legend-swatch" style="background:' + col + '"></span>' + name + " \u2014 " + pct + "%";
+              legend.appendChild(item);
+            });
           }
-          const total = values.length;
-          kmLegend.innerHTML = [...counts.keys()].sort((a, b) => a - b).map((v) => {
-            const pct = ((counts.get(v) / total) * 100).toFixed(1);
-            const color = "rgb(" + Math.round(to255(cmap[v * 3])) + ", " +
-              Math.round(to255(cmap[v * 3 + 1])) + ", " + Math.round(to255(cmap[v * 3 + 2])) + ")";
-            const name = KMEANS_CLASS_NAMES[v] || ("Class " + v);
-            return '<span class="legend-item"><span class="legend-swatch" style="background:' +
-              color + '"></span>' + name + " \u2014 " + pct + "&nbsp;%</span>";
-          }).join("");
-          kmStatus.textContent = "";
-        } catch (err) {
-          console.warn("K-Means GeoTIFF failed to load:", err);
-          kmStatus.textContent = "The K-Means GeoTIFF could not be loaded: " + err.message;
+          if (status) status.textContent = "";
+        } catch (e) {
+          var st = document.getElementById("kmeansStatus");
+          if (st) st.textContent = "K-Means GeoTIFF could not be loaded (" + e.message + ").";
         }
       })();
 
-      // Fonds de carte comparables : Google Satellite et OpenStreetMap
-      const googleLayer = L.tileLayer(GOOGLE_SAT_URL, {
-        maxZoom: 20, attribution: "Imagery &copy; Google", subdomains: ["mt0", "mt1", "mt2", "mt3"]
+      var zoomKmeans = document.getElementById("zoomKmeans");
+      if (zoomKmeans) zoomKmeans.addEventListener("click", function () {
+        if (kmeansMap._kmeansBounds) kmeansMap.fitBounds(kmeansMap._kmeansBounds);
       });
-      addToggle(kmBar, { label: "Google Satellite", color: "#446a92", visible: false }, googleLayer, kmeansMap);
-      addToggle(kmBar, { label: "OpenStreetMap", color: "#4a7c59", visible: true }, osmKm, kmeansMap);
-
-      document.getElementById("zoomKmeans").addEventListener("click", () => {
-        kmeansMap.fitBounds(kmeansBounds, { padding: [20, 20] });
-      });
-    } else {
-      mapUnavailable("kmeansMap");
     }
 
-    // =============================================
-    // 7. CARTE NDVI INTERACTIVE (2016 Sentinel-2 / 2025 Pl\u00e9iades / 2026 Sentinel-2)
-    // =============================================
-    const NDVI_DIR = REPO_RAW + "Processings%20/Modified%20Data%20/Indices%20/NDVI/";
-    // NDVI 2016 (Sentinel-2) : fichier pr\u00e9sent dans le d\u00e9p\u00f4t (v\u00e9rifi\u00e9).
-    const NDVI_2016_URL = NDVI_DIR + "2016/Sentinel_2/ROI-NDVI-2016_AnkadivoryJPG.JPG";
-    // NDVI 2025 (Pl\u00e9iades) : chemin \u00e0 adapter apr\u00e8s upload de l'export JPG g\u00e9or\u00e9f\u00e9renc\u00e9.
-    const NDVI_2025_URL = NDVI_DIR + "2025/Pleiades/ROI-NDVI-2025_Ankadivory.JPG";
-    // NDVI 2026 (Sentinel-2) : chemin \u00e0 adapter apr\u00e8s upload de l'export JPG g\u00e9or\u00e9f\u00e9renc\u00e9.
-    const NDVI_2026_URL = NDVI_DIR + "2026/Sentinel_2/ROI-NDVI-2026_Ankadivory.JPG";
+    /* ================= 6b. FOREST EVOLUTION (K-MEANS, SITE / DATE SELECTORS) ================= */
+    var forestMap = null;
+    var FOREST_TIFF_2025_URL = REPO_RAW + "Processings%20/Modified%20Data%20/Machine_Learning_Models%20of%20Classification%20/Unsupervised%20classification/K-Means/2025/Ankadivory_Site_1/Pl%C3%A9aides%20%20HIRI%201B/K_MEANS_Ankadivory_1_2026.tif";
 
-    let ndviMap = null;
-    const NDVI_BOUNDS = ROI_BOUNDS;
-    const NDVI_DATASETS = [
-      { label: "NDVI 2016 \u2014 Sentinel-2", color: "#b5893b", url: NDVI_2016_URL, visible: true },
-      { label: "NDVI 2025 \u2014 Pl\u00e9iades", color: "#8ab17d", url: NDVI_2025_URL, visible: false },
-      { label: "NDVI 2026 \u2014 Sentinel-2", color: "#4a7c59", url: NDVI_2026_URL, visible: false }
+    /* Classifications available in the repository, by site and date.
+       Add one entry here when a new site or a new date is classified. */
+    var FOREST_CLASSIFICATIONS = [
+      { site: "Ankadivory 1", date: "Reference", url: KMEANS_TIFF_URL },
+      { site: "Ankadivory 1", date: "2025", url: FOREST_TIFF_2025_URL }
+    ];
+    var forestCache = {};
+    var forestCurrent = null;
+    var forestLayers = [];
+
+    function parseKmeansTiff(buf) {
+      return GeoTIFF.fromArrayBuffer(buf).then(function (tiff) {
+        return tiff.getImage();
+      }).then(function (image) {
+        var width = image.getWidth();
+        var height = image.getHeight();
+        var tie = image.getTiePoint();
+        var scale = image.getResolution();
+        var fileDir = image.getFileDirectory();
+        var west = tie[3];
+        var north = tie[4];
+        var east = west + scale[0] * width;
+        var south = north - Math.abs(scale[1]) * height;
+        var p = proj4(KMEANS_CRS, "EPSG:4326");
+        var nw = p.forward([west, north]);
+        var se = p.forward([east, south]);
+        return image.readRasters({ samples: [0] }).then(function (data) {
+          return {
+            width: width,
+            height: height,
+            bounds: [[se[1], nw[0]], [nw[1], se[0]]],
+            vals: data[0],
+            colorMap: fileDir.ColorMap,
+            pixelAreaM2: Math.abs(scale[0] * scale[1])
+          };
+        });
+      });
+    }
+
+    function kmeansClassColor(colorMap, k) {
+      if (!colorMap) return "#888";
+      var idx = (k + 1) * 4;
+      return "rgb(" + (colorMap[idx] || 0) + "," + (colorMap[idx + 1] || 0) + "," + (colorMap[idx + 2] || 0) + ")";
+    }
+
+    function kmeansRenderCanvas(r) {
+      var canvas = document.createElement("canvas");
+      canvas.width = r.width;
+      canvas.height = r.height;
+      var ctx = canvas.getContext("2d");
+      var imgData = ctx.createImageData(r.width, r.height);
+      var cm = r.colorMap;
+      for (var i = 0; i < r.vals.length; i++) {
+        var v = r.vals[i];
+        var rr = 0, gg = 0, bb = 0, aa = 255;
+        if (cm) {
+          var idx = (v + 1) * 4;
+          rr = cm[idx] || 0;
+          gg = cm[idx + 1] || 0;
+          bb = cm[idx + 2] || 0;
+          aa = cm[idx + 3] !== undefined ? cm[idx + 3] : 255;
+        } else {
+          var shade = (v * 20) % 256;
+          rr = shade; gg = 255 - shade; bb = shade;
+        }
+        var o = i * 4;
+        imgData.data[o] = rr;
+        imgData.data[o + 1] = gg;
+        imgData.data[o + 2] = bb;
+        imgData.data[o + 3] = aa;
+      }
+      ctx.putImageData(imgData, 0, 0);
+      return canvas.toDataURL();
+    }
+
+    function kmeansCounts(r) {
+      var counts = {};
+      for (var i = 0; i < r.vals.length; i++) {
+        counts[r.vals[i]] = (counts[r.vals[i]] || 0) + 1;
+      }
+      return counts;
+    }
+
+    function forestLoad(entry) {
+      if (forestCache[entry.url]) return Promise.resolve(forestCache[entry.url]);
+      return fetch(entry.url).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.arrayBuffer();
+      }).then(parseKmeansTiff).then(function (raster) {
+        raster.counts = kmeansCounts(raster);
+        raster.entry = entry;
+        forestCache[entry.url] = raster;
+        return raster;
+      });
+    }
+
+    function forestReferenceOf(site) {
+      for (var i = 0; i < FOREST_CLASSIFICATIONS.length; i++) {
+        if (FOREST_CLASSIFICATIONS[i].site === site && FOREST_CLASSIFICATIONS[i].date === "Reference") {
+          return FOREST_CLASSIFICATIONS[i];
+        }
+      }
+      return null;
+    }
+
+    function forestBuildLegend(elId, raster, title) {
+      var legend = document.getElementById(elId);
+      if (!legend) return;
+      legend.innerHTML = "";
+      var t = document.createElement("div");
+      t.className = "ndvi-legend-title";
+      t.textContent = title;
+      legend.appendChild(t);
+      Object.keys(raster.counts).map(Number).sort(function (x, y) {
+        return raster.counts[y] - raster.counts[x];
+      }).forEach(function (k) {
+        var pct = (100 * raster.counts[k] / raster.vals.length).toFixed(1);
+        var item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = '<span class="legend-swatch" style="background:' + kmeansClassColor(raster.colorMap, k) + '"></span>' +
+          "Class " + (k + 1) + " \u2014 " + pct + "%";
+        legend.appendChild(item);
+      });
+    }
+
+    function forestFillClassSelect(selId, raster) {
+      var sel = document.getElementById(selId);
+      if (!sel) return;
+      var previous = sel.value;
+      sel.innerHTML = "";
+      var opt0 = document.createElement("option");
+      opt0.value = "";
+      opt0.textContent = "\u2014 forest class \u2014";
+      sel.appendChild(opt0);
+      Object.keys(raster.counts).map(Number).sort(function (x, y) {
+        return raster.counts[y] - raster.counts[x];
+      }).forEach(function (k) {
+        var pct = (100 * raster.counts[k] / raster.vals.length).toFixed(1);
+        var opt = document.createElement("option");
+        opt.value = String(k);
+        opt.textContent = "Class " + (k + 1) + " \u2014 " + pct + "%";
+        if (opt.value === previous) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.onchange = forestUpdateResult;
+    }
+
+    function forestUpdateResult() {
+      var out = document.getElementById("forestResult");
+      if (!out) return;
+      var selRef = document.getElementById("forestClassRef");
+      var selCur = document.getElementById("forestClassCur");
+      if (!forestCurrent) {
+        out.textContent = "Loading the classifications\u2026";
+        return;
+      }
+      if (!selRef || !selCur || selRef.value === "" || selCur.value === "") {
+        out.textContent = "Select the forest class in the reference classification and in the displayed classification to compute the evolution.";
+        return;
+      }
+      var site = forestCurrent.entry.site;
+      var refEntry = forestReferenceOf(site);
+      if (!refEntry) {
+        out.textContent = "No reference classification is available yet for this site.";
+        return;
+      }
+      var kRef = parseInt(selRef.value, 10);
+      var kCur = parseInt(selCur.value, 10);
+      var haCur = forestCurrent.counts[kCur] * forestCurrent.pixelAreaM2 / 10000;
+      forestLoad(refEntry).then(function (ref) {
+        if (!(kRef in ref.counts)) {
+          out.innerHTML = "<strong>Forest area \u2014 " + forestCurrent.entry.date + " classification:</strong> " + haCur.toFixed(2) + " ha<br>" +
+            "<em>The selected class does not exist in the reference classification: check the class numbering in the two legends.</em>";
+          return;
+        }
+        var haRef = ref.counts[kRef] * ref.pixelAreaM2 / 10000;
+        var delta = haCur - haRef;
+        var pct = haRef > 0 ? (100 * delta / haRef) : 0;
+        var sign = delta > 0 ? "+" : "";
+        var trend = delta < 0 ? "loss of wooded areas" : delta > 0 ? "gain of wooded areas" : "stable wooded areas";
+        out.innerHTML =
+          "<strong>Forest area \u2014 reference classification:</strong> " + haRef.toFixed(2) + " ha<br>" +
+          "<strong>Forest area \u2014 " + forestCurrent.entry.date + " classification:</strong> " + haCur.toFixed(2) + " ha<br>" +
+          "<strong>Evolution:</strong> " + sign + delta.toFixed(2) + " ha (" + sign + pct.toFixed(1) + "%) \u2014 " + trend;
+      }).catch(function (e) {
+        out.textContent = "The reference classification could not be loaded (" + e.message + ").";
+      });
+    }
+
+    function forestDisplay(entry) {
+      var status = document.getElementById("forestStatus");
+      forestLoad(entry).then(function (raster) {
+        forestCurrent = raster;
+        forestLayers.forEach(function (l) { forestMap.removeLayer(l); });
+        forestLayers = [];
+        var layer = L.imageOverlay(kmeansRenderCanvas(raster), raster.bounds, { opacity: 0.8 });
+        layer.addTo(forestMap);
+        forestLayers.push(layer);
+        forestMap.fitBounds(raster.bounds);
+        forestBuildLegend("forestLegendSel", raster,
+          raster.entry.site + " \u2014 " + (raster.entry.date === "Reference" ? "reference" : raster.entry.date) + " classification \u2014 class shares");
+        forestFillClassSelect("forestClassCur", raster);
+        var refEntry = forestReferenceOf(raster.entry.site);
+        if (refEntry) {
+          forestLoad(refEntry).then(function (ref) {
+            forestBuildLegend("forestLegendRef", ref, "Reference classification \u2014 class shares");
+            forestFillClassSelect("forestClassRef", ref);
+          }).catch(function () {});
+        }
+        forestUpdateResult();
+        if (status) status.textContent = "";
+      }).catch(function (e) {
+        if (status) status.textContent = "Classification could not be loaded (" + e.message + "): " + entry.site + " \u2014 " + entry.date + ".";
+        var out = document.getElementById("forestResult");
+        if (out) out.textContent = "";
+      });
+    }
+
+    function forestInitSelectors() {
+      var siteSel = document.getElementById("forestSiteSel");
+      var dateSel = document.getElementById("forestDateSel");
+      if (!siteSel || !dateSel) return;
+      var sites = [];
+      FOREST_CLASSIFICATIONS.forEach(function (c) {
+        if (sites.indexOf(c.site) === -1) sites.push(c.site);
+      });
+      sites.forEach(function (s) {
+        var opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = "Site: " + s;
+        siteSel.appendChild(opt);
+      });
+      function fillDates() {
+        var site = siteSel.value;
+        dateSel.innerHTML = "";
+        FOREST_CLASSIFICATIONS.forEach(function (c, i) {
+          if (c.site !== site) return;
+          var opt = document.createElement("option");
+          opt.value = String(i);
+          opt.textContent = c.date === "Reference" ? "Reference classification" : c.date + " classification";
+          dateSel.appendChild(opt);
+        });
+        dateSel.selectedIndex = dateSel.options.length - 1;
+        forestDisplay(FOREST_CLASSIFICATIONS[parseInt(dateSel.value, 10)]);
+      }
+      siteSel.addEventListener("change", fillDates);
+      dateSel.addEventListener("change", function () {
+        forestDisplay(FOREST_CLASSIFICATIONS[parseInt(dateSel.value, 10)]);
+      });
+      var zoomBtn = document.getElementById("forestZoomBtn");
+      if (zoomBtn) zoomBtn.addEventListener("click", function () {
+        if (dateSel.value === "") return;
+        forestDisplay(FOREST_CLASSIFICATIONS[parseInt(dateSel.value, 10)]);
+      });
+      fillDates();
+    }
+
+    var forestMapEl = document.getElementById("forestMap");
+    if (LEAFLET_OK && forestMapEl && typeof GeoTIFF !== "undefined" && typeof proj4 !== "undefined") {
+      var fBase = baseMaps();
+      forestMap = L.map(forestMapEl, { layers: [fBase["Google Satellite"]] });
+      L.control.layers(fBase, null, { collapsed: true }).addTo(forestMap);
+      forestInitSelectors();
+    }
+
+    /* ================= 7. NDVI ================= */
+    var ndviMap = null;
+    var NDVI_DIR = REPO_RAW + "Processings%20/Modified%20Data%20/Indices%20/NDVI/";
+    var NDVI_DATASETS = [
+      {
+        label: "NDVI 2016 \u2014 Sentinel-2",
+        url: NDVI_DIR + "2016/Sentinel_2/ROI-NDVI-2016_AnkadivoryJPG.JPG",
+        bounds: ROI_BOUNDS,
+        visible: true
+      },
+      {
+        label: "NDVI 2025 \u2014 Pl\u00e9iades",
+        url: NDVI_DIR + "2025/Pleiades/ROI-NDVI-2025_AnkadivoryJPG.JPG",
+        bounds: ROI_BOUNDS,
+        visible: false
+      },
+      {
+        label: "NDVI 2026 \u2014 Sentinel-2",
+        url: NDVI_DIR + "2026/Sentinel_2/ROI-NDVI-2026_AnkadivoryJPG.JPG",
+        bounds: ROI_BOUNDS,
+        visible: false
+      }
     ];
 
-    if (LEAFLET_OK) {
-      ndviMap = L.map("ndviMap", { scrollWheelZoom: false });
-      L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR }).addTo(ndviMap);
-      ndviMap.fitBounds(NDVI_BOUNDS, { padding: [20, 20] });
+    var ndviMapEl = document.getElementById("ndviMap");
+    if (LEAFLET_OK && ndviMapEl) {
+      var nBase = baseMaps();
+      ndviMap = L.map(ndviMapEl, { layers: [nBase["Google Satellite"]] });
+      L.control.layers(nBase, null, { collapsed: true }).addTo(ndviMap);
+      L.rectangle(ROI_BOUNDS, { color: "#e07a5f", weight: 1.5, fill: false, dashArray: "4 4" }).addTo(ndviMap);
+      ndviMap.fitBounds(ROI_BOUNDS);
 
-      const ndviBar = document.getElementById("ndviBar");
-      const ndviStatus = document.getElementById("ndviStatus");
-      const ndviMissing = [];
+      var ndviBar = document.getElementById("ndviBar");
+      var ndviStatus = document.getElementById("ndviStatus");
+      var ndviLayers = [];
 
-      NDVI_DATASETS.forEach((def) => {
-        // Pr\u00e9chargement : la couche n'est ajout\u00e9e que si l'image existe r\u00e9ellement
-        const probe = new Image();
-        probe.onload = () => {
-          const layer = L.imageOverlay(def.url, NDVI_BOUNDS, { opacity: 0.85, alt: def.label });
-          addToggle(ndviBar, def, layer, ndviMap);
+      NDVI_DATASETS.forEach(function (def) {
+        var probe = new Image();
+        probe.onload = function () {
+          var layer = L.imageOverlay(def.url, def.bounds, { opacity: 0.85 });
+          if (def.visible) layer.addTo(ndviMap);
+          ndviLayers.push(layer);
+          if (ndviBar) addToggle(ndviBar, def, layer, ndviMap);
+          ndviMap.fitBounds(ROI_BOUNDS);
         };
-        probe.onerror = () => {
-          ndviMissing.push(def.label);
-          ndviStatus.textContent = "NDVI image not found for: " + ndviMissing.join(", ") +
-            ". Export each NDVI as a georeferenced JPG, upload it under Indices /NDVI/<year>/ in the repository, then update NDVI_2016_URL / NDVI_2025_URL / NDVI_2026_URL in the code.";
+        probe.onerror = function () {
+          if (ndviStatus) {
+            ndviStatus.textContent = 'Image not found in the repository: "' + def.label + '" (' + def.url + ")";
+          }
         };
         probe.src = def.url;
       });
 
-      document.getElementById("zoomNdvi").addEventListener("click", () => {
-        ndviMap.fitBounds(NDVI_BOUNDS, { padding: [20, 20] });
+      var zoomNdvi = document.getElementById("zoomNdvi");
+      if (zoomNdvi) zoomNdvi.addEventListener("click", function () {
+        ndviMap.fitBounds(ROI_BOUNDS);
       });
-    } else {
-      mapUnavailable("ndviMap");
     }
 
-    // =============================================
-    // 8. COMPTEURS ANIMÉS (chiffres clés)
-    // =============================================
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    /* ================= 8. COUNTERS ================= */
+    var counters = Array.prototype.slice.call(document.querySelectorAll(".stat .value"));
+    var countersDone = false;
     function animateCounters() {
-      document.querySelectorAll(".stat [data-target]").forEach((el) => {
-        const target = parseFloat(el.dataset.target);
-        const decimals = parseInt(el.dataset.decimals || "0", 10);
-        if (reduceMotion) { el.textContent = target.toFixed(decimals); return; }
-        let start = null;
-        const duration = 1200;
-        function step(ts) {
-          if (start === null) start = ts;
-          const p = Math.min((ts - start) / duration, 1);
-          el.textContent = (target * (1 - Math.pow(1 - p, 3))).toFixed(decimals);
-          if (p < 1) requestAnimationFrame(step);
-        }
-        requestAnimationFrame(step);
+      if (countersDone) return;
+      countersDone = true;
+      counters.forEach(function (el) {
+        var target = parseInt(el.textContent, 10);
+        if (isNaN(target)) return;
+        var current = 0;
+        var step = Math.max(1, Math.ceil(target / 30));
+        var timer = setInterval(function () {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = String(current);
+        }, 40);
       });
     }
-    const statsObserver = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { animateCounters(); statsObserver.disconnect(); }
-    }, { threshold: 0.3 });
-    statsObserver.observe(document.getElementById("donnees"));
 
-    // =============================================
-    // 9. APPARITION AU SCROLL
-    // =============================================
-    document.querySelectorAll("section, .card, .step, .stat").forEach((el) => el.classList.add("reveal"));
-    document.querySelectorAll(".grid .card, .stats .stat").forEach((el) => {
-      const i = [...el.parentElement.children].indexOf(el);
-      el.classList.add("delay-" + ((i % 3) + 1));
-    });
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add("visible"); revealObserver.unobserve(e.target); }
+    /* ================= 9. SCROLL REVEAL ================= */
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll(".card, .stat, .focus-banner, .step"));
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(function (el) {
+        el.classList.add("reveal");
+        io.observe(el);
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+      var statsSection = document.getElementById("donnees");
+      if (statsSection) {
+        var statsIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCounters();
+              statsIo.disconnect();
+            }
+          });
+        }, { threshold: 0.3 });
+        statsIo.observe(statsSection);
+      }
+    }
 
-    // =============================================
-    // 10. REDIMENSIONNEMENT DES CARTES
-    // =============================================
-    let resizeTimer = null;
-    window.addEventListener("resize", () => {
+    /* ================= 10. RESIZE ================= */
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        [zoneMap, sitesMap, detectionMap, kmeansMap, ndviMap].forEach((m) => m && m.invalidateSize());
+      resizeTimer = setTimeout(function () {
+        [zoneMap, sitesMap, detectionMap, kmeansMap, ndviMap, forestMap].forEach(function (m) {
+          if (m && m.invalidateSize) m.invalidateSize();
+        });
       }, 200);
     });
+  })();
   </script>
 </body>
 </html>
