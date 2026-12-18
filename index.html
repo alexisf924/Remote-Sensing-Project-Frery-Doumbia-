@@ -1215,10 +1215,10 @@
         </div>
       </div>
     </div>
-    <h3 class="subsection-title" id="forest-evolution">Evolution of the forest areas — K-Means classifications (Ankadivory 1)</h3>
+    <h3 class="subsection-title" id="forest-evolution">Evolution of the forest areas — K-Means classifications (Ankadivory Ambohimanga)</h3>
     <p class="subsection-intro">
       The evolution of the <strong>forest surfaces of the ditched site of
-      Ankadivory 1</strong> is measured directly on the <strong>K-Means
+      Ankadivory Ambohimanga</strong> is measured directly on the <strong>K-Means
       classifications</strong>. Two classified rasters are compared: the
       reference classification of the site (tmp004.tif) and the
       <strong>2025 classification</strong> (K_MEANS_Ankadivory_1_2026.tif —
@@ -1241,7 +1241,7 @@
           georeferenced in UTM 38S, read from the GeoTIFF file. The
           <strong>2025 classification</strong> (K_MEANS_Ankadivory_1_2026.tif,
           named 2026 in the repository)
-          covers the same site of Ankadivory 1 with the same unsupervised
+          covers the same site of Ankadivory Ambohimanga with the same unsupervised
           K-Means method. Both classifications are rendered with their
           original GeoTIFF colour table, so the classes can be compared
           visually before being compared statistically.
@@ -1547,8 +1547,8 @@
     }
     var KMEANS_CLASS_NAMES = ["", "", "", "", "", "", "", "", "", "", "", ""];
 
-    var GOOGLE_SAT_URL = "https://mt{rand}/vt/lyrs=s&x={x}&y={y}&z={z}";
-    var GOOGLE_TERRAIN_URL = "https://mt{rand}/vt/lyrs=p&x={x}&y={y}&z={z}";
+    var GOOGLE_SAT_URL = "https://mt{s}/vt/lyrs=s&x={x}&y={y}&z={z}";
+    var GOOGLE_TERRAIN_URL = "https://mt{s}/vt/lyrs=p&x={x}&y={y}&z={z}";
     var OSM_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
     var OSM_ATTR = '&copy; OpenStreetMap contributors';
     var STUDY_AREA_STYLE = { color: "#b08968", weight: 2.5, fillColor: "#b08968", fillOpacity: 0.15 };
@@ -1559,10 +1559,12 @@
       if (!LEAFLET_OK) return null;
       var sat = L.tileLayer(GOOGLE_SAT_URL, {
         maxZoom: 20,
+        subdomains: ["0", "1", "2", "3"],
         attribution: "Imagery &copy; Google"
       });
       var terrain = L.tileLayer(GOOGLE_TERRAIN_URL, {
         maxZoom: 20,
+        subdomains: ["0", "1", "2", "3"],
         attribution: "Imagery &copy; Google"
       });
       var osm = L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR });
@@ -1991,8 +1993,8 @@
     /* Classifications available in the repository, by site and date.
        Add one entry here when a new site or a new date is classified. */
     var FOREST_CLASSIFICATIONS = [
-      { site: "Ankadivory 1", date: "Reference", url: KMEANS_TIFF_URL },
-      { site: "Ankadivory 1", date: "2025", url: FOREST_TIFF_2025_URL }
+      { site: "Ankadivory Ambohimanga", date: "Reference", url: KMEANS_TIFF_URL },
+      { site: "Ankadivory Ambohimanga", date: "2025", url: FOREST_TIFF_2025_URL }
     ];
     var forestCache = {};
     var forestCurrent = null;
