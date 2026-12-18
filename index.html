@@ -795,7 +795,9 @@
       newly detected site: the goal is a progressive <strong>cartography of
       the detected sites</strong> and a panorama of the possible evolution of
       the different site types (royal, seigneurial, family) present in the
-      zone. Each site is drawn as a circle at its real location, with a
+      zone. The Ankadivory site lies in the <strong>commune of
+      Ambohimanga</strong>: it is shown on the location maps as a red point
+      at 18.78° S / 47.57° E. Each site is drawn as a circle at its real location, with a
       dashed outline while its detection is still a candidate interpretation.
     </p>
     <div class="map-panel">
@@ -805,6 +807,7 @@
         <span class="legend-item"><span class="legend-swatch" style="background:#4a7c59"></span>Royal ditched site (wooded "semi-orange" relics)</span>
         <span class="legend-item"><span class="legend-swatch" style="background:#b5893b"></span>Seigneurial hilltop site</span>
         <span class="legend-item"><span class="legend-swatch" style="background:#446a92"></span>Family site of the plains</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#c1121f"></span>Site location — commune of Ambohimanga (18.78° S / 47.57° E)</span>
         <span class="legend-item"><span class="legend-swatch" style="background:#fffdf6;border-style:dashed"></span>Dashed — candidate (to be confirmed)</span>
       </div>
     </div>
@@ -1206,7 +1209,6 @@
         </div>
       </div>
     </div>
-
     <h3 class="subsection-title" id="forest-evolution">Evolution of the forest areas — K-Means classifications (Ankadivory 1)</h3>
     <p class="subsection-intro">
       The evolution of the <strong>forest surfaces of the ditched site of
@@ -1527,6 +1529,8 @@
     var CC_DIR = REPO_RAW + "Processings%20/Modified%20Data%20/Color%20Composite/";
     var STUDY_AREA_SHP = REPO_RAW + "Ankadivory";
     var STUDY_AREA_CENTER = [-18.839199, 47.493650];
+    // Location point given in the study: Ankadivory site, commune of Ambohimanga (18.78 S / 47.57 E)
+    var AMBOHIMANGA_LOCATION = [-18.78, 47.57];
     var ROI_BOUNDS = [[-18.783827, 47.567998], [-18.778107, 47.575516]];
     var CIRCLE_CENTER = [-18.78115, 47.57232];
     var CIRCLE_RADIUS_M = 84;
@@ -1642,6 +1646,9 @@
       zoneMap = L.map(zoneMapEl, { center: STUDY_AREA_CENTER, zoom: 13, layers: [zBase["Google Satellite"]] });
       L.control.layers(zBase, null, { collapsed: true }).addTo(zoneMap);
       L.circleMarker(STUDY_AREA_CENTER, { radius: 6, color: "#b08968", fillOpacity: 0.9 }).addTo(zoneMap);
+      L.circleMarker(AMBOHIMANGA_LOCATION, { radius: 7, color: "#c1121f", weight: 2.5, fillColor: "#c1121f", fillOpacity: 0.9 })
+        .bindPopup("<strong>Ankadivory ditched site</strong><br>Commune of Ambohimanga<br>Location: 18.78\u00b0 S / 47.57\u00b0 E")
+        .addTo(zoneMap);
       loadStudyArea().then(function (geojson) {
         studyAreaLayer = L.geoJSON(geojson, { style: function () { return STUDY_AREA_STYLE; } });
         studyAreaLayer.addTo(zoneMap);
@@ -1674,7 +1681,7 @@
         source: "Pl\u00e9iades"
       },
       {
-        // 18°46' S, 47°34' E
+        // 18\u00b046' S, 47\u00b034' E
         name: "Ankadivory 2",
         coords: [-18.7667, 47.5667],
         radius: 100,
@@ -1705,6 +1712,9 @@
         );
         layer.addTo(sitesMap);
       });
+      L.circleMarker(AMBOHIMANGA_LOCATION, { radius: 7, color: "#c1121f", weight: 2.5, fillColor: "#c1121f", fillOpacity: 0.9 })
+        .bindPopup("<strong>Ankadivory ditched site</strong><br>Commune of Ambohimanga<br>Location: 18.78\u00b0 S / 47.57\u00b0 E")
+        .addTo(sitesMap);
       var bar = document.getElementById("sitesBar");
       if (bar) {
         Object.keys(SITE_TYPES).forEach(function (t) {
