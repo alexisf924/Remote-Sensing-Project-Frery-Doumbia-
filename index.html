@@ -207,6 +207,7 @@
     .legend-swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(51, 54, 42, 0.25); flex-shrink: 0; }
     .card .forest-key { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--text); margin-bottom: 0.8rem; }
     .forest-swatch { background: linear-gradient(90deg, #2e7d32 50%, #c62828 50%); }
+    .card .legend-title { font-weight: 700; color: var(--text); font-size: 0.9rem; margin: 0.9rem 0 0.2rem; }
 
     /* Légende des valeurs NDVI, affichée SUR la carte interactive */
     .map-panel { position: relative; }
@@ -1357,7 +1358,11 @@
         </p>
         <div id="kmeansMap" class="map"></div>
         <p class="map-status" id="kmeansStatus" role="status"></p>
+        <p class="legend-title">Reference classification (tmp004)</p>
         <div class="legend" id="kmeansLegend" aria-label="K-Means classes"></div>
+        <p class="legend-title">2025 classification (K_MEANS_Ankadivory_1_2026)</p>
+        <div class="legend" id="kmeansLegend2025" aria-label="2025 K-Means classes"></div>
+        <p class="map-status" id="kmeans2025Status" role="status"></p>
       </div>
       <div class="map-tools">
         <div class="layer-bar" id="kmeansBar" aria-label="Land-use / land cover map layers"></div>
@@ -1880,6 +1885,27 @@
       return kmeansIsForest(colorMap, k) ? "Forest \u2014 " + base : base;
     }
 
+    /* Classification K-Means 2025 de Ankadivory (même fichier que la section d'évolution forestière) */
+    var KMEANS_2025_URL = REPO_RAW + "Processings%20/Modified%20Data%20/Machine_Learning_Models%20of%20Classification%20/Unsupervised%20classification/K-Means/2025/Ankadivory_Site_1/Pl%C3%A9aides%20%20HIRI%201B/K_MEANS_Ankadivory_1_2026.tif";
+
+    /* Légende d'une classification K-Means chargée : une ligne par classe, triée par surface */
+    function kmeansLegendFor(elId, raster) {
+      var legend = document.getElementById(elId);
+      if (!legend) return;
+      legend.innerHTML = "";
+      var total = raster.vals.length;
+      Object.keys(raster.counts).map(Number).sort(function (a, b) {
+        return raster.counts[b] - raster.counts[a];
+      }).forEach(function (k) {
+        var pct = (100 * raster.counts[k] / total).toFixed(1);
+        var item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = '<span class="legend-swatch" style="background:' + kmeansClassColor(raster.colorMap, k) + '"></span>' +
+          kmeansClassLabel(raster.colorMap, k) + " \u2014 " + pct + "%";
+        legend.appendChild(item);
+      });
+    }
+
     /* Image de référence Pléiades 1A (MS, orthorectifiée) pour la détection des sites */
     var PLEIADES_REFERENCE = {
       id: "IMG_PHR1A_MS_202504250711001_ORT_7374720101-2_R1C1",
@@ -2310,7 +2336,9 @@
           }
           ctx.putImageData(imgData, 0, 0);
           var url = canvas.toDataURL();
-          L.imageOverlay(url, bounds, { opacity: 0.8 }).addTo(kmeansMap);
+          var refLayer = L.imageOverlay(url, bounds, { opacity: 0.8 });
+          var refBar = document.getElementById("kmeansBar");
+          if (refBar) addToggle(refBar, { label: "Reference classification (tmp004)", color: "#7a6a9a", visible: false }, refLayer, kmeansMap);
           kmeansMap.fitBounds(bounds);
           kmeansMap._kmeansBounds = bounds;
 
@@ -2612,6 +2640,21 @@
       forestMap = L.map(forestMapEl, { layers: [fBase["OpenStreetMap"]] });
       L.control.layers(fBase, null, { collapsed: true }).addTo(forestMap);
       forestInitSelectors();
+    }
+
+    /* ================= 6a. K-MEANS 2025 CLASSIFICATION ON THE LAND-COVER MAP ================= */
+    if (LEAFLET_OK && kmeansMapEl && typeof GeoTIFF !== "undefined" && typeof proj4 !== "undefined") {
+      var k2025Status = document.getElementById("kmeans2025Status");
+      var k2025Bar = document.getElementById("kmeansBar");
+      forestLoad({ site: "Ankadivory Ambohimanga", date: "2025", url: KMEANS_2025_URL }).then(function (raster) {
+        var layer = L.imageOverlay(kmeansRenderCanvas(raster), raster.bounds, { opacity: 0.8 });
+        layer.addTo(kmeansMap);
+        if (k2025Bar) addToggle(k2025Bar, { label: "2025 classification", color: "#4a7c59", visible: true }, layer, kmeansMap);
+        kmeansLegendFor("kmeansLegend2025", raster);
+        if (k2025Status) k2025Status.textContent = "";
+      }).catch(function (e) {
+        if (k2025Status) k2025Status.textContent = "2025 classification could not be loaded (" + e.message + ").";
+      });
     }
 
     /* ================= 7. NDVI ================= */
