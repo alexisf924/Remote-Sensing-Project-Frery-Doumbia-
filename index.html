@@ -205,6 +205,8 @@
     .legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 0.7rem; }
     .legend-item { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--muted); }
     .legend-swatch { width: 14px; height: 14px; border-radius: 4px; border: 1px solid rgba(51, 54, 42, 0.25); flex-shrink: 0; }
+    .card .forest-key { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--text); margin-bottom: 0.8rem; }
+    .forest-swatch { background: linear-gradient(90deg, #2e7d32 50%, #c62828 50%); }
 
     /* Légende des valeurs NDVI, affichée SUR la carte interactive */
     .map-panel { position: relative; }
@@ -354,6 +356,2388 @@
           <path d="M14 54c4-6 10-9 18-9s14 3 18 9" stroke="#e7f3d9" stroke-width="2.5" fill="none" stroke-linecap="round" />
         </svg>
       </div>
+      <div class="header-text">
+        <span class="header-course">Remote Sensing</span>
+        <h1>Detection of <em>ditched sites</em> in Madagascar</h1>
+        <p class="header-tagline">Using remote sensing, data analysis, data fusion, machine learning and deep learning</p>
+        <div class="header-meta">
+          <div>Students: <strong>Frery Alexis and Doumbia Matie</strong></div>
+          <div>Academic year: <strong>2026 – 2027</strong></div>
+          <div>Course module: <strong>Remote Sensing (HGAAU39)</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header>
+    <nav aria-label="Main navigation">
+      <a class="logo" href="#introduction">Geo<span>Sense</span></a>
+      <button class="burger" id="burger" aria-label="Open the menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#introduction">Introduction</a></li>
+        <li><a href="#methodologie">Methodology</a></li>
+        <li><a href="#remote-sensing">Remote Sensing</a></li>
+        <li><a href="#data-analysis">Data Analysis</a></li>
+        <li><a href="#data-fusion">Data Fusion</a></li>
+        <li><a href="#sites">Ditched sites</a></li>
+        <li><a href="#donnees">Key figures</a></li>
+        <li><a href="#projet">Project</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ===== INTRODUCTION ===== -->
+  <section id="introduction">
+    <h2>Introduction</h2>
+    <p class="subtitle">Context, problem statement and general approach of the project.</p>
+    <div class="focus-banner" id="introduction-focus">
+      <span class="tag">Founding question of the study &mdash; Hypothesis 3</span>
+      <p>
+        This study is based on <strong>Hypothesis 3</strong>: the presence of
+        forest areas and their disappearance &mdash; used as
+        <strong>materials</strong> and <strong>energy (fire)</strong> &mdash;
+        is a concomitant environmental factor to be modelled. Only wooded
+        spaces (said to be in <strong>"semi-orange"</strong>) remain on the
+        <strong>royal ditched sites</strong>; their exploitation and
+        disappearance have a direct impact on the <strong>erosion of the
+        sites</strong> and on the landscape units <strong>S2</strong> and
+        <strong>S3</strong> (see the
+        <a href="#environmental-focus">Environmental focus</a> subsection).
+      </p>
+      <p class="question">
+        Central research question: what would be the impact &mdash; or not
+        &mdash; of the disappearance of an essential primary resource on the
+        abandonment or the maintenance of the uses of the ditched sites?
+      </p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Context</h3>
+        <p>
+          The "ditched sites" of Madagascar are ancient fortified habitats
+          (hilltops surrounded by ditches and earth embankments), witnesses of
+          the political and defensive organisation of the Highlands. Many of
+          them remain unmapped and are threatened by erosion and agricultural
+          expansion.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Problem statement</h3>
+        <p>
+          How can these archaeological structures be detected, characterised
+          and mapped from satellite images, without any prior fieldwork, by
+          combining several sensors and digital processing techniques? This
+          detection capability is placed at the service of the founding
+          environmental question of the study
+          (<a href="#introduction-focus">Hypothesis 3</a>): the disappearance
+          of the forest resource on the ditched sites and its impact on their
+          abandonment or the maintenance of their uses.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Objectives</h3>
+        <p>
+          (1) Acquire and preprocess Sentinel-2 and Pléiades images;
+          (2) produce indices, composites and statistical components;
+          (3) classify the data with machine learning and deep learning,
+          then fuse the results to isolate the signature of the ditches;
+          (4) deliver an interactive map.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Approach</h3>
+        <p>
+          The project follows four complementary streams — Remote Sensing,
+          Data Analysis, Data Fusion and cartographic restitution — detailed
+          in the parts below and illustrated by the interactive maps.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Definition of a "ditched site"</h3>
+    <p class="subsection-intro">
+      A "ditched site" (French: <em>site à fossés</em>; Malagasy: <em>hadivory</em>,
+      from <em>hady</em>, "ditch", and <em>vory</em>, "round") refers to a
+      traditional fortified habitat of the Madagascar Highlands. Three
+      characteristics define it:
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>Defensive structure</h3>
+        <p>
+          A hill surrounded by <strong>concentric ditches</strong> (3 to
+          10 m wide, dug into the laterite) with associated <strong>earth
+          embankments</strong>, pierced by monumental gates
+          (<em>vavahady</em>) closed by a large rolling stone disc.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>Geographical location</h3>
+        <p>
+          <strong>Dominant position on the heights</strong> of the Central
+          Highlands (Imerina region, around Antananarivo), overlooking the
+          terraced rice fields and the surrounding valleys.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">3</div>
+        <h3>Remote sensing signature</h3>
+        <p>
+          Concentric micro-relief (ditch shadows in very high resolution
+          imagery), <strong>moisture and vegetation</strong> anomalies
+          in the filled ditches, circular patterns detectable by PCA and
+          classifications.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Geomorphological definition of "ditched sites"</h3>
+    <p class="subsection-intro">
+      The geomorphological analysis distinguishes two main types of sites,
+      which the project will seek to discriminate by remote sensing, as well
+      as geo-anthropological orientation regularities.
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>Type 1 — Family sites of the plains</h3>
+        <ul class="geom-list">
+          <li><strong>Geomorphology:</strong> terraces on plain areas
+          (family sites derived from Neolithic habitat models); identified
+          sites dating from the 12th–13th centuries.</li>
+          <li><strong>360° geo-visualisation</strong>, immediate access to
+          dry crops and then to rice fields.</li>
+          <li><strong>Presence of water sources</strong> (not systematic).</li>
+        </ul>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>Type 2 — "Seigneurial" hilltop sites</h3>
+        <ul class="geom-list">
+          <li><strong>Geomorphology:</strong> terraces on hilltops
+          (so-called "seigneurial" sites).</li>
+          <li><strong>360° geo-visualisation</strong> allowing the visual control
+          of one to three rice-growing valleys.</li>
+          <li><strong>Presence of water sources</strong> feeding the rice-growing
+          areas located in the rice valley(s), or even artificial lakes between
+          two series of ditches.</li>
+        </ul>
+      </div>
+      <div class="card def-encart">
+        <div class="num">3</div>
+        <h3>Geo-anthropology</h3>
+        <ul class="geom-list">
+          <li><strong>Access and tombs:</strong> East–West direction
+          (towards the west).</li>
+          <li><strong>Site orientation:</strong> South–North, the circularity
+          and the orientation following the north-south topographic orientation
+          of the hills and mountains.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Territorial structure of a "ditched site"</h3>
+    <p class="subsection-intro">
+      According to <strong>Sébastien Gadal and Jean-Aimé Rakotoarisoa</strong>
+      (July 2024, Antananarivo, Madagascar), the typical spatial structure
+      comprises four geographical and landscape units:
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">S1</div>
+        <h3>S1 — Upper terrace</h3>
+        <ul class="geom-list">
+          <li>Place where <strong>water sources</strong> may be located.</li>
+          <li>Presence of <strong>tombs</strong>, a <strong>zebu pen</strong>,
+          <strong>agricultural plots</strong>, <strong>silos</strong> and
+          <strong>Kanja</strong> (agora).</li>
+          <li><strong>360° visualisation</strong> over the agricultural valley(s).</li>
+          <li>Location of the <strong>dwelling places</strong> forming a village.</li>
+        </ul>
+      </div>
+      <div class="card def-encart">
+        <div class="num">S2</div>
+        <h3>S2 — Monolith zone</h3>
+        <p>
+          Area where vertical <strong>stone steles</strong> (monoliths) may
+          sometimes be present, settlement area of the "dominated"
+          populations.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">S3</div>
+        <h3>S3 — Dry crops</h3>
+        <p>
+          <strong>Dry</strong> and/or <strong>semi-irrigated</strong> cropping
+          area: cassava, rainfed rice.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">S4</div>
+        <h3>S4 — Tara (irrigated rice fields)</h3>
+        <p>
+          <strong>Tara</strong>, <strong>irrigated rice-growing</strong> areas,
+          flooded / flood-prone areas.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title" id="environmental-focus">Environmental focus — forest dynamics (Hypothesis 3)</h3>
+    <p class="subsection-intro">
+      Beyond the detection of the structures themselves, the project gives a
+      growing place to the <strong>environmental and forest component</strong>
+      of the ditched sites: wooded areas are a primary resource whose
+      evolution conditions the conservation of the sites. Six elements
+      frame this research axis, building on the geographical objects and
+      indicators identified during the <strong>July 2024 field
+      mission</strong> (<a href="#field-context">see Field context</a>):
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>Forest spaces and their disappearance</h3>
+        <p>
+          The presence of forest areas and their disappearance — uses as
+          <strong>building materials</strong> and <strong>energy
+          (fire)</strong> — is a key object of study. Wood exploitation is
+          analysed and modelled as a <strong>concomitant environmental
+          factor</strong> of the dynamics of the ditched sites.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>"Semi-orange" wooded relics on royal sites</h3>
+        <p>
+          Only wooded spaces — said to be in <strong>"semi-orange"</strong>
+          on the classifications — remain on the <strong>royal ditched
+          sites</strong>. Their exploitation and disappearance have a direct
+          impact on the <strong>erosion of the sites</strong> and on the
+          landscape units <strong>S2 (monolith zone)</strong> and
+          <strong>S3 (dry crops)</strong>.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">3</div>
+        <h3>Research question</h3>
+        <p>
+          What would be the impact — or not — of the disappearance of an
+          <strong>essential primary resource</strong> on the abandonment or
+          the maintenance of the uses of the ditched sites? The answer is
+          sought through the <strong>NDVI diachrony (2016 – 2026)</strong>
+          presented in the <a href="#remote-sensing">Remote Sensing</a>
+          part, the land-cover classifications and the CA-Markov prediction.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">4</div>
+        <h3>GEOBIA perspective — applied AI models</h3>
+        <p>
+          Within a <strong>GEOBIA</strong> perspective (Geographic
+          Object-Based Image Analysis), <strong>applied
+          artificial-intelligence models</strong> will be used to detect the
+          <strong>evolution of the forest structures</strong> — on the
+          ditched-site zones, but also <strong>outside the sites</strong> —
+          so that the forest dynamics <strong>inside</strong> and
+          <strong>around</strong> the ditched sites can be compared and the
+          role of the sites in the preservation of the wooded relics can be
+          assessed. These GEOBIA models build on the geographical objects and
+          indicators identified in the field in July 2024 with the IRP
+          MADINTER team (<a href="#field-context">see Field context</a>).
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">5</div>
+        <h3>Spectral bands, vegetation indices and prediction horizons</h3>
+        <p>
+          To carry out this study of the <strong>evolution of deforestation
+          within the ditched sites</strong>, the spectral bands
+          <strong>most favourable to vegetation detection</strong> will be
+          used — the <strong>red band</strong> (Pléiades Band 3,
+          Sentinel-2 B4) and the <strong>near-infrared band</strong>
+          (Sentinel-2 B8) — together with the computation of
+          <strong>vegetation indices</strong> (NDVI, CTVI). These data make
+          it possible to detect the <strong>evolution of the wooded
+          surfaces</strong> on the different sites and <strong>the forms it
+          takes</strong>, and then to predict the evolution of these
+          surfaces. <strong>Three types of deforestation evolution</strong>
+          will be identified — including a <strong>very strong
+          deforestation already present on the site</strong> — and the
+          <strong>future scenario of the zone</strong> will be simulated
+          with <strong>CA-Markov</strong>, based on the evolution already
+          observed between <strong>2016 and 2026</strong>, with predictions
+          at <strong>10, 20, 30 and 50 years</strong> and an extension of
+          the scenario up to a <strong>100-year horizon</strong>.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">6</div>
+        <h3>SWIR bands, NBR and wetland indices</h3>
+        <p>
+          The <strong>SWIR bands</strong> of Sentinel-2 — <strong>SWIR1 (B11,
+          ~1610 nm)</strong> and <strong>SWIR2 (B12, ~2190 nm)</strong> — are
+          sensitive to the <strong>water content</strong> of the vegetation
+          and of the soils: they make the <strong>forest structures</strong>
+          stand out from the other land covers and complete the red and
+          near-infrared bands already used for the vegetation detection.
+          Two families of <strong>spectral indices</strong> will be computed
+          with Sentinel-2 to detect the forest structures more easily:
+        </p>
+        <p>
+          <strong>NBR (Normalized Burn Ratio)</strong> = (B8 − B12) /
+          (B8 + B12), which highlights the <strong>burned areas</strong> and
+          the <strong>health of the forest structures</strong>; its
+          diachronous version, the <strong>dNBR</strong> (pre-fire NBR minus
+          post-fire NBR), measures the <strong>fire severity</strong> — a
+          direct link with the use of wood as <strong>energy (fire)</strong>
+          in Hypothesis 3. First indices on the SWIR bands (B5 / B10) have
+          already been computed on the ROI <strong>before and after the
+          fire</strong> (Before / After the fire processing folders).
+        </p>
+        <p>
+          <strong>NDWI</strong> (Normalized Difference Water Index) =
+          (B3 − B8) / (B3 + B8) and <strong>MNDWI</strong> (Modified NDWI) =
+          (B3 − B11) / (B3 + B11), for the <strong>detection of wetlands</strong>
+          and of the <strong>surface moisture</strong>: moisture anomalies in
+          the <strong>filled ditches</strong>, <strong>tara</strong> and
+          <strong>flooded rice-growing areas</strong> — indicators that help
+          delineate the ditched sites and their wet landscape units.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title" id="field-context">Field context — July 2024 field mission (IRP MADINTER)</h3>
+    <p class="subsection-intro">
+      The study is rooted in the <strong>first field mission carried out in
+      July 2024</strong> in the Central Highlands, with the team of the
+      <strong>IRP MADINTER</strong>. This mission defined the three
+      foundations on which the whole detection and environmental chain of
+      the project is built:
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">F1</div>
+        <h3>Geographical objects and indicators</h3>
+        <p>
+          Identify the <strong>geographical objects</strong> and the
+          <strong>territorial and environmental indicators</strong> that
+          make it possible to recognise, identify and characterise the
+          <strong>ditched sites of the Highlands</strong> by space remote
+          sensing. The objects and indicators identified in the field serve
+          as the basis for the <strong>GEOBIA
+          (Object-Based Image Analysis) artificial-intelligence recognition
+          models</strong>, for their identification, characterisation,
+          geolocation and mapping within their geographical environment.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">F2</div>
+        <h3>Geographical and landscape rules</h3>
+        <p>
+          Search for and build <strong>geographical and landscape
+          rules</strong> explaining the <strong>locations, permanences,
+          supposed functions and temporalities</strong> of the sites. These
+          rules underpin <strong>spatial-analysis models</strong> of the
+          forms of organisation and structuring of past and present
+          territories, which in turn will serve as the basis for future
+          <strong>geo-simulation models</strong>: protection of the
+          historical and archaeological heritage (ditched sites),
+          reconstruction of the forms of territorial organisation, and
+          identification of the <strong>environmental factors (climatic,
+          etc.)</strong> that may have contributed to their disappearance or
+          to changes of use.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">F3</div>
+        <h3>First generic model — IRP MADINTER</h3>
+        <p>
+          The construction of these spatial-analysis models relies on the
+          first field analyses carried out in <strong>July with the IRP
+          MADINTER team</strong>, together with the creation of a
+          <strong>first generic model of the types of spatial and
+          territorial organisations</strong>. This generic model will serve
+          as the basis for the <strong>artificial-intelligence recognition
+          and mapping of the ditched sites</strong> from space
+          remote-sensing imagery — the very chain applied in this
+          project.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Study area: Ankadivory</h3>
+    <p class="subsection-intro">
+      The study area is the fokontany of <strong>Ankadivory</strong>, in the
+      Central Highlands of Madagascar (centre: <strong>-18.839199, 47.493650</strong>).
+      The map below shows its boundary (Ankadivory.shp shapefile).
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h3>Administrative characteristics</h3>
+        <ul class="spec-list">
+          <li><span class="k">Fokontany (adm4)</span><span class="v">Ankadivory</span></li>
+          <li><span class="k">Municipality (adm3)</span><span class="v">Antehiroka</span></li>
+          <li><span class="k">District (adm2)</span><span class="v">Ambohidratrimo</span></li>
+          <li><span class="k">Region (adm1)</span><span class="v">Analamanga</span></li>
+          <li><span class="k">Country</span><span class="v">Madagascar (MG)</span></li>
+          <li><span class="k">Area</span><span class="v">0.90 km²</span></li>
+          <li><span class="k">P-code</span><span class="v">MG11103070007</span></li>
+        </ul>
+      </div>
+      <div class="card def-encart">
+        <div class="num">KML</div>
+        <h3>Files &amp; cartography</h3>
+        <p>Boundary of the study area, generated directly from the Ankadivory.shp shapefile.</p>
+        <p class="file-links">
+          <a id="kmlDownload" class="is-disabled" href="#" download="ankadivory_study_area.kml" aria-disabled="true">Download the study area (KML)</a>
+          <a href="https://github.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-" target="_blank" rel="noopener">Shapefile and project data on GitHub</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="map-panel">
+      <div id="zoneMap" class="map"></div>
+      <p class="map-status" id="zoneStatus" role="status"></p>
+    </div>
+
+    <h3 class="subsection-title">Detected sites — panorama of the studied ditched sites</h3>
+    <p class="subsection-intro">
+      The map below gathers the sites studied for the monitoring of
+      <strong>deforestation on the ditched sites</strong> (environmental axis,
+      <a href="#introduction">Hypothesis 3</a>). It starts with the site
+      already detected at <strong>Ankadivory</strong> and at <strong>Ankadivory 2</strong> (18°46' S / 47°34' E), and will host every
+      newly detected site: the goal is a progressive <strong>cartography of
+      the detected sites</strong> and a panorama of the possible evolution of
+      the different site types (royal, seigneurial, family) present in the
+      zone. The Ankadivory site lies in the <strong>commune of
+      Ambohimanga</strong>: it is shown on the location maps as a red point
+      at 18.78° S / 47.57° E. Each site is drawn as a circle at its real location, with a
+      dashed outline while its detection is still a candidate interpretation.
+    </p>
+    <div class="map-actions" style="margin: 1rem 0 0.4rem;">
+      <label class="chip" for="sitesSel" style="cursor: default;">Select a site:</label>
+      <select id="sitesSel" class="chip" aria-label="Site selector of the location map">
+        <option value="">— select a site —</option>
+      </select>
+    </div>
+    <div class="map-panel">
+      <div id="sitesMap" class="map"></div>
+      <p class="map-status" id="sitesStatus" role="status"></p>
+      <div class="legend" aria-label="Site types">
+        <span class="legend-item"><span class="legend-swatch" style="background:#4a7c59"></span>Royal ditched site (wooded "semi-orange" relics)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#b5893b"></span>Seigneurial hilltop site</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#446a92"></span>Family site of the plains</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#c1121f"></span>Site location — commune of Ambohimanga (18.78° S / 47.57° E)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#fffdf6;border-style:dashed"></span>Dashed — candidate (to be confirmed)</span>
+      </div>
+    </div>
+    <div class="map-tools">
+      <div class="layer-bar" id="sitesBar" aria-label="Sites map layers"></div>
+      <div class="map-actions">
+        <button type="button" class="chip" id="zoomSites">Zoom to the sites</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card def-encart" id="pleiades-reference">
+        <div class="num">PHR</div>
+        <h3>Reference image: detection of the other sites</h3>
+        <p>
+          Other sites are detected on the orthorectified multispectral Pléiades 1A
+          image of 25 April 2025 (acquired around 07:11, tile R1C1).
+        </p>
+        <ul class="spec-list">
+          <li><span class="k">Product ID</span><span class="v"><code>IMG_PHR1A_MS_202504250711001_ORT_7374720101-2_R1C1</code></span></li>
+          <li><span class="k">Sensor / mode</span><span class="v">Pléiades 1A, MS</span></li>
+          <li><span class="k">Acquisition</span><span class="v">25/04/2025, ~07:11</span></li>
+          <li><span class="k">Processing level</span><span class="v">ORT (orthorectified)</span></li>
+          <li><span class="k">Order number</span><span class="v">7374720101-2</span></li>
+          <li><span class="k">Tile</span><span class="v">R1C1</span></li>
+        </ul>
+        <p>Each site listed on the map above shows its image reference in its popup.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MÉTHODOLOGIE ===== -->
+  <section id="methodologie">
+    <h2>Methodology</h2>
+    <p class="subtitle">Processing chain, from image acquisition to the prediction of changes around the sites.</p>
+    <div class="flow">
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <h3>Data</h3>
+          <p>Satellite images: Sentinel-2 MSI (Copernicus) and Pléiades HiRI (Airbus DS).</p>
+          <p>Vector data: shapefile of the Ankadivory study area.</p>
+          <span class="tools">Sources: Copernicus Data Space Ecosystem · Airbus Defence and Space</span>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">▼</div>
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <h3>Vegetation indices</h3>
+          <p>
+            Normalized Difference Vegetation Index (NDVI) and Corrected
+            Transformed Vegetation Index (CTVI), an index derived from the NDVI.
+            With Sentinel-2, <strong>SWIR-based spectral indices</strong>
+            complete this step: the <strong>NBR</strong> (Normalized Burn
+            Ratio) to detect the burned areas and the forest structures, and
+            the <strong>NDWI / MNDWI</strong> water indices to detect the
+            wetlands and the moisture of the filled ditches.
+          </p>
+          <span class="tools">NDVI = (NIR − Red) / (NIR + Red) · NBR = (B8 − B12) / (B8 + B12) · NDWI = (B3 − B8) / (B3 + B8) · MNDWI = (B3 − B11) / (B3 + B11)</span>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">▼</div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Colour composites</h3>
+          <p>Natural-colour and false-colour infrared composites of the Pléiades multispectral bands.</p>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">▼</div>
+      <div class="step">
+        <div class="num">4</div>
+        <div>
+          <h3>Data analysis — PCA</h3>
+          <p>Principal Component Analysis, to concentrate the spectral information in a few components.</p>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">▼</div>
+      <div class="step">
+        <div class="num">5</div>
+        <div>
+          <h3>Data analysis — MNF</h3>
+          <p>Minimum Noise Fraction: components ranked by signal-to-noise ratio.</p>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">▼</div>
+      <div class="step">
+        <div class="num">6</div>
+        <div>
+          <h3>Machine learning — unsupervised classification</h3>
+          <p>K-Means and Isocluster clustering of the pixels into homogeneous classes.</p>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">▼</div>
+      <div class="step">
+        <div class="num">7</div>
+        <div>
+          <h3>Machine learning — KNN regression</h3>
+          <p>
+            K-nearest neighbours (KNN) regression: the value of each pixel is
+            predicted from the k most spectrally similar reference pixels,
+            producing continuous surfaces (vegetation fraction, moisture) that
+            reveal the ditch signatures.
+          </p>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">▼</div>
+      <div class="step">
+        <div class="num">8</div>
+        <div>
+          <h3>Deep learning — convolutional neural network</h3>
+          <p>A convolutional neural network (CNN), trained on Pléiades image patches, detects the circular ditch structures automatically.</p>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">▼</div>
+      <div class="step">
+        <div class="num">9</div>
+        <div>
+          <h3>Data fusion</h3>
+          <p>Pan-sharpening of the Pléiades images, Sentinel-2 / Pléiades overlay and majority vote between the classifications to map the probable sites.</p>
+        </div>
+      </div>
+      <div class="arrow" aria-hidden="true">▼</div>
+      <div class="step">
+        <div class="num green">10</div>
+        <div>
+          <h3>Prediction — Markov chains and CA-Markov</h3>
+          <p>
+            Markov chains quantify the <strong>deforestation observed on the
+            ditched sites between 2016 and 2026</strong> (transition matrix:
+            losses and gains of the wooded areas), then CA-Markov — Markov
+            chains coupled with cellular automata — <strong>predicts the
+            future evolution of the deforestation on the sites</strong> at
+            10, 20, 30 and 50 years, up to a 100-year horizon, with the
+            <strong>climatic dynamics of the period</strong> integrated as
+            constraining factors for more realistic simulations, and feeds
+            the environmental question of the study (Hypothesis 3).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Methodological choices — justification of the processing chain</h3>
+    <p class="subsection-intro">
+      The processing chain of this study is not a catalogue of techniques:
+      each step is justified by the environmental question of the study
+      (<a href="#introduction-focus">Hypothesis 3</a>). Three methodological
+      choices structure the whole approach, from the measurement of the
+      vegetation to the classification of the deforestation and
+      urbanisation dynamics on the sites.
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>Spectral indices — NDVI and CTVI to detect the chlorophyll levels</h3>
+        <p>
+          The first choice is to <strong>measure the vegetation directly</strong>
+          with spectral indices. The <strong>NDVI</strong> exploits the strong
+          contrast between the red band, absorbed by the
+          <strong>chlorophyll</strong> during photosynthesis, and the
+          near-infrared band, reflected by the leaf structure: it therefore
+          measures the <strong>chlorophyll activity</strong> and the vigour of
+          the vegetation cover. The <strong>CTVI</strong>, corrected for the
+          soil background, refines this measurement on sparse vegetation.
+          These indices give the <strong>quantitative baseline</strong> of the
+          study: they locate the forested areas, quantify their density and,
+          by diachronic comparison (2016 → 2026), measure their
+          <strong>disappearance</strong> — the core phenomenon of Hypothesis 3.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>Data reconstruction — PCA before the classifications</h3>
+        <p>
+          The second choice is to <strong>reconstruct the data</strong>
+          before classifying it. Satellite bands are strongly correlated and
+          noisy: the <strong>PCA</strong> (with the MNF, noise-oriented)
+          builds new synthetic components that <strong>concentrate the
+          useful spectral information</strong> in the first axes while
+          isolating the noise in the last ones. Classifying these components
+          instead of the raw bands produces <strong>more stable and more
+          legible classes</strong>, and it enhances the subtle structures of
+          the sites — filled ditches, embankments, vegetation rings — that
+          individual bands show poorly. The PCA is therefore the
+          <strong>bridge</strong> between the raw indices and the land-cover
+          classifications.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">3</div>
+        <h3>Classifications of deforestation, vegetation and urbanisation</h3>
+        <p>
+          The third choice is to <strong>classify the level of deforestation
+          and of vegetation on the sites</strong> (K-Means / Isocluster,
+          interpreted with the Corine Land Cover nomenclature). The classes
+          identify: the zones with <strong>strong deforestation</strong>
+          (regression of the wooded classes towards crops and bare soils),
+          the areas where the <strong>forest presence has become much
+          weaker</strong> (only "semi-orange" wooded relics remain on the
+          royal sites), and the <strong>development of urbanisation</strong>
+          with <strong>urban zones growing inside the ditched sites</strong>
+          (discontinuous urban fabric classes). These classifications feed
+          the Markov / CA-Markov modelling and directly answer the research
+          question on the abandonment or the maintenance of the sites.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REMOTE SENSING ===== -->
+  <section id="remote-sensing">
+    <h2>Remote Sensing</h2>
+    <p class="subtitle">Satellite acquisition and preprocessing of the study-area images.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Sentinel-2 (MSI, 10 m)</h3>
+        <p>
+          Free Copernicus images: 13 spectral bands, 5-day revisit.
+          Used for vegetation analysis and the wider context around the sites.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Pléiades (0.5 – 2 m)</h3>
+        <p>
+          Very high spatial resolution (Airbus DS): fine details of the
+          micro-reliefs — ditches, embankments, enclosures — invisible at 10 m.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Spectral indices</h3>
+        <p>
+          NDVI and CTVI to characterise the vegetation cover: the filled
+          ditches influence the moisture and vigour of the vegetation,
+          creating detectable anomalies.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Colour composites</h3>
+        <p>
+          Natural colours and false-colour infrared, to highlight the ground
+          structures and prepare the analysis.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Visual detection — colour composites</h3>
+    <p class="subsection-intro">
+      Two colour composites were computed from the Pléiades 1A multispectral
+      image of 25 April 2025 (2 m, region of interest of about 800 × 620 m).
+      Both can be displayed on the <a href="#sites">detection map</a>.
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>Natural colours — bands 1 / 2 / 3</h3>
+        <p>
+          Blue, green and red bands: a rendering close to what the eye sees,
+          used to read soils, paths, buildings and the overall shape of the hill.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>False-colour infrared — bands 2 / 3 / 4</h3>
+        <p>
+          Green, red and near-infrared bands: vegetation appears in red and its
+          vigour varies with soil moisture, so the ditches stand out as a
+          circular pattern around the hilltop.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Vegetation indices — interactive NDVI map (2016 · 2025 · 2026)</h3>
+    <p class="subsection-intro">
+      The NDVI (Normalised Difference Vegetation Index) measures the vigour of
+      the vegetation cover. It feeds the environmental axis of the study
+      (<a href="#introduction">Hypothesis 3</a>) and the monitoring of the
+      "semi-orange" wooded relics. Three datasets are compared: NDVI
+      <strong>2016</strong> with Sentinel-2, NDVI <strong>2025</strong> with
+      Pléiades and NDVI <strong>2026</strong> with Sentinel-2. Each NDVI is a
+      toggleable layer of the interactive map below, and the legend of the
+      NDVI values is displayed directly on the map.
+    </p>
+    <div class="map-panel">
+      <div id="ndviMap" class="map"></div>
+      <div class="ndvi-legend" aria-label="NDVI values">
+        <div class="ndvi-legend-title">NDVI values</div>
+        <div class="ndvi-ramp" aria-hidden="true"></div>
+        <div class="ndvi-scale" aria-hidden="true"><span>−1</span><span>0</span><span>+1</span></div>
+        <div class="ndvi-classes">
+          <span>Water / built-up</span>
+          <span>Bare soils</span>
+          <span>Sparse veg.</span>
+          <span>Moderate veg.</span>
+          <span>Dense veg.</span>
+        </div>
+      </div>
+      <p class="map-status" id="ndviStatus" role="status"></p>
+    </div>
+    <div class="map-tools">
+      <div class="layer-bar" id="ndviBar" aria-label="NDVI layers"></div>
+      <div class="map-actions">
+        <button type="button" class="chip" id="zoomNdvi">Zoom to the ROI</button>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">The data used</h3>
+    <p class="subsection-intro">
+      Two complementary sensors are used: Sentinel-2 for spectral information
+      and context, Pléiades for the very high spatial resolution needed to
+      read the ditches.
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>Sentinel-2 data</h3>
+        <ul class="spec-list">
+          <li><span class="k">Programme</span><span class="v">Copernicus (ESA)</span></li>
+          <li><span class="k">Sensor</span><span class="v">MSI (multispectral)</span></li>
+          <li><span class="k">Spatial resolution</span><span class="v">10 / 20 / 60 m</span></li>
+          <li><span class="k">Spectral bands</span><span class="v">13 bands (B1 to B12)</span></li>
+          <li><span class="k">Revisit</span><span class="v">5 days</span></li>
+          <li><span class="k">Tile used</span><span class="v">T38KQE</span></li>
+          <li><span class="k">Access</span><span class="v">Free — Copernicus Data Space</span></li>
+        </ul>
+        <p>
+          Used for the <strong>vegetation indices</strong> (NDVI, CTVI)
+          and the contextualisation of the area around the sites.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>Pléiades data</h3>
+        <ul class="spec-list">
+          <li><span class="k">Operator</span><span class="v">Airbus Defence &amp; Space</span></li>
+          <li><span class="k">Sensor</span><span class="v">HiRI (very high resolution)</span></li>
+          <li><span class="k">PAN resolution</span><span class="v">0.7 m (delivered at 0.5 m)</span></li>
+          <li><span class="k">MS resolution</span><span class="v">2.8 m (delivered at 2 m)</span></li>
+          <li><span class="k">Spectral bands</span><span class="v">PAN + blue, green, red, NIR</span></li>
+          <li><span class="k">Images used</span><span class="v">Pléiades 1B (2019-07-14), 1A (2025-04-25)</span></li>
+          <li><span class="k">Access</span><span class="v">Paid — Airbus DS order</span></li>
+        </ul>
+        <p>
+          Used for the <strong>fine reading of the micro-reliefs</strong>:
+          ditches, earth embankments and enclosures, invisible at the
+          Sentinel-2 resolution. Basis of pan-sharpening and visual detection.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title" id="image-selection">Image selection — why Pléiades 1A multispectral (ORT) for a finer resolution</h3>
+    <p class="subsection-intro">
+      The structures to detect are only a few metres wide: the ditches measure
+      3 to 10 m across. A Sentinel-2 pixel covers 10 m, so the narrowest ditch
+      is smaller than one pixel and is blended with its surroundings. The
+      Pléiades 1A multispectral image of 25 April 2025 is therefore the
+      reference image for the detection of the sites: its 2 m pixel is five
+      times finer than Sentinel-2 in each direction.
+    </p>
+    <div class="grid">
+      <div class="card wide">
+        <h3>Resolution comparison</h3>
+        <div class="table-wrap">
+          <table class="res-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th class="num-col">Pixel size</th>
+                <th class="num-col">Pixels per hectare</th>
+                <th class="num-col">Across a 3 m ditch</th>
+                <th class="num-col">Across a 10 m ditch</th>
+                <th>Use in the study</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Sentinel-2 MSI</td>
+                <td class="num-col">10 m</td>
+                <td class="num-col">100</td>
+                <td class="num-col">0.3 (less than one pixel)</td>
+                <td class="num-col">1</td>
+                <td>Regional context, NDVI 2016 and 2026</td>
+              </tr>
+              <tr class="is-selected">
+                <td>Pléiades 1A MS (ORT)</td>
+                <td class="num-col">2 m</td>
+                <td class="num-col">2,500</td>
+                <td class="num-col">1.5</td>
+                <td class="num-col">5</td>
+                <td>Reference image for the detection of the sites, NDVI 2025</td>
+              </tr>
+              <tr>
+                <td>Pléiades 1A PAN (ORT)</td>
+                <td class="num-col">0.5 m</td>
+                <td class="num-col">40,000</td>
+                <td class="num-col">6</td>
+                <td class="num-col">20</td>
+                <td>Pan-sharpening of the multispectral bands</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Pixel counts are calculated from the delivered pixel sizes (2 m for
+          the multispectral bands, 0.5 m for the panchromatic band).
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>Small structures need a small pixel</h3>
+        <p>
+          At 2 m, a ditch of 3 to 10 m is spread over 1.5 to 5 pixels, so its
+          circular shape and its moisture contrast become readable. At 10 m,
+          the same ditch is blended into the neighbouring soils. On the study
+          area (about 800 × 620 m), this means roughly 124,000 pixels at 2 m
+          against about 5,000 at 10 m. The Ankadivory circle (84 m radius) is
+          covered by about 84 pixels across, against about 17 at 10 m.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>Vegetation bands on the same grid</h3>
+        <p>
+          The multispectral product provides the blue, green, red and
+          near-infrared bands on the same 2 m grid. The red band (Band 3) and
+          the near-infrared band (Band 4) feed the NDVI and CTVI, and the same
+          bands build the false-colour composite. The vegetation index and the
+          visual detection therefore share one pixel grid and can be compared
+          directly.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">3</div>
+        <h3>Orthorectification for hilly terrain</h3>
+        <p>
+          The ditched sites sit on hilltops and slopes, where relief shifts
+          features in a raw image. The ORT level corrects these distortions
+          with a terrain model, so each ditch is placed at its real position
+          on the ground. The orthorectified layers are expressed in the UTM 38S
+          grid (EPSG:32738), the grid of the classifications, so the 2016, 2025
+          and 2026 results can be compared pixel by pixel in the forest-evolution
+          analysis.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">4</div>
+        <h3>Pan-sharpening for the micro-reliefs</h3>
+        <p>
+          The panchromatic band of the same acquisition is delivered at 0.5 m.
+          Pan-sharpening merges it with the 2 m colour bands to obtain a sharper
+          image for reading the embankments and the gates (<em>vavahady</em>),
+          while the spectral values used for the NDVI remain those of the
+          multispectral bands.
+        </p>
+      </div>
+    </div>
+    <p class="subsection-intro">
+      Image used: <code>IMG_PHR1A_MS_202504250711001_ORT_7374720101-2_R1C1</code>,
+      detailed in the <a href="#pleiades-reference">reference card</a> of the Introduction.
+    </p>
+
+    <h3 class="subsection-title">Land-cover classification — K-Means (Corine Land Cover nomenclature)</h3>
+    <p class="subsection-intro">
+      An unsupervised <strong>K-Means</strong> classification is applied to
+      the site zone to produce a land-cover map (land occupation). The
+      resulting spectral classes are then interpreted using the
+      <strong>Corine Land Cover (CLC)</strong> nomenclature, adapted to the
+      context of the Madagascar Highlands.
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>K-Means classification of the zone</h3>
+        <p>
+          The K-Means algorithm clusters the pixels of the site zone by
+          spectral similarity, using the satellite bands and the vegetation
+          indices (NDVI, CTVI) as input variables. Without any prior training
+          samples, it iteratively assigns each pixel to the nearest cluster
+          centre, producing <strong>homogeneous land-cover classes</strong>.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>Classes interpreted with the Corine Land Cover nomenclature</h3>
+        <p>
+          Each K-Means cluster is labelled with the CLC classes closest to the
+          local reality: <strong>rice fields</strong> (CLC 213 — rice paddies),
+          <strong>non-irrigated arable land and dry crops</strong> (CLC 211),
+          <strong>complex cultivation patterns</strong> (CLC 242),
+          <strong>broad-leaved forest and shrubland</strong> (CLC 311 / 324),
+          <strong>bare soils</strong> (CLC 332) and
+          <strong>discontinuous urban fabric</strong> (CLC 112).
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">3</div>
+        <h3>Reading the site occupation</h3>
+        <p>
+          The land-cover map locates the units of the ditched site:
+          <strong>rice fields</strong> in the valleys (tara),
+          <strong>dry crops</strong> on the slopes, natural vegetation and
+          bare soils on the hilltop. The filled ditches appear as narrow,
+          concentric <strong>class anomalies</strong> inside the surrounding
+          occupation, which completes the visual detection on the composites.
+        </p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Interactive map — Land use / Land cover of the zone</h3>
+    <div class="card def-encart map-encart">
+      <div class="num">LC</div>
+      <h3>Land-use, land cover of the zone</h3>
+      <p>
+        The K-Means land-cover classification is read directly from the
+        GeoTIFF file (Land Use / Land Cover of the site area): the classes,
+        their colours and the real footprint are extracted from the file, and
+        the legend below lists each class with its share of the zone. Use the
+        buttons to compare it with the very high resolution Google Satellite
+        imagery.
+      </p>
+      <div class="map-panel">
+        <p class="forest-key">
+          <span class="legend-swatch forest-swatch" aria-hidden="true"></span>
+          <span><strong>Forest:</strong> the red and green zones on this map represent the forest areas.</span>
+        </p>
+        <div id="kmeansMap" class="map"></div>
+        <p class="map-status" id="kmeansStatus" role="status"></p>
+        <div class="legend" id="kmeansLegend" aria-label="K-Means classes"></div>
+      </div>
+      <div class="map-tools">
+        <div class="layer-bar" id="kmeansBar" aria-label="Land-use / land cover map layers"></div>
+        <div class="map-actions">
+          <button type="button" class="chip" id="zoomKmeans">Zoom to the site</button>
+        </div>
+      </div>
+    </div>
+    <h3 class="subsection-title" id="forest-evolution">Evolution of the forest areas — K-Means classifications (Ankadivory Ambohimanga)</h3>
+    <p class="subsection-intro">
+      The evolution of the <strong>forest surfaces of the ditched site of
+      Ankadivory Ambohimanga</strong> is measured directly on the <strong>K-Means
+      classifications</strong>. Two classified rasters are compared: the
+      reference classification of the site (tmp004.tif) and the
+      <strong>2025 classification</strong> (K_MEANS_Ankadivory_1_2026.tif —
+      the file keeps its 2026 name in the repository — stored in the
+      2025 / Ankadivory_Site_1 folder). Both
+      files are read in the browser: each class is counted pixel by pixel,
+      its share of the zone is displayed, and the class corresponding to the
+      <strong>wooded areas</strong> can be selected in each classification to
+      compute the <strong>forest areas in hectares</strong> and their
+      <strong>evolution</strong> between the two dates — the quantitative
+      core of Hypothesis 3.
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>The two K-Means classifications of the site</h3>
+        <p>
+          The <strong>reference classification</strong> (tmp004.tif) is the
+          land-cover map already displayed above: 12 spectral classes,
+          georeferenced in UTM 38S, read from the GeoTIFF file. The
+          <strong>2025 classification</strong> (K_MEANS_Ankadivory_1_2026.tif,
+          named 2026 in the repository)
+          covers the same site of Ankadivory Ambohimanga with the same unsupervised
+          K-Means method. Both classifications are rendered with their
+          original GeoTIFF colour table, so the classes can be compared
+          visually before being compared statistically.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>From classified pixels to forest surfaces</h3>
+        <p>
+          For each classification, every pixel is counted in its class and
+          each class share is converted into a <strong>surface in
+          hectares</strong> using the real pixel size read in the GeoTIFF
+          georeferencing. The <strong>forest class</strong> is selected in
+          each classification (selector below the map): the page then
+          computes the <strong>net evolution</strong> of the wooded areas
+          between the two dates — a loss feeds the deforestation scenario of
+          Hypothesis 3, a gain feeds the forest-gains scenario of the
+          CA-Markov modelling.
+        </p>
+      </div>
+    </div>
+    <div class="card def-encart map-encart">
+      <div class="num">FE</div>
+      <h3>Interactive map — classification selector by site and date</h3>
+      <p>
+        Choose the <strong>site</strong> and the <strong>date</strong> of the
+        K-Means classification to display: the map and the legend update
+        automatically. Then select the wooded class in the reference
+        classification and in the displayed classification to compute the
+        evolution of the forest surfaces.
+      </p>
+      <div class="map-actions" style="margin: 0.8rem 0;">
+        <select id="forestSiteSel" class="chip" aria-label="Site of the classification"></select>
+        <select id="forestDateSel" class="chip" aria-label="Date of the classification"></select>
+        <select id="forestClassRef" class="chip" aria-label="Forest class in the reference classification"></select>
+        <select id="forestClassCur" class="chip" aria-label="Forest class in the displayed classification"></select>
+        <button type="button" class="chip" id="forestZoomBtn">OK — Zoom to the site</button>
+      </div>
+      <p class="subsection-intro" id="forestResult" role="status"></p>
+      <div class="map-panel">
+        <div id="forestMap" class="map"></div>
+        <p class="map-status" id="forestStatus" role="status"></p>
+        <div class="legend" id="forestLegendSel" aria-label="Displayed classification classes"></div>
+        <div class="legend" id="forestLegendRef" aria-label="Reference classification classes"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DATA ANALYSIS ===== -->
+  <section id="data-analysis">
+    <h2>Data Analysis</h2>
+    <p class="subtitle">From the classified datasets to the modelling of the changes: transition matrices, cellular automata and prediction of the deforestation on the sites.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Classified datasets</h3>
+        <p>The analysis relies on the classified products only: the K-Means land-cover classification of the site area and the classified datasets derived from the vegetation indices.</p>
+      </div>
+      <div class="card">
+        <h3>Transition matrices</h3>
+        <p>Between 2016 and 2026, each transition between land-cover classes is counted pixel by pixel and converted into probabilities.</p>
+      </div>
+      <div class="card">
+        <h3>Cellular automata</h3>
+        <p>The local rules of neighbourhood convert the probabilities of change into a realistic spatial simulation around the ditched sites.</p>
+      </div>
+      <div class="card">
+        <h3>Prediction horizons</h3>
+        <p>The simulation is projected at 10, 20, 30 and 50 years, up to a 100-year horizon, to test the persistence of the wooded relics.</p>
+      </div>
+      <div class="card">
+        <h3>Deforestation focus</h3>
+        <p>The modelling targets the evolution of the wooded areas on the ditched sites, in direct link with the founding question of the study.</p>
+      </div>
+      <div class="card">
+        <h3>Hypothesis 3</h3>
+        <p>The predicted disappearance — or the persistence — of the wooded areas feeds the environmental question of the study (Hypothesis 3).</p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">Markov chains and Cellular Automata — Markov (CA-Markov)</h3>
+    <p class="subsection-intro">This part is computed on the classified datasets (land-cover classifications), not on the NDVI rasters.</p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>Markov chains</h3>
+        <p>
+          A transition matrix is computed between the two classified dates
+          (2016 and 2026): each cell stores the probability for a class to
+          become another class in ten years. The matrix captures
+          <strong>both directions of the change</strong>: the losses
+          (deforestation) and the gains (regrowth of wooded areas), detailed
+          in the forest-gains scenario below.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>Cellular automata</h3>
+        <p>
+          A cellular automaton (CA) adds the spatial dimension: the evolution
+          of each pixel depends on the state of its neighbours and on
+          <strong>constraining factors</strong> (slopes, distances, protected
+          areas). The <strong>climatic dynamics of the period</strong>
+          (rainfall regimes, drought episodes) will be integrated among these
+          constraining factors for more realistic simulations
+          (<a href="#climate-dynamics">see the climate-dynamics encart
+          below</a>).
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">3</div>
+        <h3>CA-Markov coupling</h3>
+        <p>
+          CA-Markov combines both engines: Markov chains provide the
+          <strong>quantity</strong> of change, the cellular automaton
+          distributes it in <strong>space</strong>. The result is a simulated
+          land-cover map for each prediction horizon.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">4</div>
+        <h3>Expected contribution</h3>
+        <p>
+          The simulation gives the future evolution of the deforestation on
+          the ditched sites: persistence, fragmentation or disappearance of
+          the wooded relics. It converts a static observation into a
+          <strong>dynamic scenario</strong> that can be discussed with the
+          field data.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">5</div>
+        <h3>Forest gains scenario &mdash; 2016 &rarr; 2026</h3>
+        <p>
+          The gains of the matrix are the <strong>regrowth of the wooded
+          areas</strong> between 2016 and 2026: regrowth on abandoned or
+          fallow plots, natural recolonisation around the surviving relics,
+          and planted trees. Integrated in the CA-Markov, they give a
+          <strong>net forest balance</strong> instead of a one-way
+          deforestation curve. Outside the ditched sites, the gains show where
+          the forest comes back; on the sites, the persistence of the
+          &laquo;&nbsp;semi-orange&nbsp;&raquo; relics against the stopping of
+          the gains at their limits indicates the protective role of the
+          ditches &mdash; or, on the contrary, a continuing pressure on the
+          last wooded areas.
+        </p>
+      </div>
+      <div class="card def-encart" id="climate-dynamics">
+        <div class="num">6</div>
+        <h3>Climate dynamics &mdash; a more realistic CA-Markov</h3>
+        <p>
+          A CA-Markov simulation driven only by the transition matrix assumes
+          a stable climate, which is unrealistic over decades. To gain in
+          realism, the <strong>climatic dynamics of the period</strong> are
+          integrated in the model: annual rainfall regimes, drought episodes
+          and wet sequences act as <strong>constraining factors</strong> of
+          the cellular automaton. A dry sequence slows the forest gains and
+          favours the fires (&laquo;&nbsp;energy &ndash; fire&nbsp;&raquo;
+          usages of Hypothesis 3), while a wet sequence supports the
+          regrowth. The scenarios therefore simulate contrasted sequences
+          (dry / wet) instead of a single average trajectory
+          (<a href="#field-context">see Field context, F2</a>).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DATA FUSION ===== -->
+  <section id="data-fusion">
+    <h2>Data Fusion</h2>
+    <p class="subtitle">Combining the optical, classified and field data into a single decision level.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Multisource stack</h3>
+        <p>Composites, vegetation indices, SWIR-based indices and land-cover classifications are stacked on the same grid.</p>
+      </div>
+      <div class="card">
+        <h3>Geographical objects</h3>
+        <p>The indicators identified during the July 2024 field mission structure the segmentation of the images.</p>
+      </div>
+      <div class="card">
+        <h3>Classification</h3>
+        <p>A supervised K-Nearest Neighbors (KNN) classifier assigns each object to a site-occupation class.</p>
+      </div>
+      <div class="card">
+        <h3>Decision</h3>
+        <p>The fusion produces the detection map of the ditched sites and the evidence for Hypothesis 3.</p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">K-Nearest Neighbors (KNN) classification</h3>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>Principle</h3>
+        <p>
+          KNN classifies each geographical object by comparing its spectral
+          and contextual descriptors with the descriptors of the objects
+          labelled during the field mission; the class is decided by a vote of
+          the <strong>k nearest neighbours</strong>.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>Why KNN here</h3>
+        <p>
+          The number of labelled objects on the site is small: KNN is robust
+          in this configuration and makes no assumption on the distribution of
+          the data, unlike parametric classifiers.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">3</div>
+        <h3>Output</h3>
+        <p>
+          The output is an object-based map of the site occupation (ditches,
+          courtyards, tara, slopes), which completes the K-Means land-cover
+          classification and feeds the detection map of the ditched sites.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DITCHED SITES ===== -->
+  <section id="sites">
+    <h2>Ditched sites</h2>
+    <p class="subtitle">Interactive detection map: very high resolution composites of the site, compared with the K-Means classification.</p>
+    <div class="map-panel">
+      <div id="detectionMap" class="map"></div>
+      <p class="map-status" id="detectionStatus" role="status"></p>
+    </div>
+    <div class="map-tools">
+      <div class="layer-bar" id="detectionBar" aria-label="Detection map layers"></div>
+      <div class="map-actions">
+        <button type="button" class="chip" id="zoomRoi">Zoom to the ROI</button>
+        <button type="button" class="chip" id="zoomArea">Circular structure</button>
+        <label class="chip opacity-chip" for="detectionOpacity">Opacity
+          <input type="range" id="detectionOpacity" min="0" max="100" value="100" />
+        </label>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>False colour composite</h3>
+        <p>The false-colour infrared composite (B2/B3/B4) highlights the vegetation in red and the soil structures of the site.</p>
+      </div>
+      <div class="card">
+        <h3>Reading the structures</h3>
+        <p>The filled ditches appear as concentric anomalies of the vegetation cover, confirmed by the K-Means classification of the same footprint.</p>
+      </div>
+    </div>
+
+    <h3 class="subsection-title" id="ankadivory-record">Site record — Ankadivory (SITE 519.6 – 813.0)</h3>
+    <p class="subsection-intro">
+      The archaeological record of the Ankadivory site (listed as <strong>Ankadivory Avaratra</strong>)
+      provides the ground evidence against which the detection is checked: location, setting,
+      surface ceramics, and radiocarbon and thermoluminescence dates from the ditch and pit fills.
+      Its position is given in the local grid (519.6 E – 813.0 N) and in geographic coordinates
+      (18°46'46" S, 47°34'22" E, rounded as lat 18°46' S, long 47°34' E).
+    </p>
+    <div class="grid">
+      <div class="card def-encart">
+        <div class="num">1</div>
+        <h3>Identification</h3>
+        <ul class="spec-list">
+          <li><span class="k">Site name</span><span class="v">Ankadivory Avaratra</span></li>
+          <li><span class="k">Site code</span><span class="v">SITE 519.6 – 813.0</span></li>
+          <li><span class="k">Original number</span><span class="v">1984W:6</span></li>
+          <li><span class="k">Coordinates</span><span class="v">18°46'46" S, 47°34'22" E</span></li>
+          <li><span class="k">Elevation</span><span class="v">1275 m</span></li>
+          <li><span class="k">Figure ascription</span><span class="v">Figs. A99, A100</span></li>
+        </ul>
+      </div>
+      <div class="card def-encart">
+        <div class="num">2</div>
+        <h3>Setting and extent</h3>
+        <ul class="spec-list">
+          <li><span class="k">Area</span><span class="v">1.05 ha</span></li>
+          <li><span class="k">Distance to paddy</span><span class="v">20 m N</span></li>
+          <li><span class="k">Descent (as recorded)</span><span class="v">5 m</span></li>
+          <li><span class="k">Entry (as recorded)</span><span class="v">Obscure</span></li>
+          <li><span class="k">Chronological summary (as recorded)</span><span class="v">Fk? 0 0 0 0 T T</span></li>
+        </ul>
+        <p>
+          Dark organic midden accumulation. A possible ditch, 3 × 2.5 m, lies to the
+          south and west and was confirmed by excavation. The terrace edge of the
+          Antsohadrano River bounds the site to the north and east.
+        </p>
+        <p>
+          A pile of stones on the south edge may have been a destroyed tomb; these
+          stones have recently been carried away for other uses.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">3</div>
+        <h3>Surface ceramics</h3>
+        <p>
+          The statistics come from the north-west portion of the site only, although the
+          drawing includes sherds from the south. <strong>Compact Ware</strong> dominates,
+          mostly reduced, with incised or impressed decoration (often with traces of
+          graphite) on bowl and jar rims and bodies. Oxidized Compact Ware, Sandy, Very
+          Sandy and Mica Wares are present in smaller numbers, with a few plain and
+          impressed rims. Fiadanana and modern items are probably strays from the nearby,
+          still-occupied village.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card wide">
+        <h3>Radiocarbon and thermoluminescence dates</h3>
+        <div class="table-wrap">
+          <table class="res-table">
+            <thead>
+              <tr>
+                <th>Lab number</th>
+                <th>Context</th>
+                <th>Material</th>
+                <th class="num-col">Age</th>
+                <th class="num-col">Calibrated (AD)</th>
+                <th class="num-col">95% interval (AD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>SMU 2361</td>
+                <td>Square P 108 I b, feature Fosse 10 (pit)</td>
+                <td>Wood charcoal, large sample</td>
+                <td class="num-col">880 ± 50 BP</td>
+                <td class="num-col">1190–1210</td>
+                <td class="num-col">1030–1280</td>
+              </tr>
+              <tr>
+                <td>SMU 2077</td>
+                <td>Square E 116/0, Layer VII (ditch)</td>
+                <td>Wood charcoal, 0.54 g</td>
+                <td class="num-col">810 ± 185 BP</td>
+                <td class="num-col">1260</td>
+                <td class="num-col">890–1450</td>
+              </tr>
+              <tr>
+                <td>SMU 2632</td>
+                <td>Square E 116/0, Layer XVI (ditch, west edge)</td>
+                <td>Wood charcoal</td>
+                <td class="num-col">810 ± 100 BP</td>
+                <td class="num-col">1260</td>
+                <td class="num-col">1020–1330, 1350–1390</td>
+              </tr>
+              <tr>
+                <td>DurTL 97-3AS</td>
+                <td>Square E 116/0, Layer VII (ditch fill)</td>
+                <td>Leg of tripod vessel (thermoluminescence)</td>
+                <td class="num-col">AD 1295 ± 140</td>
+                <td class="num-col">—</td>
+                <td class="num-col">1015–1575</td>
+              </tr>
+              <tr>
+                <td>Beta 23989</td>
+                <td>Square P 108 I bV, feature Fosse 3 (pit)</td>
+                <td>Wood charcoal, large sample</td>
+                <td class="num-col">523 ± 80 BP</td>
+                <td class="num-col">1430</td>
+                <td class="num-col">1280–1520, 1580–1630</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>BP = before present. Calibrated ages and intervals are as given in the record.</p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">4</div>
+        <h3>Chronology and comment</h3>
+        <p>
+          Compact Ware bowls and jars with simple impressed designs are Fiekena Phase
+          features. Surface studies and excavations by Solo Hilarion Rakotovololona firmly
+          dated the Fiekena Phase occupation to the 13th–14th centuries AD (Rakotovololona
+          1989, 1993; see Appendix B of the record). The excavations revealed houses and
+          storage structures on posts, cooking and pottery-making areas, and small pits.
+          A flat rim and a tetrapod foot from the south portion suggested some Antanambe
+          occupation, but comparable examples come from well-dated Fiekena Phase features.
+        </p>
+        <p>
+          The dates are consistent with this chronology. The record notes that the
+          Ankadivory determinations agree with the imported Islamic glazed sgraffiato
+          ceramics and indicate a 13th–14th century date. The ditch-fill dates have wide
+          error margins but fall in the same period. The Beta 23989 sample is slightly
+          later, and its interval extends into the 17th century.
+        </p>
+      </div>
+      <div class="card def-encart">
+        <div class="num">5</div>
+        <h3>Use for the detection</h3>
+        <p>
+          The record gives ground truth for the structures detected in the Pléiades 1A
+          image: a ditch of about 3 × 2.5 m, a midden of dark organic soils, and pit features
+          with charcoal. At 2 m per pixel, the ditch covers only about 1.5 × 1.25 pixels, so
+          it is detected through its vegetation and moisture contrast rather than its exact width.
+        </p>
+        <p>
+          Two points need checking. The recorded area (1.05 ha) is about half the 84 m radius
+          circle drawn on the map (about 2.2 ha). The recorded coordinates lie about 200 m
+          north-north-east of the circle centre. The circle position and extent have been kept
+          unchanged until these are confirmed.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KEY FIGURES ===== -->
+  <section id="donnees">
+    <h2>Key figures</h2>
+    <p class="subtitle">The study area in a few figures.</p>
+    <div class="stats">
+      <div class="stat"><div class="value">3</div><div class="label">ditched sites detected</div></div>
+      <div class="stat"><div class="value">2016</div><div class="label">start of the observation period</div></div>
+      <div class="stat"><div class="value">12</div><div class="label">K-Means land-cover classes</div></div>
+      <div class="stat"><div class="value">100</div><div class="label">years prediction horizon</div></div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECT ===== -->
+  <section id="projet">
+    <h2>Project</h2>
+    <p class="subtitle">Student project &mdash; remote sensing of the ditched sites of Madagascar.</p>
+    <div class="project-links">
+      <p><strong>Frery Alexis</strong> &middot; <strong>Doumbia Matie</strong></p>
+      <p>Module HGAAU39 &mdash; academic year 2026&ndash;2027.</p>
+      <p>Founding question of the study: the presence and the disappearance of the forest spaces (usages as materials and energy &ndash; fire) on the ditched sites, and their wooded &laquo;&nbsp;semi-orange&nbsp;&raquo; relics.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>GeoSense &mdash; Detection of ditched sites in Madagascar &middot; Frery Alexis &amp; Doumbia Matie &middot; HGAAU39 &middot; 2026&ndash;2027</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/shapefile@0.6.6/dist/shapefile.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/proj4@2.9.2/dist/proj4.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js"></script>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ================= 0. CONFIG ================= */
+    var REPO_RAW = "https://raw.githubusercontent.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-/main/";
+    var CC_DIR = REPO_RAW + "Processings%20/Modified%20Data%20/Color%20Composite/";
+    var STUDY_AREA_SHP = REPO_RAW + "Ankadivory";
+    var STUDY_AREA_CENTER = [-18.839199, 47.493650];
+    // Location point given in the study: Ankadivory site, commune of Ambohimanga (18.78 S / 47.57 E)
+    var AMBOHIMANGA_LOCATION = [-18.78, 47.57];
+    var ROI_BOUNDS = [[-18.783827, 47.567998], [-18.778107, 47.575516]];
+    var CIRCLE_CENTER = [-18.78115, 47.57232];
+    var CIRCLE_RADIUS_M = 84;
+    var KMEANS_TIFF_URL = REPO_RAW + "Processings%20/Modified%20Data%20/Machine_Learning_Models%20of%20Classification%20/Unsupervised%20classification/K-Means/tmp004.tif";
+    var KMEANS_CRS = "EPSG:32738";
+    if (typeof proj4 !== "undefined") {
+      proj4.defs(KMEANS_CRS, "+proj=utm +zone=38 +south +datum=WGS84 +units=m +no_defs");
+    }
+    var KMEANS_CLASS_NAMES = ["", "", "", "", "", "", "", "", "", "", "", ""];
+
+    /* Classes K-Means « forêt » : une classe est forestière si sa couleur est rouge ou verte
+       (teinte dominante et couleur suffisamment saturée). Le jaune, le brun, le gris et le bleu
+       ne sont pas comptés comme forêt. */
+    function kmeansIsForest(colorMap, k) {
+      if (!colorMap) return false;
+      var idx = (k + 1) * 4;
+      var r = colorMap[idx] || 0;
+      var g = colorMap[idx + 1] || 0;
+      var b = colorMap[idx + 2] || 0;
+      var max = Math.max(r, g, b);
+      var min = Math.min(r, g, b);
+      var d = max - min;
+      if (max === 0 || d / max < 0.35) return false; // noir, gris, brun clair ou blanc
+      var sector;
+      if (max === r) sector = ((g - b) / d) % 6;
+      else if (max === g) sector = (b - r) / d + 2;
+      else sector = (r - g) / d + 4;
+      var h = (60 * sector + 360) % 360; // teinte en degrés
+      return (h >= 75 && h <= 170) || h <= 15 || h >= 340; // vert ou rouge
+    }
+
+    /* Libellé d'une classe dans la légende : « Forest — Class N » pour les classes forestières */
+    function kmeansClassLabel(colorMap, k) {
+      var base = KMEANS_CLASS_NAMES[k] || ("Class " + (k + 1));
+      return kmeansIsForest(colorMap, k) ? "Forest \u2014 " + base : base;
+    }
+
+    /* Image de référence Pléiades 1A (MS, orthorectifiée) pour la détection des sites */
+    var PLEIADES_REFERENCE = {
+      id: "IMG_PHR1A_MS_202504250711001_ORT_7374720101-2_R1C1",
+      sensor: "Pléiades 1A",
+      mode: "MS (multispectral)",
+      acquired: "25/04/2025, vers 07h11",
+      processing: "ORT (orthorectifiée)",
+      order: "7374720101-2",
+      tile: "R1C1"
+    };
+
+    var GOOGLE_SAT_URL = "https://mt{s}/vt/lyrs=s&x={x}&y={y}&z={z}";
+    var GOOGLE_TERRAIN_URL = "https://mt{s}/vt/lyrs=p&x={x}&y={y}&z={z}";
+    var OSM_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+    var OSM_ATTR = '&copy; OpenStreetMap contributors';
+    var STUDY_AREA_STYLE = { color: "#b08968", weight: 2.5, fillColor: "#b08968", fillOpacity: 0.15 };
+
+    var LEAFLET_OK = typeof L !== "undefined";
+
+    function baseMaps() {
+      if (!LEAFLET_OK) return null;
+      var sat = L.tileLayer(GOOGLE_SAT_URL, {
+        maxZoom: 20,
+        subdomains: ["0", "1", "2", "3"],
+        attribution: "Imagery &copy; Google"
+      });
+      var terrain = L.tileLayer(GOOGLE_TERRAIN_URL, {
+        maxZoom: 20,
+        subdomains: ["0", "1", "2", "3"],
+        attribution: "Imagery &copy; Google"
+      });
+      var osm = L.tileLayer(OSM_URL, { maxZoom: 19, attribution: OSM_ATTR });
+      return { "Google Satellite": sat, "Google Terrain": terrain, "OpenStreetMap": osm };
+    }
+
+    /* ================= 1. MENU ================= */
+    var burger = document.getElementById("burger");
+    var navLinks = document.getElementById("navLinks");
+    if (burger && navLinks) {
+      burger.addEventListener("click", function () {
+        var open = navLinks.classList.toggle("open");
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      navLinks.addEventListener("click", function (e) {
+        if (e.target.tagName === "A") {
+          navLinks.classList.remove("open");
+          burger.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+
+    /* ================= 2. ACTIVE LINK ================= */
+    var sections = Array.prototype.slice.call(document.querySelectorAll("section[id]"));
+    var navAnchors = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+    function updateActive() {
+      var current = sections[0] ? sections[0].id : null;
+      var y = window.scrollY + 140;
+      sections.forEach(function (s) {
+        if (s.offsetTop <= y) current = s.id;
+      });
+      navAnchors.forEach(function (a) {
+        a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+      });
+    }
+    window.addEventListener("scroll", updateActive, { passive: true });
+    updateActive();
+
+    /* ================= 3. ZONE MAP + KML ================= */
+    var zoneMap = null;
+    var studyAreaLayer = null;
+    var studyAreaPromise = null;
+
+    function loadStudyArea() {
+      if (studyAreaPromise) return studyAreaPromise;
+      if (typeof shp === "undefined") {
+        studyAreaPromise = Promise.reject(new Error("shapefile library not loaded"));
+        return studyAreaPromise;
+      }
+      studyAreaPromise = shp(STUDY_AREA_SHP).then(function (geojson) {
+        return geojson;
+      });
+      return studyAreaPromise;
+    }
+
+    function geojsonToKml(geojson) {
+      function esc(t) {
+        return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+      var kml = '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>' + esc("ankadivory_study_area") + "</name>";
+      function ringToKml(ring) {
+        return ring.map(function (c) { return c[0].toFixed(7) + "," + c[1].toFixed(7) + ",0"; }).join(" ");
+      }
+      var feats = geojson.features || [];
+      feats.forEach(function (f) {
+        var g = f.geometry;
+        if (!g) return;
+        if (g.type === "Polygon") {
+          kml += "<Placemark><Polygon><outerBoundaryIs><LinearRing><coordinates>" + ringToKml(g.coordinates[0]) + "</coordinates></LinearRing></outerBoundaryIs>";
+          if (g.coordinates.length > 1) {
+            kml += "<innerBoundaryIs><LinearRing><coordinates>" + ringToKml(g.coordinates[1]) + "</coordinates></LinearRing></innerBoundaryIs>";
+          }
+          kml += "</Polygon></Placemark>";
+        } else if (g.type === "MultiPolygon") {
+          g.coordinates.forEach(function (poly) {
+            kml += "<Placemark><Polygon><outerBoundaryIs><LinearRing><coordinates>" + ringToKml(poly[0]) + "</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>";
+          });
+        }
+      });
+      kml += "</Document></kml>";
+      return kml;
+    }
+
+    var zoneMapEl = document.getElementById("zoneMap");
+    if (LEAFLET_OK && zoneMapEl) {
+      var zBase = baseMaps();
+      zoneMap = L.map(zoneMapEl, { center: STUDY_AREA_CENTER, zoom: 13, layers: [zBase["OpenStreetMap"]] });
+      L.control.layers(zBase, null, { collapsed: true }).addTo(zoneMap);
+      L.circleMarker(STUDY_AREA_CENTER, { radius: 6, color: "#b08968", fillOpacity: 0.9 }).addTo(zoneMap);
+      L.circleMarker(AMBOHIMANGA_LOCATION, { radius: 7, color: "#c1121f", weight: 2.5, fillColor: "#c1121f", fillOpacity: 0.9 })
+        .bindPopup("<strong>Ankadivory ditched site</strong><br>Commune of Ambohimanga<br>Location: 18.78\u00b0 S / 47.57\u00b0 E")
+        .addTo(zoneMap);
+      loadStudyArea().then(function (geojson) {
+        studyAreaLayer = L.geoJSON(geojson, { style: function () { return STUDY_AREA_STYLE; } });
+        studyAreaLayer.addTo(zoneMap);
+        zoneMap.fitBounds(studyAreaLayer.getBounds().pad(0.15));
+        var status = document.getElementById("zoneStatus");
+        if (status) status.textContent = "";
+        var kmlLink = document.getElementById("kmlDownload");
+        if (kmlLink) {
+          var kml = geojsonToKml(geojson);
+          var blob = new Blob([kml], { type: "application/vnd.google-earth.kml+xml" });
+          kmlLink.href = URL.createObjectURL(blob);
+          kmlLink.classList.remove("is-disabled");
+          kmlLink.setAttribute("aria-disabled", "false");
+        }
+      }).catch(function () {
+        var status = document.getElementById("zoneStatus");
+        if (status) status.textContent = "Study area shapefile could not be loaded.";
+      });
+    }
+
+    /* ================= 4. SITES PANORAMA ================= */
+    var SITE_TYPES = { royal: "#4a7c59", seigneurial: "#b5893b", family: "#446a92" };
+    var SITES = [
+      {
+        name: "Ankadivory",
+        coords: CIRCLE_CENTER,
+        radius: CIRCLE_RADIUS_M,
+        type: "royal",
+        status: "candidate",
+        source: "Pléiades 1A (25/04/2025)",
+        imageId: PLEIADES_REFERENCE.id
+      },
+      {
+        // 18\u00b046' S, 47\u00b034' E
+        // Vérifier que la dalle R1C1 couvre ces coordonnées (voir la carte de référence)
+        name: "Ankadivory 2",
+        coords: [-18.7667, 47.5667],
+        radius: 100,
+        type: "royal",
+        status: "candidate",
+        source: "Field GPS",
+        imageId: PLEIADES_REFERENCE.id
+      },
+      {
+        // 18°46'23.20" S, 47°31'23.72" E: site de plaine (type family)
+        // Nom et rayon à confirmer
+        name: "Plain site (to be named)",
+        coords: [-18.773111, 47.523256],
+        radius: 100,
+        type: "family",
+        status: "candidate",
+        source: "Pléiades 1A (25/04/2025)",
+        imageId: PLEIADES_REFERENCE.id
+      }
+      // Autres sites détectés sur la même image : copier le modèle ci-dessous
+      // { name: "Nom du site", coords: [latitude, longitude], radius: 100,
+      //   type: "family", status: "candidate", source: "Pléiades 1A (25/04/2025)",
+      //   imageId: PLEIADES_REFERENCE.id }
+    ];
+
+    var sitesMap = null;
+    var sitesMapEl = document.getElementById("sitesMap");
+    if (LEAFLET_OK && sitesMapEl) {
+      var sBase = baseMaps();
+      sitesMap = L.map(sitesMapEl, { center: AMBOHIMANGA_LOCATION, zoom: 12, layers: [sBase["OpenStreetMap"]] });
+      L.control.layers(sBase, null, { collapsed: true }).addTo(sitesMap);
+      var siteEntries = [];
+      SITES.forEach(function (s) {
+        var color = SITE_TYPES[s.type] || "#4a7c59";
+        var layer = L.circle(s.coords, {
+          radius: s.radius,
+          color: color,
+          weight: 2.5,
+          fillColor: color,
+          fillOpacity: 0.25,
+          dashArray: s.status === "candidate" ? "6 4" : null
+        });
+        layer.bindPopup(
+          "<strong>" + s.name + "</strong><br>Type: " + s.type +
+          "<br>Status: " + s.status + "<br>Source: " + s.source +
+          (s.imageId ? "<br>Image: " + s.imageId : "")
+        );
+        layer.addTo(sitesMap);
+        siteEntries.push({ name: s.name, layer: layer, latlng: s.coords });
+      });
+      var amboMarker = L.circleMarker(AMBOHIMANGA_LOCATION, { radius: 7, color: "#c1121f", weight: 2.5, fillColor: "#c1121f", fillOpacity: 0.9 })
+        .bindPopup("<strong>Ankadivory ditched site</strong><br>Commune of Ambohimanga<br>Location: 18.78\u00b0 S / 47.57\u00b0 E")
+        .addTo(sitesMap);
+      siteEntries.push({ name: "Ankadivory (Ambohimanga)", layer: amboMarker, latlng: AMBOHIMANGA_LOCATION });
+      var siteSelector = document.getElementById("sitesSel");
+      if (siteSelector) {
+        var opt0 = document.createElement("option");
+        opt0.value = "";
+        opt0.textContent = "\u2014 select a site \u2014";
+        siteSelector.appendChild(opt0);
+        siteEntries.forEach(function (e, i) {
+          var opt = document.createElement("option");
+          opt.value = String(i);
+          opt.textContent = e.name;
+          siteSelector.appendChild(opt);
+        });
+        siteSelector.addEventListener("change", function () {
+          var entry = siteEntries[parseInt(siteSelector.value, 10)];
+          if (!entry) return;
+          sitesMap.flyTo(entry.latlng, 16);
+          entry.layer.openPopup();
+        });
+      }
+      var bar = document.getElementById("sitesBar");
+      if (bar) {
+        Object.keys(SITE_TYPES).forEach(function (t) {
+          var chip = document.createElement("span");
+          chip.className = "chip legend-chip";
+          chip.innerHTML = '<span class="swatch" style="--c:' + SITE_TYPES[t] + '"></span>' + t;
+          bar.appendChild(chip);
+        });
+      }
+      function fitSites() {
+        var bounds = null;
+        sitesMap.eachLayer(function (l) {
+          if (l instanceof L.Circle && l.getBounds) {
+            var b = l.getBounds().pad(0.4);
+            bounds = bounds ? bounds.extend(b) : b;
+          }
+        });
+        if (bounds) sitesMap.fitBounds(bounds);
+      }
+      fitSites();
+      var zoomSites = document.getElementById("zoomSites");
+      if (zoomSites) zoomSites.addEventListener("click", fitSites);
+    }
+
+    /* ================= 5. DETECTION MAP ================= */
+    var detectionMap = null;
+
+    function addToggle(bar, def, layer, map) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "chip layer-toggle";
+      btn.innerHTML = '<span class="swatch" style="--c:' + def.color + '"></span>' + def.label;
+      var on = !!def.visible;
+      function refresh() {
+        btn.classList.toggle("active", on);
+      }
+      btn.addEventListener("click", function () {
+        on = !on;
+        if (on) layer.addTo(map); else map.removeLayer(layer);
+        refresh();
+      });
+      refresh();
+      bar.appendChild(btn);
+      return btn;
+    }
+
+    var detectionMapEl = document.getElementById("detectionMap");
+    if (LEAFLET_OK && detectionMapEl) {
+      var dBase = baseMaps();
+      detectionMap = L.map(detectionMapEl, { layers: [dBase["OpenStreetMap"]] });
+      L.control.layers(dBase, null, { collapsed: true }).addTo(detectionMap);
+      detectionMap.fitBounds(ROI_BOUNDS);
+      L.rectangle(ROI_BOUNDS, { color: "#e07a5f", weight: 1.5, fill: false, dashArray: "4 4" }).addTo(detectionMap);
+      var circleLayer = L.circle(CIRCLE_CENTER, {
+        radius: CIRCLE_RADIUS_M,
+        color: "#e0b45f",
+        weight: 2,
+        fill: false,
+        dashArray: "6 4"
+      }).addTo(detectionMap);
+
+      var IMAGE_LAYERS = [
+        {
+          label: "False colour",
+          color: "#c1121f",
+          url: CC_DIR + "CC-B2B3B4/CC-B2B3B4-LSP-Pleaides_JPG.jpg",
+          bounds: ROI_BOUNDS,
+          visible: true
+        },
+        {
+          label: "Natural colours",
+          color: "#3a7ca5",
+          url: CC_DIR + "CC-B1B2B3/CC-B1B2B3-LSP-Pleaides_JPG.jpg",
+          bounds: ROI_BOUNDS,
+          visible: false,
+          className: "img-brighten"
+        },
+        {
+          label: "K-Means classification",
+          color: "#7a6a9a",
+          url: REPO_RAW + "Processings%20/Modified%20Data%20/Machine_Learning_Models%20of%20Classification%20/Unsupervised%20classification/K-Means/tmp005.jpg",
+          bounds: ROI_BOUNDS,
+          visible: false
+        }
+      ];
+
+      var bar = document.getElementById("detectionBar");
+      var status = document.getElementById("detectionStatus");
+
+      IMAGE_LAYERS.forEach(function (def) {
+        var attempts = 0;
+        var layer = L.imageOverlay(def.url, def.bounds, def.className ? { className: def.className } : {});
+        layer.on("error", function () {
+          attempts++;
+          if (attempts <= 3) {
+            if (status) status.textContent = 'Loading failed for "' + def.label + '" \u2014 retry ' + attempts + "/3\u2026";
+            setTimeout(function () {
+              var img = layer.getElement();
+              if (img) img.src = def.url + (def.url.indexOf("?") === -1 ? "?" : "&") + "retry=" + attempts;
+            }, 1500 * attempts);
+            return;
+          }
+          detectionMap.removeLayer(layer);
+          var btn = layer._toggleBtn;
+          if (btn) {
+            btn.disabled = true;
+            btn.classList.remove("active");
+          }
+          if (status) status.textContent = "Image not found after 3 attempts: " + def.label + " (" + def.url + ")";
+        });
+        if (def.visible) layer.addTo(detectionMap);
+        if (bar) {
+          var btn = addToggle(bar, def, layer, detectionMap);
+          layer._toggleBtn = btn;
+        }
+      });
+
+      var opacityInput = document.getElementById("detectionOpacity");
+      if (opacityInput) {
+        opacityInput.addEventListener("input", function () {
+          var v = opacityInput.value / 100;
+          detectionMap.eachLayer(function (l) {
+            if (l instanceof L.ImageOverlay) {
+              var img = l.getElement();
+              if (img) img.style.opacity = v;
+            }
+          });
+        });
+      }
+
+      var zoomRoi = document.getElementById("zoomRoi");
+      if (zoomRoi) zoomRoi.addEventListener("click", function () {
+        detectionMap.fitBounds(ROI_BOUNDS);
+      });
+      var zoomArea = document.getElementById("zoomArea");
+      if (zoomArea) zoomArea.addEventListener("click", function () {
+        detectionMap.fitBounds(circleLayer.getBounds().pad(0.6));
+      });
+    }
+
+    /* ================= 6. K-MEANS GEOTIFF ================= */
+    var kmeansMap = null;
+    var kmeansMapEl = document.getElementById("kmeansMap");
+    if (LEAFLET_OK && kmeansMapEl && typeof GeoTIFF !== "undefined" && typeof proj4 !== "undefined") {
+      var kBase = baseMaps();
+      kmeansMap = L.map(kmeansMapEl, { layers: [kBase["OpenStreetMap"]] });
+      L.control.layers(kBase, null, { collapsed: true }).addTo(kmeansMap);
+
+      (async function () {
+        try {
+          var resp = await fetch(KMEANS_TIFF_URL);
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          var buf = await resp.arrayBuffer();
+          var tiff = await GeoTIFF.fromArrayBuffer(buf);
+          var image = await tiff.getImage();
+          var width = image.getWidth();
+          var height = image.getHeight();
+          var tie = image.getTiePoint();
+          var scale = image.getResolution();
+          var fileDir = image.getFileDirectory();
+          var west = tie[3];
+          var north = tie[4];
+          var east = west + scale[0] * width;
+          var south = north - Math.abs(scale[1]) * height;
+
+          var p = proj4(KMEANS_CRS, "EPSG:4326");
+          var nw = p.forward([west, north]);
+          var se = p.forward([east, south]);
+          var bounds = [[se[1], nw[0]], [nw[1], se[0]]];
+
+          var data = await image.readRasters({ samples: [0] });
+          var vals = data[0];
+          var colorMap = fileDir.ColorMap;
+          var counts = {};
+          var canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          var ctx = canvas.getContext("2d");
+          var imgData = ctx.createImageData(width, height);
+          for (var i = 0; i < vals.length; i++) {
+            var v = vals[i];
+            counts[v] = (counts[v] || 0) + 1;
+            var r = 0, g = 0, b = 0, a = 255;
+            if (colorMap) {
+              var idx = (v + 1) * 4;
+              r = colorMap[idx] || 0;
+              g = colorMap[idx + 1] || 0;
+              b = colorMap[idx + 2] || 0;
+              a = colorMap[idx + 3] !== undefined ? colorMap[idx + 3] : 255;
+            } else {
+              var shade = (v * 20) % 256;
+              r = shade; g = 255 - shade; b = shade;
+            }
+            var o = i * 4;
+            imgData.data[o] = r;
+            imgData.data[o + 1] = g;
+            imgData.data[o + 2] = b;
+            imgData.data[o + 3] = a;
+          }
+          ctx.putImageData(imgData, 0, 0);
+          var url = canvas.toDataURL();
+          L.imageOverlay(url, bounds, { opacity: 0.8 }).addTo(kmeansMap);
+          kmeansMap.fitBounds(bounds);
+          kmeansMap._kmeansBounds = bounds;
+
+          var legend = document.getElementById("kmeansLegend");
+          var status = document.getElementById("kmeansStatus");
+          if (legend) {
+            var total = vals.length;
+            var keys = Object.keys(counts).map(Number).sort(function (a, b) { return counts[b] - counts[a]; });
+            keys.forEach(function (k) {
+              var pct = (100 * counts[k] / total).toFixed(1);
+              var item = document.createElement("div");
+              item.className = "legend-item";
+              var cIdx = (k + 1) * 4;
+              var col = colorMap
+                ? "rgb(" + (colorMap[cIdx] || 0) + "," + (colorMap[cIdx + 1] || 0) + "," + (colorMap[cIdx + 2] || 0) + ")"
+                : "#888";
+              var name = kmeansClassLabel(colorMap, k);
+              item.innerHTML = '<span class="legend-swatch" style="background:' + col + '"></span>' + name + " \u2014 " + pct + "%";
+              legend.appendChild(item);
+            });
+          }
+          if (status) status.textContent = "";
+        } catch (e) {
+          var st = document.getElementById("kmeansStatus");
+          if (st) st.textContent = "K-Means GeoTIFF could not be loaded (" + e.message + ").";
+        }
+      })();
+
+      var zoomKmeans = document.getElementById("zoomKmeans");
+      if (zoomKmeans) zoomKmeans.addEventListener("click", function () {
+        if (kmeansMap._kmeansBounds) kmeansMap.fitBounds(kmeansMap._kmeansBounds);
+      });
+    }
+
+    /* ================= 6b. FOREST EVOLUTION (K-MEANS, SITE / DATE SELECTORS) ================= */
+    var forestMap = null;
+    var FOREST_TIFF_2025_URL = REPO_RAW + "Processings%20/Modified%20Data%20/Machine_Learning_Models%20of%20Classification%20/Unsupervised%20classification/K-Means/2025/Ankadivory_Site_1/Pl%C3%A9aides%20%20HIRI%201B/K_MEANS_Ankadivory_1_2026.tif";
+
+    /* Classifications available in the repository, by site and date.
+       Add one entry here when a new site or a new date is classified. */
+    var FOREST_CLASSIFICATIONS = [
+      { site: "Ankadivory Ambohimanga", date: "Reference", url: KMEANS_TIFF_URL },
+      { site: "Ankadivory Ambohimanga", date: "2025", url: FOREST_TIFF_2025_URL }
+    ];
+    var forestCache = {};
+    var forestCurrent = null;
+    var forestLayers = [];
+
+    function parseKmeansTiff(buf) {
+      return GeoTIFF.fromArrayBuffer(buf).then(function (tiff) {
+        return tiff.getImage();
+      }).then(function (image) {
+        var width = image.getWidth();
+        var height = image.getHeight();
+        var tie = image.getTiePoint();
+        var scale = image.getResolution();
+        var fileDir = image.getFileDirectory();
+        var west = tie[3];
+        var north = tie[4];
+        var east = west + scale[0] * width;
+        var south = north - Math.abs(scale[1]) * height;
+        var p = proj4(KMEANS_CRS, "EPSG:4326");
+        var nw = p.forward([west, north]);
+        var se = p.forward([east, south]);
+        return image.readRasters({ samples: [0] }).then(function (data) {
+          return {
+            width: width,
+            height: height,
+            bounds: [[se[1], nw[0]], [nw[1], se[0]]],
+            vals: data[0],
+            colorMap: fileDir.ColorMap,
+            pixelAreaM2: Math.abs(scale[0] * scale[1])
+          };
+        });
+      });
+    }
+
+    function kmeansClassColor(colorMap, k) {
+      if (!colorMap) return "#888";
+      var idx = (k + 1) * 4;
+      return "rgb(" + (colorMap[idx] || 0) + "," + (colorMap[idx + 1] || 0) + "," + (colorMap[idx + 2] || 0) + ")";
+    }
+
+    function kmeansRenderCanvas(r) {
+      var canvas = document.createElement("canvas");
+      canvas.width = r.width;
+      canvas.height = r.height;
+      var ctx = canvas.getContext("2d");
+      var imgData = ctx.createImageData(r.width, r.height);
+      var cm = r.colorMap;
+      for (var i = 0; i < r.vals.length; i++) {
+        var v = r.vals[i];
+        var rr = 0, gg = 0, bb = 0, aa = 255;
+        if (cm) {
+          var idx = (v + 1) * 4;
+          rr = cm[idx] || 0;
+          gg = cm[idx + 1] || 0;
+          bb = cm[idx + 2] || 0;
+          aa = cm[idx + 3] !== undefined ? cm[idx + 3] : 255;
+        } else {
+          var shade = (v * 20) % 256;
+          rr = shade; gg = 255 - shade; bb = shade;
+        }
+        var o = i * 4;
+        imgData.data[o] = rr;
+        imgData.data[o + 1] = gg;
+        imgData.data[o + 2] = bb;
+        imgData.data[o + 3] = aa;
+      }
+      ctx.putImageData(imgData, 0, 0);
+      return canvas.toDataURL();
+    }
+
+    function kmeansCounts(r) {
+      var counts = {};
+      for (var i = 0; i < r.vals.length; i++) {
+        counts[r.vals[i]] = (counts[r.vals[i]] || 0) + 1;
+      }
+      return counts;
+    }
+
+    function forestLoad(entry) {
+      if (forestCache[entry.url]) return Promise.resolve(forestCache[entry.url]);
+      return fetch(entry.url).then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.arrayBuffer();
+      }).then(parseKmeansTiff).then(function (raster) {
+        raster.counts = kmeansCounts(raster);
+        raster.entry = entry;
+        forestCache[entry.url] = raster;
+        return raster;
+      });
+    }
+
+    function forestReferenceOf(site) {
+      for (var i = 0; i < FOREST_CLASSIFICATIONS.length; i++) {
+        if (FOREST_CLASSIFICATIONS[i].site === site && FOREST_CLASSIFICATIONS[i].date === "Reference") {
+          return FOREST_CLASSIFICATIONS[i];
+        }
+      }
+      return null;
+    }
+
+    function forestBuildLegend(elId, raster, title) {
+      var legend = document.getElementById(elId);
+      if (!legend) return;
+      legend.innerHTML = "";
+      var t = document.createElement("div");
+      t.className = "ndvi-legend-title";
+      t.textContent = title;
+      legend.appendChild(t);
+      Object.keys(raster.counts).map(Number).sort(function (x, y) {
+        return raster.counts[y] - raster.counts[x];
+      }).forEach(function (k) {
+        var pct = (100 * raster.counts[k] / raster.vals.length).toFixed(1);
+        var item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = '<span class="legend-swatch" style="background:' + kmeansClassColor(raster.colorMap, k) + '"></span>' +
+          "Class " + (k + 1) + " \u2014 " + pct + "%";
+        legend.appendChild(item);
+      });
+    }
+
+    function forestFillClassSelect(selId, raster) {
+      var sel = document.getElementById(selId);
+      if (!sel) return;
+      var previous = sel.value;
+      sel.innerHTML = "";
+      var opt0 = document.createElement("option");
+      opt0.value = "";
+      opt0.textContent = "\u2014 forest class \u2014";
+      sel.appendChild(opt0);
+      Object.keys(raster.counts).map(Number).sort(function (x, y) {
+        return raster.counts[y] - raster.counts[x];
+      }).forEach(function (k) {
+        var pct = (100 * raster.counts[k] / raster.vals.length).toFixed(1);
+        var opt = document.createElement("option");
+        opt.value = String(k);
+        opt.textContent = "Class " + (k + 1) + " \u2014 " + pct + "%";
+        if (opt.value === previous) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      sel.onchange = forestUpdateResult;
+    }
+
+    function forestUpdateResult() {
+      var out = document.getElementById("forestResult");
+      if (!out) return;
+      var selRef = document.getElementById("forestClassRef");
+      var selCur = document.getElementById("forestClassCur");
+      if (!forestCurrent) {
+        out.textContent = "Loading the classifications\u2026";
+        return;
+      }
+      if (!selRef || !selCur || selRef.value === "" || selCur.value === "") {
+        out.textContent = "Select the forest class in the reference classification and in the displayed classification to compute the evolution.";
+        return;
+      }
+      var site = forestCurrent.entry.site;
+      var refEntry = forestReferenceOf(site);
+      if (!refEntry) {
+        out.textContent = "No reference classification is available yet for this site.";
+        return;
+      }
+      var kRef = parseInt(selRef.value, 10);
+      var kCur = parseInt(selCur.value, 10);
+      var haCur = forestCurrent.counts[kCur] * forestCurrent.pixelAreaM2 / 10000;
+      forestLoad(refEntry).then(function (ref) {
+        if (!(kRef in ref.counts)) {
+          out.innerHTML = "<strong>Forest area \u2014 " + forestCurrent.entry.date + " classification:</strong> " + haCur.toFixed(2) + " ha<br>" +
+            "<em>The selected class does not exist in the reference classification: check the class numbering in the two legends.</em>";
+          return;
+        }
+        var haRef = ref.counts[kRef] * ref.pixelAreaM2 / 10000;
+        var delta = haCur - haRef;
+        var pct = haRef > 0 ? (100 * delta / haRef) : 0;
+        var sign = delta > 0 ? "+" : "";
+        var trend = delta < 0 ? "loss of wooded areas" : delta > 0 ? "gain of wooded areas" : "stable wooded areas";
+        out.innerHTML =
+          "<strong>Forest area \u2014 reference classification:</strong> " + haRef.toFixed(2) + " ha<br>" +
+          "<strong>Forest area \u2014 " + forestCurrent.entry.date + " classification:</strong> " + haCur.toFixed(2) + " ha<br>" +
+          "<strong>Evolution:</strong> " + sign + delta.toFixed(2) + " ha (" + sign + pct.toFixed(1) + "%) \u2014 " + trend;
+      }).catch(function (e) {
+        out.textContent = "The reference classification could not be loaded (" + e.message + ").";
+      });
+    }
+
+    function forestDisplay(entry) {
+      var status = document.getElementById("forestStatus");
+      forestLoad(entry).then(function (raster) {
+        forestCurrent = raster;
+        forestLayers.forEach(function (l) { forestMap.removeLayer(l); });
+        forestLayers = [];
+        var layer = L.imageOverlay(kmeansRenderCanvas(raster), raster.bounds, { opacity: 0.8 });
+        layer.addTo(forestMap);
+        forestLayers.push(layer);
+        forestMap.fitBounds(raster.bounds);
+        forestBuildLegend("forestLegendSel", raster,
+          raster.entry.site + " \u2014 " + (raster.entry.date === "Reference" ? "reference" : raster.entry.date) + " classification \u2014 class shares");
+        forestFillClassSelect("forestClassCur", raster);
+        var refEntry = forestReferenceOf(raster.entry.site);
+        if (refEntry) {
+          forestLoad(refEntry).then(function (ref) {
+            forestBuildLegend("forestLegendRef", ref, "Reference classification \u2014 class shares");
+            forestFillClassSelect("forestClassRef", ref);
+          }).catch(function () {});
+        }
+        forestUpdateResult();
+        if (status) status.textContent = "";
+      }).catch(function (e) {
+        if (status) status.textContent = "Classification could not be loaded (" + e.message + "): " + entry.site + " \u2014 " + entry.date + ".";
+        var out = document.getElementById("forestResult");
+        if (out) out.textContent = "";
+      });
+    }
+
+    function forestInitSelectors() {
+      var siteSel = document.getElementById("forestSiteSel");
+      var dateSel = document.getElementById("forestDateSel");
+      if (!siteSel || !dateSel) return;
+      var sites = [];
+      FOREST_CLASSIFICATIONS.forEach(function (c) {
+        if (sites.indexOf(c.site) === -1) sites.push(c.site);
+      });
+      sites.forEach(function (s) {
+        var opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = "Site: " + s;
+        siteSel.appendChild(opt);
+      });
+      function fillDates() {
+        var site = siteSel.value;
+        dateSel.innerHTML = "";
+        FOREST_CLASSIFICATIONS.forEach(function (c, i) {
+          if (c.site !== site) return;
+          var opt = document.createElement("option");
+          opt.value = String(i);
+          opt.textContent = c.date === "Reference" ? "Reference classification" : c.date + " classification";
+          dateSel.appendChild(opt);
+        });
+        dateSel.selectedIndex = dateSel.options.length - 1;
+        forestDisplay(FOREST_CLASSIFICATIONS[parseInt(dateSel.value, 10)]);
+      }
+      siteSel.addEventListener("change", fillDates);
+      dateSel.addEventListener("change", function () {
+        forestDisplay(FOREST_CLASSIFICATIONS[parseInt(dateSel.value, 10)]);
+      });
+      var zoomBtn = document.getElementById("forestZoomBtn");
+      if (zoomBtn) zoomBtn.addEventListener("click", function () {
+        if (dateSel.value === "") return;
+        forestDisplay(FOREST_CLASSIFICATIONS[parseInt(dateSel.value, 10)]);
+      });
+      fillDates();
+    }
+
+    var forestMapEl = document.getElementById("forestMap");
+    if (LEAFLET_OK && forestMapEl && typeof GeoTIFF !== "undefined" && typeof proj4 !== "undefined") {
+      var fBase = baseMaps();
+      forestMap = L.map(forestMapEl, { layers: [fBase["OpenStreetMap"]] });
+      L.control.layers(fBase, null, { collapsed: true }).addTo(forestMap);
+      forestInitSelectors();
+    }
+
+    /* ================= 7. NDVI ================= */
+    var ndviMap = null;
+    var NDVI_DIR = REPO_RAW + "Processings%20/Modified%20Data%20/Indices%20/NDVI/";
+    var NDVI_DATASETS = [
+      {
+        label: "NDVI 2016 \u2014 Sentinel-2",
+        url: NDVI_DIR + "2016/Sentinel_2/ROI-NDVI-2016_AnkadivoryJPG.JPG",
+        bounds: ROI_BOUNDS,
+        visible: true
+      },
+      {
+        label: "NDVI 2025 \u2014 Pl\u00e9iades",
+        url: NDVI_DIR + "2025/Pleiades/ROI-NDVI-2025_AnkadivoryJPG.JPG",
+        bounds: ROI_BOUNDS,
+        visible: false
+      },
+      {
+        label: "NDVI 2026 \u2014 Sentinel-2",
+        url: NDVI_DIR + "2026/Sentinel_2/ROI-NDVI-2026_AnkadivoryJPG.JPG",
+        bounds: ROI_BOUNDS,
+        visible: false
+      }
+    ];
+
+    var ndviMapEl = document.getElementById("ndviMap");
+    if (LEAFLET_OK && ndviMapEl) {
+      var nBase = baseMaps();
+      ndviMap = L.map(ndviMapEl, { layers: [nBase["OpenStreetMap"]] });
+      L.control.layers(nBase, null, { collapsed: true }).addTo(ndviMap);
+      L.rectangle(ROI_BOUNDS, { color: "#e07a5f", weight: 1.5, fill: false, dashArray: "4 4" }).addTo(ndviMap);
+      ndviMap.fitBounds(ROI_BOUNDS);
+
+      var ndviBar = document.getElementById("ndviBar");
+      var ndviStatus = document.getElementById("ndviStatus");
+      var ndviLayers = [];
+
+      NDVI_DATASETS.forEach(function (def) {
+        var probe = new Image();
+        probe.onload = function () {
+          var layer = L.imageOverlay(def.url, def.bounds, { opacity: 0.85 });
+          if (def.visible) layer.addTo(ndviMap);
+          ndviLayers.push(layer);
+          if (ndviBar) addToggle(ndviBar, def, layer, ndviMap);
+          ndviMap.fitBounds(ROI_BOUNDS);
+        };
+        probe.onerror = function () {
+          if (ndviStatus) {
+            ndviStatus.textContent = 'Image not found in the repository: "' + def.label + '" (' + def.url + ")";
+          }
+        };
+        probe.src = def.url;
+      });
+
+      var zoomNdvi = document.getElementById("zoomNdvi");
+      if (zoomNdvi) zoomNdvi.addEventListener("click", function () {
+        ndviMap.fitBounds(ROI_BOUNDS);
+      });
+    }
+
+    /* ================= 8. COUNTERS ================= */
+    var counters = Array.prototype.slice.call(document.querySelectorAll(".stat .value"));
+    var countersDone = false;
+    function animateCounters() {
+      if (countersDone) return;
+      countersDone = true;
+      counters.forEach(function (el) {
+        var target = parseInt(el.textContent, 10);
+        if (isNaN(target)) return;
+        var current = 0;
+        var step = Math.max(1, Math.ceil(target / 30));
+        var timer = setInterval(function () {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = String(current);
+        }, 40);
+      });
+    }
+
+    /* ================= 9. SCROLL REVEAL ================= */
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll(".card, .stat, .focus-banner, .step"));
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(function (el) {
+        el.classList.add("reveal");
+        io.observe(el);
+      });
+      var statsSection = document.getElementById("donnees");
+      if (statsSection) {
+        var statsIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              animateCounters();
+              statsIo.disconnect();
+            }
+          });
+        }, { threshold: 0.3 });
+        statsIo.observe(statsSection);
+      }
+    }
+
+    /* ================= 10. RESIZE ================= */
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        [zoneMap, sitesMap, detectionMap, kmeansMap, ndviMap, forestMap].forEach(function (m) {
+          if (m && m.invalidateSize) m.invalidateSize();
+        });
+      }, 200);
+    });
+  })();
+  </script>
+</body>
+</html>
       <div class="header-text">
         <span class="header-course">Remote Sensing</span>
         <h1>Detection of <em>ditched sites</em> in Madagascar</h1>
