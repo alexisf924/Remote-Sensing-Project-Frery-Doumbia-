@@ -1627,6 +1627,20 @@
       <img id="vhrMlImg" alt="Classification of the selected ditched site" loading="lazy">
       <p class="vhr-caption" id="vhrMlCap"></p>
     </div>
+    <div class="card def-encart map-encart vhr-mapcard" id="vhr-ml-map-card">
+      <div class="num">MAP</div>
+      <h3>Interactive map — classifications at full resolution</h3>
+      <p>The K-Means, KNN and MLP classifications of the seven sites placed on the satellite image at their own resolution, with the same colours as in TerrSet. Zoom with the mouse wheel down to the pixel, change the <strong>transparency</strong> to compare a class with the image underneath, and <strong>click a pixel</strong> to read its class.</p>
+      <div class="map-actions" style="margin:.8rem 0;">
+        <select id="vhrMlMapSite" class="chip" aria-label="Site"></select>
+        <select id="vhrMlMapTrt" class="chip" aria-label="Classification"></select>
+        <select id="vhrMlMapDate" class="chip" aria-label="Date"></select>
+        <label class="vhr-opac">Transparency <input id="vhrMlMapOpac" type="range" min="0" max="100" value="100"></label>
+        <select id="vhrMlMapBase" class="chip" aria-label="Background"><option value="sat">Satellite image</option><option value="osm">Street map</option></select>
+      </div>
+      <div id="vhrMlMap" class="vhr-map"></div>
+      <div id="vhrMlMapLegend" class="vhr-maplegend"></div>
+    </div>
     <div class="card def-encart">
       <div class="num">✓</div>
       <h3>Accuracy on the control areas</h3>
@@ -2976,8 +2990,8 @@
 </script>
 <script>
 /* ===== Interactive map of the results ===== */
-(function(){
-  const el=document.getElementById("vhrMap"); if(!el||typeof L==="undefined") return;
+function vhrMakeMap(P,KEYS,DEF){
+  const el=document.getElementById(P); if(!el||typeof L==="undefined") return;
   const QH="0000000802100d041a12062417082f1c0a39220c43270e4d2c105831126236146c35166a341868331a66321c64311e6230215f2f235d2e255b2d27592c29572b2b552a2d53292f5128314f27334d26354b253749243947233b45223d43213f411f413f1e433d1d453b1c47391b49371a4b35194d33184f3117512f16532d15552b145729135927125b25115d23105f210f621e0e641c0d661a0c68180b6a160a6c14096e1208701007720e06740c05760a047808037a06027c04017e020080000482020884040c8606108808148a0a188c0c1c8e0e2090102492122894142c9615309817349a19389c1b3c9e1d40a01f44a22148a4234ca62550a82754aa2958ac2b5cae2d60b02f64b23168b4336cb63570b83774ba3978bc3b7cbe3d80c03e83c14087c3428bc5448fc74693c94897cb4a9bcd4c9fcf4ea3d150a7d352abd554afd756b3d958b7db5abbdd5cbfdf5ec3e160c7e362cbe564cfe766d3e968d7eb69dbed6bdfef6de3f16fe7f371ebf573eff775f3f977f7fb79fbfd7bffff7dfffd7bfefa79fef877fdf575fdf373fdf071fcee6ffcec6dfbe96bfbe769fbe468fae266fae064fadd62f9db60f9d85ef8d65cf8d35af8d158f7cf56f7cc54f6ca52f6c750f6c54ef5c24cf5c04af4be48f4bb46f4b944f3b642f3b440f2b23ef2af3df2ad3bf1aa39f1a837f1a535f0a333f0a131ef9e2fef9c2def992bee9729ee9427ed9225ed9023ed8d21ec8b1fec881deb861beb8319eb8117ea7f15ea7c14ea7a12e97710e9750ee8730ce8700ae86e08e76b06e76904e66602e66400e76100e85e00e85b00e95800ea5400eb5100eb4e00ec4b00ed4800ee4500ef4200ef3e00f03b00f13800f23500f23200f32f00f42c00f52900f62600f62200f71f00f81c00f91900fa1600fa1300fb1000fc0c00fd0900fd0600fe0300ff0000fd0003fb0006f90009f6000cf4000ff20012f00015ee0018ec001aea001de80020e60023e30026e10029df002cdd002fdb0032d90035d70038d4003bd2003ed00041ce0044cc0046ca0049c8004cc6004fc40052c10055bf0058bd005bbb005e", QUANT=[]; for(let i=0;i<256;i++) QUANT.push([parseInt(QH.substr(i*6,2),16),parseInt(QH.substr(i*6+2,2),16),parseInt(QH.substr(i*6+4,2),16)]);
   const LAB={ExG:"Vegetation index ExG",ACP1:"PCA — component 1",ACP2:"PCA — component 2",ACP3:"PCA — component 3",MNF1:"MNF — component 1",MNF2:"MNF — component 2",MNF3:"MNF — component 3",
     CLUSTER:"CLUSTER classification (TerrSet)",ISOCLUST:"ISOCLUST classification (TerrSet)",CHGT_ARBRES:"Tree-cover change",KMEANS:"K-Means (10 classes)",KNN:"KNN supervised classification",MLP:"MLP neural network"};
@@ -2985,8 +2999,8 @@
   const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:19,maxZoom:22,attribution:"Imagery &copy; Esri, Maxar, Earthstar Geographics"});
   const osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxNativeZoom:19,maxZoom:22,attribution:"&copy; OpenStreetMap contributors"});
   sat.addTo(map); L.control.scale({imperial:false}).addTo(map);
-  const S=id=>document.getElementById(id), sSite=S("vhrMapSite"), sTrt=S("vhrMapTrt"), sDate=S("vhrMapDate"), op=S("vhrMapOpac"), base=S("vhrMapBase"), leg=S("vhrMapLegend");
-  let M=null, ovl=null, cur=null, cv=null, ctx=null;
+  const S=id=>document.getElementById(id), sSite=S(P+"Site"), sTrt=S(P+"Trt"), sDate=S(P+"Date"), op=S(P+"Opac"), base=S(P+"Base"), leg=S(P+"Legend");
+  let first=true, M=null, ovl=null, cur=null, cv=null, ctx=null;
   base.onchange=()=>{if(base.value==="osm"){map.removeLayer(sat);osm.addTo(map);}else{map.removeLayer(osm);sat.addTo(map);} if(ovl) ovl.bringToFront();};
   op.oninput=()=>{if(ovl) ovl.setOpacity(op.value/100);};
   const fill=(sel,vals,lab)=>{const c=sel.value;sel.innerHTML="";vals.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=lab?lab(v):v;sel.appendChild(o);});if(vals.includes(c))sel.value=c;};
@@ -2998,7 +3012,7 @@
     if(fit) map.fitBounds(m.bounds); legend(m);
     cv=null; ctx=null; const im=new Image(); im.crossOrigin="anonymous"; im.onload=()=>{cv=document.createElement("canvas");cv.width=im.naturalWidth;cv.height=im.naturalHeight;ctx=cv.getContext("2d",{willReadFrequently:true});ctx.drawImage(im,0,0);}; im.src=m.url+"?v=20261222m";};
   const onDate=()=>show(false), onTrt=()=>{fill(sDate,Object.keys(M.sites[sSite.value][sTrt.value]));show(false);},
-        onSite=()=>{fill(sTrt,Object.keys(M.sites[sSite.value]),v=>LAB[v]||v);fill(sDate,Object.keys(M.sites[sSite.value][sTrt.value]));show(true);};
+        onSite=()=>{fill(sTrt,Object.keys(M.sites[sSite.value]).filter(k=>!KEYS||KEYS.includes(k)),v=>LAB[v]||v);if(first&&DEF&&[...sTrt.options].some(o=>o.value===DEF)){sTrt.value=DEF;}first=false;fill(sDate,Object.keys(M.sites[sSite.value][sTrt.value]));show(true);};
   map.on("click",e=>{ if(!cur||!ctx) return; const p=L.CRS.EPSG3857.project(e.latlng), g=cur.merc; const col=Math.floor((p.x-g[0])/g[2]), row=Math.floor((g[1]-p.y)/g[2]);
     if(col<0||row<0||col>=g[3]||row>=g[4]) return; const d=ctx.getImageData(col,row,1,1).data; let txt;
     if(cur.kind==="class"){let best=null,bd=1e9;cur.classes.forEach(c=>{const r=parseInt(c[1].substr(1,2),16),gg=parseInt(c[1].substr(3,2),16),b=parseInt(c[1].substr(5,2),16),dd=(r-d[0])**2+(gg-d[1])**2+(b-d[2])**2;if(dd<bd){bd=dd;best=c;}});
@@ -3011,7 +3025,9 @@
       L.polygon(pts,{color:"#ffeb00",weight:2,fill:false,interactive:false}).addTo(map).bindTooltip(n,{permanent:true,direction:"right",offset:[14,0],className:"vhr-sitelab"});});
     fill(sSite,Object.keys(M.sites)); sSite.onchange=onSite; sTrt.onchange=onTrt; sDate.onchange=onDate; onSite();
     new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){map.invalidateSize();if(cur)map.fitBounds(cur.bounds);o.disconnect();}}).observe(el);});
-})();
+}
+vhrMakeMap("vhrMap");
+vhrMakeMap("vhrMlMap",["KMEANS","KNN","MLP"],"MLP");
 </script>
 </body>
 </html>
