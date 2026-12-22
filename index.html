@@ -2838,23 +2838,25 @@
   </script>
 <style>
 /* ===== Very-high-resolution results ===== */
-.vhr-viewer img{width:100%;max-width:980px;height:auto;border-radius:10px;border:1px solid rgba(0,0,0,.12);background:#fff;display:block;margin:.6rem auto;cursor:zoom-in}
+.vhr-stage{position:relative;overflow:hidden;background:#fff;cursor:grab;user-select:none}
+.vhr-stage.grab{cursor:grabbing}
+.vhr-stage.box{cursor:crosshair}
+.vhr-stage img,.vhr-viewer .vhr-stage img{position:absolute;left:0;top:0;width:auto;height:auto;max-width:none;margin:0;border:0;border-radius:0;transform-origin:0 0;display:block;cursor:inherit}
+.vhr-inline{width:100%;max-width:980px;margin:.6rem auto;border-radius:10px;border:1px solid rgba(0,0,0,.12);aspect-ratio:1/1.04;touch-action:pan-y}
+.vhr-inline.zoomed{touch-action:none}
+.vhr-zrect{position:absolute;display:none;border:2px dashed #e0b400;background:rgba(255,235,0,.15);pointer-events:none;z-index:2}
+.vhr-ztools{display:inline-flex;align-items:center;gap:.3rem;margin-left:auto;flex-wrap:wrap}
+.vhr-ztools button{background:#fff;color:#1d2b22;border:1px solid rgba(0,0,0,.18);border-radius:8px;padding:.3rem .6rem;cursor:pointer;font:inherit;min-width:2.1rem;line-height:1.2}
+.vhr-ztools button:hover{background:#eef5ec}
+.vhr-ztools button.on{background:#7cc36b;border-color:#5aa64a;font-weight:700}
+.vhr-zpct{min-width:3.4rem;text-align:center;font-size:.85rem;font-variant-numeric:tabular-nums;opacity:.8}
 .vhr-hint{font-size:.8rem;opacity:.7;text-align:center;margin:0 0 .4rem}
 .vhr-lightbox{position:fixed;inset:0;background:rgba(12,18,14,.95);z-index:10000;display:none;flex-direction:column}
 .vhr-lightbox.on{display:flex}
 .vhr-lb-bar{display:flex;align-items:center;gap:.6rem;padding:.5rem .8rem;color:#fff;font-size:.88rem;flex-wrap:wrap}
 .vhr-lb-cap{flex:1;min-width:12rem}
-.vhr-lb-tools{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
-.vhr-lb-tools button{background:#fff;color:#1d2b22;border:0;border-radius:6px;padding:.32rem .65rem;cursor:pointer;font:inherit;min-width:2.1rem}
-.vhr-lb-tools button.on{background:#7cc36b;color:#0f1f14;font-weight:700}
-.vhr-lb-pct{color:#fff;min-width:3.6rem;text-align:center;font-variant-numeric:tabular-nums}
-.vhr-lb-stage{flex:1;position:relative;overflow:hidden;cursor:grab;touch-action:none;user-select:none}
-.vhr-lb-stage.grab{cursor:grabbing}
-.vhr-lb-stage.box{cursor:crosshair}
-.vhr-lb-stage img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;background:#fff;image-rendering:auto}
-.vhr-lb-rect{position:absolute;display:none;border:2px dashed #ffeb00;background:rgba(255,235,0,.12);pointer-events:none}
-.vhr-lb-help{color:rgba(255,255,255,.75);font-size:.78rem;text-align:center;padding:.3rem .5rem .5rem}
-.vhr-zoom-btn{background:#2f5d3f;color:#fff;border:0;border-radius:6px;padding:.3rem .7rem;cursor:pointer;font:inherit;margin-right:.4rem}
+.vhr-lb-bar .vhr-zpct{color:#fff;opacity:1}
+.vhr-lb-stage{flex:1;touch-action:none}
 .vhr-caption{font-size:.9rem;opacity:.85;text-align:center;margin:.2rem 0 .4rem}
 .vhr-table-wrap{overflow-x:auto;margin:.8rem 0}
 .vhr-table{border-collapse:collapse;width:100%;font-size:.88rem}
@@ -2881,66 +2883,73 @@
   }
   setup("RS",["vhrRsSite","vhrRsTrt","vhrRsDate","vhrRsImg","vhrRsCap"]);
   setup("ML",["vhrMlSite","vhrMlTrt","vhrMlDate","vhrMlImg","vhrMlCap"]);
-  /* visionneuse de zoom : molette, deplacement, cadre de zoom, pincement */
-  const ov=document.createElement("div"); ov.className="vhr-lightbox";
-  ov.innerHTML='<div class="vhr-lb-bar"><span class="vhr-lb-cap"></span>'
-   +'<div class="vhr-lb-tools">'
-   +'<button type="button" data-m="pan" class="on" title="Move the image (drag)">&#9995; Pan</button>'
-   +'<button type="button" data-m="box" title="Draw a rectangle to zoom into it">&#11034; Zoom box</button>'
-   +'<button type="button" data-a="in" title="Zoom in (+)">+</button>'
-   +'<button type="button" data-a="out" title="Zoom out (&minus;)">&minus;</button>'
-   +'<button type="button" data-a="fit" title="Whole image (0)">Fit</button>'
-   +'<button type="button" data-a="one" title="Full resolution (1)">1:1</button>'
-   +'<span class="vhr-lb-pct">100 %</span>'
-   +'<button type="button" data-a="close" title="Close (Esc)" aria-label="Close">&#10005;</button></div></div>'
-   +'<div class="vhr-lb-stage"><img alt="" draggable="false"><div class="vhr-lb-rect"></div></div>'
-   +'<div class="vhr-lb-help">Mouse wheel: zoom &middot; drag: move &middot; Zoom box: draw a rectangle &middot; double-click: zoom in &middot; two fingers: pinch to zoom</div>';
+  /* zoom des images : molette, boutons + / -, deplacement, cadre de zoom, plein ecran */
+  function Zoomer(stg,img,pct){
+    const rect=document.createElement("div");rect.className="vhr-zrect";stg.appendChild(rect);
+    let s=1,tx=0,ty=0,fitS=1,mode="pan",atFit=true;
+    const W_=()=>img.naturalWidth||1,H_=()=>img.naturalHeight||1;
+    const apply=()=>{img.style.transform="translate("+tx+"px,"+ty+"px) scale("+s+")";if(pct)pct.textContent=Math.round(s/fitS*100)+" %";stg.classList.toggle("zoomed",s>fitS*1.01);};
+    const clampS=v=>Math.min(Math.max(v,fitS),Math.max(fitS*1.01,8));
+    const fit=()=>{const cw=stg.clientWidth,ch=stg.clientHeight;if(!cw||!ch)return;fitS=Math.min(cw/W_(),ch/H_());s=fitS;tx=(cw-W_()*s)/2;ty=(ch-H_()*s)/2;atFit=true;apply();};
+    const keep=()=>{const cw=stg.clientWidth,ch=stg.clientHeight;tx=Math.min(Math.max(tx,cw-W_()*s),0);ty=Math.min(Math.max(ty,ch-H_()*s),0);if(W_()*s<cw)tx=(cw-W_()*s)/2;if(H_()*s<ch)ty=(ch-H_()*s)/2;};
+    const zoomAt=(f,cx,cy)=>{const ns=clampS(s*f);tx=cx-(cx-tx)*(ns/s);ty=cy-(cy-ty)*(ns/s);s=ns;atFit=s<=fitS*1.001;keep();apply();};
+    const ctr=()=>[stg.clientWidth/2,stg.clientHeight/2];
+    const pos=e=>{const r=stg.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
+    const setMode=m=>{mode=m;stg.classList.toggle("box",m==="box");};
+    stg.addEventListener("wheel",e=>{e.preventDefault();const [x,y]=pos(e);zoomAt(Math.exp(-e.deltaY*0.0015),x,y);},{passive:false});
+    stg.addEventListener("dblclick",e=>{const [x,y]=pos(e);zoomAt(2,x,y);});
+    const pts=new Map();let drag=null,pinch=null;
+    stg.addEventListener("pointerdown",e=>{if(e.button&&e.button!==0)return;e.preventDefault();try{stg.setPointerCapture(e.pointerId);}catch(_){}pts.set(e.pointerId,pos(e));
+      if(pts.size===2){const [p1,p2]=[...pts.values()];pinch={d:Math.hypot(p1[0]-p2[0],p1[1]-p2[1])};drag=null;rect.style.display="none";return;}
+      const [x,y]=pos(e);drag={x0:x,y0:y,tx0:tx,ty0:ty,box:mode==="box"&&e.pointerType!=="touch"};
+      if(drag.box){Object.assign(rect.style,{display:"block",left:x+"px",top:y+"px",width:"0px",height:"0px"});}else stg.classList.add("grab");});
+    stg.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,pos(e));
+      if(pinch&&pts.size===2){const [p1,p2]=[...pts.values()],d=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]);zoomAt(d/pinch.d,(p1[0]+p2[0])/2,(p1[1]+p2[1])/2);pinch.d=d;return;}
+      if(!drag)return;const [x,y]=pos(e);
+      if(drag.box){Object.assign(rect.style,{left:Math.min(x,drag.x0)+"px",top:Math.min(y,drag.y0)+"px",width:Math.abs(x-drag.x0)+"px",height:Math.abs(y-drag.y0)+"px"});}
+      else{tx=drag.tx0+(x-drag.x0);ty=drag.ty0+(y-drag.y0);keep();apply();}});
+    const end=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!drag)return;stg.classList.remove("grab");
+      if(drag.box){rect.style.display="none";const [x,y]=pos(e),rw=Math.abs(x-drag.x0),rh=Math.abs(y-drag.y0);
+        if(rw>8&&rh>8){const cw=stg.clientWidth,ch=stg.clientHeight,ux=(Math.min(x,drag.x0)+rw/2-tx)/s,uy=(Math.min(y,drag.y0)+rh/2-ty)/s;s=clampS(s*Math.min(cw/rw,ch/rh));tx=cw/2-ux*s;ty=ch/2-uy*s;atFit=false;keep();apply();}}
+      drag=null;};
+    stg.addEventListener("pointerup",end);stg.addEventListener("pointercancel",end);
+    img.addEventListener("load",fit);
+    if(window.ResizeObserver)new ResizeObserver(()=>{if(atFit)fit();else{keep();apply();}}).observe(stg);
+    return {fit,setMode,zoomIn:()=>{const [x,y]=ctr();zoomAt(1.5,x,y);},zoomOut:()=>{const [x,y]=ctr();zoomAt(1/1.5,x,y);},
+      one:()=>{const [x,y]=ctr();zoomAt(1/s,x,y);},get mode(){return mode;}};
+  }
+  const tools=(full)=>'<button type="button" data-a="out" title="Zoom out">&minus;</button><button type="button" data-a="in" title="Zoom in">+</button>'
+    +'<span class="vhr-zpct">100 %</span><button type="button" data-a="box" title="Draw a rectangle to zoom into it">&#11034; Box</button>'
+    +'<button type="button" data-a="fit" title="Whole image">Fit</button>'
+    +(full?'<button type="button" data-a="one" title="Full resolution">1:1</button><button type="button" data-a="close" title="Close (Esc)" aria-label="Close">&#10005;</button>'
+          :'<button type="button" data-a="full" title="Full screen">&#9974;</button>');
+  const wire=(bar,z,extra)=>bar.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+    if(a==="in")z.zoomIn();else if(a==="out")z.zoomOut();else if(a==="fit")z.fit();else if(a==="one")z.one();
+    else if(a==="box"){const m=z.mode==="box"?"pan":"box";z.setMode(m);b.classList.toggle("on",m==="box");}
+    else extra&&extra(a);});
+  /* plein ecran */
+  const ov=document.createElement("div");ov.className="vhr-lightbox";
+  ov.innerHTML='<div class="vhr-lb-bar"><span class="vhr-lb-cap"></span><div class="vhr-ztools">'+tools(true)+'</div></div><div class="vhr-stage vhr-lb-stage"><img alt="" draggable="false"></div>';
   document.body.appendChild(ov);
-  const stg=ov.querySelector(".vhr-lb-stage"),lim=stg.querySelector("img"),rect=stg.querySelector(".vhr-lb-rect"),pct=ov.querySelector(".vhr-lb-pct");
-  let s=1,tx=0,ty=0,fitS=1,mode="pan";
-  const W_=()=>lim.naturalWidth||1,H_=()=>lim.naturalHeight||1;
-  const apply=()=>{lim.style.transform="translate("+tx+"px,"+ty+"px) scale("+s+")";pct.textContent=Math.round(s*100)+" %";};
-  const clampS=v=>Math.min(Math.max(v,fitS*0.5),8);
-  const fit=()=>{const cw=stg.clientWidth,ch=stg.clientHeight;fitS=Math.min(cw/W_(),ch/H_());s=fitS;tx=(cw-W_()*s)/2;ty=(ch-H_()*s)/2;apply();};
-  const zoomAt=(f,cx,cy)=>{const ns=clampS(s*f);tx=cx-(cx-tx)*(ns/s);ty=cy-(cy-ty)*(ns/s);s=ns;apply();};
-  const centre=()=>[stg.clientWidth/2,stg.clientHeight/2];
-  const pos=e=>{const r=stg.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top];};
-  const setMode=m=>{mode=m;stg.classList.toggle("box",m==="box");ov.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===m));};
+  const lst=ov.querySelector(".vhr-lb-stage"),lim=lst.querySelector("img"),lz=Zoomer(lst,lim,ov.querySelector(".vhr-zpct"));
   const close=()=>{ov.classList.remove("on");document.body.style.overflow="";};
-  ov.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
-  ov.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const a=b.dataset.a,[cx,cy]=centre();
-    if(a==="in")zoomAt(1.5,cx,cy);else if(a==="out")zoomAt(1/1.5,cx,cy);else if(a==="fit")fit();
-    else if(a==="one"){const ux=(cx-tx)/s,uy=(cy-ty)/s;s=1;tx=cx-ux;ty=cy-uy;apply();}else if(a==="close")close();});
-  stg.addEventListener("wheel",e=>{e.preventDefault();const [x,y]=pos(e);zoomAt(Math.exp(-e.deltaY*0.0015),x,y);},{passive:false});
-  stg.addEventListener("dblclick",e=>{const [x,y]=pos(e);zoomAt(2,x,y);});
-  const pts=new Map();let drag=null,pinch=null;
-  stg.addEventListener("pointerdown",e=>{e.preventDefault();try{stg.setPointerCapture(e.pointerId);}catch(_){}pts.set(e.pointerId,pos(e));
-    if(pts.size===2){const [p1,p2]=[...pts.values()];pinch={d:Math.hypot(p1[0]-p2[0],p1[1]-p2[1])};drag=null;rect.style.display="none";return;}
-    const [x,y]=pos(e);drag={x0:x,y0:y,tx0:tx,ty0:ty,box:mode==="box"&&e.pointerType!=="touch"};
-    if(drag.box){rect.style.display="block";rect.style.left=x+"px";rect.style.top=y+"px";rect.style.width="0px";rect.style.height="0px";}else stg.classList.add("grab");});
-  stg.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,pos(e));
-    if(pinch&&pts.size===2){const [p1,p2]=[...pts.values()],d=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]);zoomAt(d/pinch.d,(p1[0]+p2[0])/2,(p1[1]+p2[1])/2);pinch.d=d;return;}
-    if(!drag)return;const [x,y]=pos(e);
-    if(drag.box){rect.style.left=Math.min(x,drag.x0)+"px";rect.style.top=Math.min(y,drag.y0)+"px";rect.style.width=Math.abs(x-drag.x0)+"px";rect.style.height=Math.abs(y-drag.y0)+"px";}
-    else{tx=drag.tx0+(x-drag.x0);ty=drag.ty0+(y-drag.y0);apply();}});
-  const end=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!drag)return;stg.classList.remove("grab");
-    if(drag.box){rect.style.display="none";const [x,y]=pos(e),rw=Math.abs(x-drag.x0),rh=Math.abs(y-drag.y0);
-      if(rw>8&&rh>8){const cw=stg.clientWidth,ch=stg.clientHeight,ux=(Math.min(x,drag.x0)+rw/2-tx)/s,uy=(Math.min(y,drag.y0)+rh/2-ty)/s,ns=clampS(s*Math.min(cw/rw,ch/rh));s=ns;tx=cw/2-ux*s;ty=ch/2-uy*s;apply();}}
-    drag=null;};
-  stg.addEventListener("pointerup",end);stg.addEventListener("pointercancel",end);
-  document.addEventListener("keydown",e=>{if(!ov.classList.contains("on"))return;const [cx,cy]=centre();
-    if(e.key==="Escape")close();else if(e.key==="+"||e.key==="=")zoomAt(1.5,cx,cy);else if(e.key==="-")zoomAt(1/1.5,cx,cy);else if(e.key==="0")fit();});
-  window.addEventListener("resize",()=>{if(ov.classList.contains("on"))fit();});
-  lim.addEventListener("load",()=>{if(ov.classList.contains("on"))fit();});
-  const openLb=(el,cap)=>{ov.querySelector(".vhr-lb-cap").textContent=cap?cap.textContent:"";setMode("pan");ov.classList.add("on");document.body.style.overflow="hidden";
-    if(lim.src!==el.src)lim.src=el.src;else fit();};
-  ["vhrRsImg","vhrMlImg"].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.title="Click to open the zoom viewer";
+  wire(ov.querySelector(".vhr-ztools"),lz,a=>{if(a==="close")close();});
+  document.addEventListener("keydown",e=>{if(!ov.classList.contains("on"))return;if(e.key==="Escape")close();else if(e.key==="+"||e.key==="=")lz.zoomIn();else if(e.key==="-")lz.zoomOut();else if(e.key==="0")lz.fit();});
+  /* zoom directement dans la page */
+  ["vhrRsImg","vhrMlImg"].forEach(id=>{const el=document.getElementById(id);if(!el)return;
+    el.removeAttribute("loading");el.draggable=false;el.title="";
+    const stg=document.createElement("div");stg.className="vhr-stage vhr-inline";el.parentNode.insertBefore(stg,el);stg.appendChild(el);
+    const setAR=()=>{if(el.naturalWidth)stg.style.aspectRatio=el.naturalWidth+" / "+el.naturalHeight;};
+    el.addEventListener("load",setAR,true);setAR();
+    const sel=document.getElementById(id.replace("Img","Date"));
+    const bar=document.createElement("span");bar.className="vhr-ztools";bar.innerHTML=tools(false);
+    (sel?sel.parentNode:stg.parentNode).appendChild(bar);
+    const z=Zoomer(stg,el,bar.querySelector(".vhr-zpct"));
     const cap=document.getElementById(id.replace("Img","Cap"));
-    const h=document.createElement("p");h.className="vhr-hint";
-    h.innerHTML='<button type="button" class="vhr-zoom-btn">&#128269; Open the zoom viewer</button> Mouse wheel to zoom, drag to move, or draw a zoom box.';
-    (cap||el).insertAdjacentElement("afterend",h);
-    h.querySelector("button").onclick=()=>openLb(el,cap);
-    el.addEventListener("click",()=>openLb(el,cap));});
+    wire(bar,z,a=>{if(a==="full"){ov.querySelector(".vhr-lb-cap").textContent=cap?cap.textContent:"";ov.classList.add("on");document.body.style.overflow="hidden";if(lim.src!==el.src)lim.src=el.src;else lz.fit();}});
+    const h=document.createElement("p");h.className="vhr-hint";h.textContent="Zoom with + / − or the mouse wheel, drag to move, \u2B1A Box to draw a zoom rectangle, \u26F6 for full screen.";
+    (cap||stg).insertAdjacentElement("afterend",h);
+    if(el.complete&&el.naturalWidth){setAR();z.fit();}});
 })();
 </script>
 </body>
