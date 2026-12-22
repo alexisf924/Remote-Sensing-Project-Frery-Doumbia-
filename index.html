@@ -1452,7 +1452,7 @@
       <div class="card def-encart"><div class="num">1</div><h3>Vegetation index</h3><p>The sub-metric archives only have red, green and blue bands (no near infrared), so the NDVI cannot be computed at 0.3 m: the Excess Green index (ExG = 2G − R − B) is used as its RGB equivalent to map the green vegetation.</p></div>
       <div class="card def-encart"><div class="num">2</div><h3>PCA and MNF — components 1 to 3</h3><p>This applies the data-reconstruction step described in the <a href="#methodologie">Methodology</a> (choice 2) to the seven sites: Principal Component Analysis (PCA) and Minimum Noise Fraction (MNF) of the R, G, B bands, components 1, 2 and 3. Component 1 carries most of the information and best separates the tree crowns from the other land covers (on sites 2 to 7: best on 16 of the 18 images for the PCA, 14 of 18 for the MNF); components 2 and 3 hold less information but can bring out other contrasts. Each component is displayed as in TerrSet: linear stretch between the display minimum and maximum of the file, with the TerrSet quantitative palette (dark, green, yellow, red, magenta).</p></div>
       <div class="card def-encart"><div class="num">3</div><h3>Tree-cover change</h3><p>A tree-crown mask (greenness, darkness and texture thresholds) is compared between the three dates on a common 1 m grid to map the tree losses and gains around each site.</p></div>
-      <div class="card def-encart"><div class="num">4</div><h3>TerrSet classifications</h3><p>Unsupervised CLUSTER and ISOCLUST classifications run with the original TerrSet modules on each site and date.</p></div>
+      <div class="card def-encart"><div class="num">4</div><h3>TerrSet classifications</h3><p>Unsupervised CLUSTER and ISOCLUST classifications run with the original TerrSet modules on each site and date. Each class is named after the land cover that dominates its pixels in the MLP classification of the same image; when no land cover reaches half of the pixels, the class takes the names of its two main land covers (A + B).</p></div>
     </div>
     <div class="card def-encart map-encart vhr-mapcard" id="vhr-map-card">
       <div class="num">MAP</div>
@@ -1598,7 +1598,7 @@
     <h3 class="subsection-title" id="vhr-machine-learning">Machine learning on the very-high-resolution images — K-Means, KNN and MLP</h3>
     <p class="subsection-intro">Land-cover classifications of the seven ditched sites (Site 1 being the Ankadivory site) on the three dates (21 images), complementing the K-Means classification of the zone and the KNN approach of the Data Fusion part. Training and control areas were drawn by photo-interpretation for each image; the control areas are never used for training. The classified maps were then loaded into TerrSet with their legend. The classified dates 2016 and 2026 are the inputs of the Markov chains and CA-Markov modelling described above.</p>
     <div class="grid">
-      <div class="card def-encart"><div class="num">1</div><h3>K-Means</h3><p>Unsupervised classification in 10 classes on the red, green and blue bands, classes numbered by frequency.</p></div>
+      <div class="card def-encart"><div class="num">1</div><h3>K-Means</h3><p>Unsupervised classification in 10 classes on the red, green and blue bands, classes numbered by frequency. Its classes are named in the same way as the TerrSet CLUSTER and ISOCLUST classes, from the dominant land cover of the MLP classification.</p></div>
       <div class="card def-encart"><div class="num">2</div><h3>KNN</h3><p>k-nearest neighbours (k = 15) on 8 variables: R, G, B, ExG, smoothed ExG, smoothed brightness and local texture at about 2 m and 5 m.</p></div>
       <div class="card def-encart"><div class="num">3</div><h3>MLP</h3><p>Multi-layer perceptron neural network (two hidden layers of 64 and 32 neurons) on the same variables and training areas.</p></div>
       <div class="card def-encart"><div class="num">4</div><h3>Choice of variables</h3><p>On site 2 (2026), a KNN using only the red, green and blue bands reaches 55 % accuracy; adding greenness and texture variables raises it to 69 % (KNN) and 74 % (MLP).</p></div>
@@ -2896,7 +2896,7 @@ function vhrMakeMap(P,KEYS,DEF){
   base.onchange=()=>{if(base.value==="osm"){map.removeLayer(sat);osm.addTo(map);}else{map.removeLayer(osm);sat.addTo(map);} if(ovl) ovl.bringToFront();};
   op.oninput=()=>{if(ovl) ovl.setOpacity(op.value/100);};
   const fill=(sel,vals,lab)=>{const c=sel.value;sel.innerHTML="";vals.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=lab?lab(v):v;sel.appendChild(o);});if(vals.includes(c))sel.value=c;};
-  const legend=m=>{ if(m.kind==="class"){leg.innerHTML=m.classes.map(c=>'<span><i style="background:'+c[1]+'"></i>'+c[2]+'</span>').join("");}
+  const legend=m=>{ if(m.kind==="class"){leg.innerHTML=m.classes.map(c=>'<span><i style="background:'+c[1]+'"></i>'+(m.numbered?c[0]+' · ':'')+c[2]+'</span>').join("");}
     else{const st=[0,32,64,96,128,160,192,224,255].map(i=>"rgb("+QUANT[i].join(",")+")").join(",");
       leg.innerHTML='<span>'+m.vmin.toFixed(2)+'</span><span class="vhr-grad" style="background:linear-gradient(90deg,'+st+')"></span><span>'+m.vmax.toFixed(2)+'</span><span style="opacity:.7">(linear stretch between the display minimum and maximum, TerrSet palette)</span>';}};
   const show=(fit)=>{const m=M.sites[sSite.value][sTrt.value][sDate.value]; cur=m; if(ovl) map.removeLayer(ovl);
@@ -2912,7 +2912,7 @@ function vhrMakeMap(P,KEYS,DEF){
     else{let bi=0,bd=1e9;for(let i=0;i<256;i++){const q=QUANT[i],dd=(q[0]-d[0])**2+(q[1]-d[1])**2+(q[2]-d[2])**2;if(dd<bd){bd=dd;bi=i;}}
       const v=cur.vmin+bi/255*(cur.vmax-cur.vmin); txt="<b>"+(LAB[sTrt.value]||sTrt.value)+"</b> ≈ "+v.toFixed(3)+(bi===0||bi===255?" (at the end of the display range)":"");}
     L.popup().setLatLng(e.latlng).setContent(sSite.value+" · "+sDate.value+"<br>"+txt).openOn(map);});
-  fetch("VHR_results/map/overlays.json?v=20261223a").then(r=>r.json()).then(j=>{M=j;
+  fetch("VHR_results/map/overlays.json?v=20261223b").then(r=>r.json()).then(j=>{M=j;
     Object.entries(M.outlines).forEach(([n,pts])=>{L.polygon(pts,{color:"#000",weight:4,fill:false,interactive:false}).addTo(map);
       L.polygon(pts,{color:"#ffeb00",weight:2,fill:false,interactive:false}).addTo(map).bindTooltip(n,{permanent:true,direction:"right",offset:[14,0],className:"vhr-sitelab"});});
     fill(sSite,Object.keys(M.sites)); sSite.onchange=onSite; sTrt.onchange=onTrt; sDate.onchange=onDate; onSite();
