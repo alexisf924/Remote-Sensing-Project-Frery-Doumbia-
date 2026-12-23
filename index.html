@@ -772,7 +772,7 @@
     <p class="subsection-intro">
       The study area is the fokontany of <strong>Ankadivory</strong>, in the
       Central Highlands of Madagascar (centre: <strong>-18.839199, 47.493650</strong>).
-      The map below shows its boundary (Ankadivory.shp shapefile).
+      The map below shows its boundary (Ankadivory.shp shapefile) and the administrative boundary of the Ambohimanga Rova commune (adm3, Ambohimanga_rova.shp shapefile). It can be switched on or off with the layer control at the top right of the map.
     </p>
     <div class="grid">
       <div class="card">
@@ -801,6 +801,14 @@
     <div class="map-panel">
       <div id="zoneMap" class="map"></div>
       <p class="map-status" id="zoneStatus" role="status"></p>
+      <div class="legend" aria-label="Study area layers">
+        <span class="legend-item"><span class="legend-swatch" style="background:#b08968"></span>Study area: Ankadivory (Ankadivory.shp)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#6d4c41"></span>Administrative boundary: Ambohimanga Rova commune (Ambohimanga_rova.shp)</span>
+      </div>
+      <p class="map-status" id="rovaStatus" role="status"></p>
+      <div class="map-actions" style="margin-top: 0.6rem;">
+        <button type="button" class="chip" id="zoomRova">Zoom to the administrative boundary</button>
+      </div>
     </div>
 
     <h3 class="subsection-title">Detected sites — panorama of the studied ditched sites</h3>
@@ -816,6 +824,8 @@
       Ambohimanga</strong>: it is shown on the location maps as a red point
       at 18.78° S / 47.57° E. Each site is drawn as a circle at its real location, with a
       dashed outline while its detection is still a candidate interpretation.
+      In addition to the study sites, the project will also examine the ditched sites located
+      near them, so that their evolution can be compared with that of the study sites.
     </p>
     <div class="map-actions" style="margin: 1rem 0 0.4rem;">
       <label class="chip" for="sitesSel" style="cursor: default;">Select a site:</label>
@@ -1137,6 +1147,21 @@
       </div>
     </div>
 
+    <div class="grid">
+      <div class="card wide def-encart">
+        <div class="num">TIF</div>
+        <h3>NDVI 2025 — Pléiades HIRI (GeoTIFF), calculated on the site area</h3>
+        <p>
+          The NDVI computed from the Pléiades HIRI image of 2025 (NDVI_2025_Ankadivory.tif) gives
+          one value per pixel over the site area. It is shown as a layer of the NDVI map above, with
+          the same colour ramp as the legend, and the table below counts the pixels in each
+          vegetation class. The class limits (0, 0.2, 0.4 and 0.6) are a working assumption for this table.
+        </p>
+        <div id="ndviStats" role="status"></div>
+        <p class="map-status" id="ndviTifStatus" role="status"></p>
+      </div>
+    </div>
+
     <h3 class="subsection-title">The data used</h3>
     <p class="subsection-intro">
       Two complementary sensors are used: Sentinel-2 for spectral information
@@ -1444,37 +1469,6 @@
         <div class="legend" id="forestLegendRef" aria-label="Reference classification classes"></div>
       </div>
     </div>
-
-    <!-- ===== VERY-HIGH-RESOLUTION PROCESSING OF THE DITCHED SITES ===== -->
-    <h3 class="subsection-title" id="vhr-processing">Very-high-resolution processing of the ditched sites (0.3 m and 1 m)</h3>
-    <p class="subsection-intro">To go below the 2 m of Pléiades and the 10 m of Sentinel-2, the Ankadivory site studied on the Pléiades image (Site 1) and the six ditched sites detected on the reference image (Sites 2 to 7) were also studied on sub-metric archive images (Esri World Imagery Wayback), on three dates: <strong>2016</strong> (image of 28/04/2017, 1 m — 28/07/2016 around sites 3 and 7), <strong>2020</strong> (28/02/2020, Maxar 0.3 m) and <strong>2026</strong> (04/04/2025, Pléiades Neo 0.3 m — 13/11/2022 for the southern part, site 4). For Site 1 (Ankadivory), the three images date from 28/07/2016 (1 m), 28/02/2020 (0.3 m) and 19/08/2022 (0.3 m, dry season). Each site is processed on a 600 m window; the yellow outline marks the ditched site. These images make the ditches and the individual tree crowns visible, which the 10 m Sentinel-2 pixels cannot show.</p>
-    <div class="grid">
-      <div class="card def-encart"><div class="num">1</div><h3>Vegetation index</h3><p>The sub-metric archives only have red, green and blue bands (no near infrared), so the NDVI cannot be computed at 0.3 m: the Excess Green index (ExG = 2G − R − B) is used as its RGB equivalent to map the green vegetation.</p></div>
-      <div class="card def-encart"><div class="num">2</div><h3>PCA and MNF — components 1 to 3</h3><p>This applies the data-reconstruction step described in the <a href="#methodologie">Methodology</a> (choice 2) to the seven sites: Principal Component Analysis (PCA) and Minimum Noise Fraction (MNF) of the R, G, B bands, components 1, 2 and 3. Component 1 carries most of the information and best separates the tree crowns from the other land covers (on sites 2 to 7: best on 16 of the 18 images for the PCA, 14 of 18 for the MNF); components 2 and 3 hold less information but can bring out other contrasts. Each component is displayed as in TerrSet: linear stretch between the display minimum and maximum of the file, with the TerrSet quantitative palette (dark, green, yellow, red, magenta).</p></div>
-      <div class="card def-encart"><div class="num">3</div><h3>Tree-cover change</h3><p>A tree-crown mask (greenness, darkness and texture thresholds) is compared between the three dates on a common 1 m grid to map the tree losses and gains around each site.</p></div>
-      <div class="card def-encart"><div class="num">4</div><h3>TerrSet classifications</h3><p>Unsupervised CLUSTER and ISOCLUST classifications run with the original TerrSet modules on each site and date. Each class is named after the land cover that dominates its pixels in the MLP classification of the same image; when no land cover reaches half of the pixels, the class takes the names of its two main land covers (A + B).</p></div>
-    </div>
-    <div class="card def-encart map-encart vhr-mapcard" id="vhr-map-card">
-      <div class="num">MAP</div>
-      <h3>Interactive map — all results at full resolution</h3>
-      <p>The processings of the seven sites placed on the satellite image, reprojected from the TerrSet rasters at their own resolution (1 m and 0.3 m) and with the TerrSet palettes. Zoom with the mouse wheel down to the pixel, change the <strong>transparency</strong> to compare with the image underneath, and <strong>click a pixel</strong> to read its value.</p>
-      <div class="map-actions" style="margin:.8rem 0;">
-        <select id="vhrMapSite" class="chip" aria-label="Site"></select>
-        <select id="vhrMapTrt" class="chip" aria-label="Processing"></select>
-        <select id="vhrMapDate" class="chip" aria-label="Date"></select>
-        <label class="vhr-opac">Transparency <input id="vhrMapOpac" type="range" min="0" max="100" value="100"></label>
-        <select id="vhrMapBase" class="chip" aria-label="Background"><option value="sat">Satellite image</option><option value="osm">Street map</option></select>
-      </div>
-      <div id="vhrMap" class="vhr-map"></div>
-      <div id="vhrMapLegend" class="vhr-maplegend"></div>
-    </div>
-    <div class="card def-encart">
-      <div class="num">%</div>
-      <h3>Tree cover within 250 m of each ditched site</h3>
-      <p>Share of the 250 m radius covered by tree crowns (tree-crown mask) and surfaces lost or gained between 2016 and 2026. Site 5 shows the clearest deforestation; the gains feed the forest-gains scenario of the CA-Markov modelling (Hypothesis 3).</p>
-      <div class="vhr-table-wrap"><table class="vhr-table"><thead><tr><th>Site</th><th>Tree cover 2016 (%)</th><th>2020 (%)</th><th>2026 (%)</th><th>Tree loss 2016→2026 (ha)</th><th>Tree gain 2016→2026 (ha)</th></tr></thead><tbody><tr><td>Site 1</td><td>10.1</td><td>8.39</td><td>4.92</td><td>1.59</td><td>0.545</td></tr><tr><td>Site 2</td><td>13.81</td><td>14.87</td><td>4.4</td><td>2.378</td><td>0.495</td></tr><tr><td>Site 3</td><td>3.41</td><td>5.76</td><td>4.82</td><td>0.404</td><td>0.656</td></tr><tr><td>Site 4</td><td>13.25</td><td>11.44</td><td>4.67</td><td>2.059</td><td>0.35</td></tr><tr><td>Site 5</td><td>23.45</td><td>12.85</td><td>11.54</td><td>3.341</td><td>0.96</td></tr><tr><td>Site 6</td><td>10.28</td><td>6.0</td><td>5.35</td><td>1.411</td><td>0.42</td></tr><tr><td>Site 7</td><td>10.53</td><td>4.27</td><td>6.24</td><td>1.452</td><td>0.571</td></tr></tbody></table></div>
-      <p class="vhr-caption">Some windows mix two acquisition dates; the seasons also differ between the images (end of the rainy season in 2017 and 2025, peak of the rainy season in February 2020).</p>
-    </div>
   </section>
 
   <!-- ===== DATA ANALYSIS ===== -->
@@ -1592,36 +1586,6 @@
           (<a href="#field-context">see Field context, F2</a>).
         </p>
       </div>
-    </div>
-  
-    <!-- ===== MACHINE LEARNING ON THE VERY-HIGH-RESOLUTION IMAGES ===== -->
-    <h3 class="subsection-title" id="vhr-machine-learning">Machine learning on the very-high-resolution images — K-Means, KNN and MLP</h3>
-    <p class="subsection-intro">Land-cover classifications of the seven ditched sites (Site 1 being the Ankadivory site) on the three dates (21 images), complementing the K-Means classification of the zone and the KNN approach of the Data Fusion part. Training and control areas were drawn by photo-interpretation for each image; the control areas are never used for training. The classified maps were then loaded into TerrSet with their legend. The classified dates 2016 and 2026 are the inputs of the Markov chains and CA-Markov modelling described above.</p>
-    <div class="grid">
-      <div class="card def-encart"><div class="num">1</div><h3>K-Means</h3><p>Unsupervised classification in 10 classes on the red, green and blue bands, classes numbered by frequency. Its classes are named in the same way as the TerrSet CLUSTER and ISOCLUST classes, from the dominant land cover of the MLP classification.</p></div>
-      <div class="card def-encart"><div class="num">2</div><h3>KNN</h3><p>k-nearest neighbours (k = 15) on 8 variables: R, G, B, ExG, smoothed ExG, smoothed brightness and local texture at about 2 m and 5 m.</p></div>
-      <div class="card def-encart"><div class="num">3</div><h3>MLP</h3><p>Multi-layer perceptron neural network (two hidden layers of 64 and 32 neurons) on the same variables and training areas.</p></div>
-      <div class="card def-encart"><div class="num">4</div><h3>Choice of variables</h3><p>On site 2 (2026), a KNN using only the red, green and blue bands reaches 55 % accuracy; adding greenness and texture variables raises it to 69 % (KNN) and 74 % (MLP).</p></div>
-    </div>
-    <div class="card def-encart map-encart vhr-mapcard" id="vhr-ml-map-card">
-      <div class="num">MAP</div>
-      <h3>Interactive map — classifications at full resolution</h3>
-      <p>The K-Means, KNN and MLP classifications of the seven sites placed on the satellite image at their own resolution, with the same colours as in TerrSet. Zoom with the mouse wheel down to the pixel, change the <strong>transparency</strong> to compare a class with the image underneath, and <strong>click a pixel</strong> to read its class.</p>
-      <div class="map-actions" style="margin:.8rem 0;">
-        <select id="vhrMlMapSite" class="chip" aria-label="Site"></select>
-        <select id="vhrMlMapTrt" class="chip" aria-label="Classification"></select>
-        <select id="vhrMlMapDate" class="chip" aria-label="Date"></select>
-        <label class="vhr-opac">Transparency <input id="vhrMlMapOpac" type="range" min="0" max="100" value="100"></label>
-        <select id="vhrMlMapBase" class="chip" aria-label="Background"><option value="sat">Satellite image</option><option value="osm">Street map</option></select>
-      </div>
-      <div id="vhrMlMap" class="vhr-map"></div>
-      <div id="vhrMlMapLegend" class="vhr-maplegend"></div>
-    </div>
-    <div class="card def-encart">
-      <div class="num">✓</div>
-      <h3>Accuracy on the control areas</h3>
-      <p>Overall accuracy with the 9 detailed classes, and with 5 broad classes (trees / low vegetation / bare soil / built-up / water). With RGB images only, the classes that look alike (green rice fields and grass, flooded rice fields and dark shrubland) are often confused; the values are orders of magnitude, as there are only one or two control areas per class.</p>
-      <div class="vhr-table-wrap"><table class="vhr-table"><thead><tr><th>Image</th><th>KNN – 9 classes</th><th>MLP – 9 classes</th><th>KNN – 5 classes</th><th>MLP – 5 classes</th><th>MLP kappa</th></tr></thead><tbody><tr><td>Site 1 – 2016</td><td>46 %</td><td>47 %</td><td>62 %</td><td>68 %</td><td>0.39</td></tr><tr><td>Site 1 – 2020</td><td>43 %</td><td>42 %</td><td>80 %</td><td>76 %</td><td>0.33</td></tr><tr><td>Site 1 – 2026</td><td>36 %</td><td>39 %</td><td>59 %</td><td>63 %</td><td>0.30</td></tr><tr><td>Site 2 – 2016</td><td>82 %</td><td>81 %</td><td>87 %</td><td>86 %</td><td>0.78</td></tr><tr><td>Site 2 – 2020</td><td>31 %</td><td>42 %</td><td>47 %</td><td>53 %</td><td>0.32</td></tr><tr><td>Site 2 – 2026</td><td>66 %</td><td>72 %</td><td>82 %</td><td>82 %</td><td>0.68</td></tr><tr><td>Site 3 – 2016</td><td>29 %</td><td>30 %</td><td>60 %</td><td>56 %</td><td>0.14</td></tr><tr><td>Site 3 – 2020</td><td>51 %</td><td>55 %</td><td>71 %</td><td>70 %</td><td>0.47</td></tr><tr><td>Site 3 – 2026</td><td>59 %</td><td>61 %</td><td>75 %</td><td>75 %</td><td>0.53</td></tr><tr><td>Site 4 – 2016</td><td>53 %</td><td>54 %</td><td>63 %</td><td>64 %</td><td>0.45</td></tr><tr><td>Site 4 – 2020</td><td>35 %</td><td>37 %</td><td>51 %</td><td>52 %</td><td>0.27</td></tr><tr><td>Site 4 – 2026</td><td>58 %</td><td>59 %</td><td>62 %</td><td>61 %</td><td>0.52</td></tr><tr><td>Site 5 – 2016</td><td>63 %</td><td>47 %</td><td>67 %</td><td>54 %</td><td>0.34</td></tr><tr><td>Site 5 – 2020</td><td>55 %</td><td>55 %</td><td>59 %</td><td>61 %</td><td>0.47</td></tr><tr><td>Site 5 – 2026</td><td>57 %</td><td>60 %</td><td>74 %</td><td>77 %</td><td>0.52</td></tr><tr><td>Site 6 – 2016</td><td>52 %</td><td>61 %</td><td>69 %</td><td>76 %</td><td>0.52</td></tr><tr><td>Site 6 – 2020</td><td>56 %</td><td>64 %</td><td>85 %</td><td>91 %</td><td>0.55</td></tr><tr><td>Site 6 – 2026</td><td>68 %</td><td>59 %</td><td>74 %</td><td>73 %</td><td>0.51</td></tr><tr><td>Site 7 – 2016</td><td>36 %</td><td>45 %</td><td>39 %</td><td>48 %</td><td>0.32</td></tr><tr><td>Site 7 – 2020</td><td>62 %</td><td>67 %</td><td>80 %</td><td>83 %</td><td>0.60</td></tr><tr><td>Site 7 – 2026</td><td>42 %</td><td>50 %</td><td>58 %</td><td>61 %</td><td>0.40</td></tr><tr class='vhr-mean'><td>Mean (21 images)</td><td>52 %</td><td>54 %</td><td>67 %</td><td>68 %</td><td>0.45</td></tr></tbody></table></div>
     </div>
   </section>
 
@@ -1916,6 +1880,7 @@
     var KMEANS_CRS = "EPSG:32738";
     if (typeof proj4 !== "undefined") {
       proj4.defs(KMEANS_CRS, "+proj=utm +zone=38 +south +datum=WGS84 +units=m +no_defs");
+      proj4.defs("EPSG:2154", "+proj=lcc +lat_0=46.5 +lon_0=3 +lat_1=49 +lat_2=44 +x_0=700000 +y_0=6600000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs");
     }
     var KMEANS_CLASS_NAMES = ["", "", "", "", "", "", "", "", "", "", "", ""];
 
@@ -2036,18 +2001,44 @@
 
     /* ================= 3. ZONE MAP + KML ================= */
     var zoneMap = null;
+    var zoneControl = null;
     var studyAreaLayer = null;
     var studyAreaPromise = null;
 
+    /* Première paire de coordonnées d'une géométrie GeoJSON */
+    function firstCoord(c) {
+      return typeof c[0] === "number" ? c : firstCoord(c[0]);
+    }
+    /* Applique fn à chaque paire de coordonnées d'une géométrie GeoJSON */
+    function mapCoords(c, fn) {
+      if (typeof c[0] === "number") return fn(c);
+      return c.map(function (x) { return mapCoords(x, fn); });
+    }
+
+    /* Lit un shapefile (base sans extension) avec la bibliothèque shapefile (.shp + .dbf) et renvoie
+       une FeatureCollection en WGS84. Les shapefiles du projet sont en Lambert-93 (EPSG:2154). */
+    function readShapefile(base) {
+      if (typeof shapefile === "undefined") {
+        return Promise.reject(new Error("shapefile library not loaded"));
+      }
+      return shapefile.read(base + ".shp", base + ".dbf").then(function (fc) {
+        var feats = (fc.features || []).filter(function (f) { return f.geometry; });
+        if (feats.length === 0) throw new Error("no geometry in the shapefile");
+        var c0 = firstCoord(feats[0].geometry.coordinates);
+        if (Math.abs(c0[0]) > 180 || Math.abs(c0[1]) > 90) {
+          feats.forEach(function (f) {
+            f.geometry.coordinates = mapCoords(f.geometry.coordinates, function (c) {
+              return proj4("EPSG:2154", "EPSG:4326", [c[0], c[1]]);
+            });
+          });
+        }
+        return { type: "FeatureCollection", features: feats };
+      });
+    }
+
     function loadStudyArea() {
       if (studyAreaPromise) return studyAreaPromise;
-      if (typeof shp === "undefined") {
-        studyAreaPromise = Promise.reject(new Error("shapefile library not loaded"));
-        return studyAreaPromise;
-      }
-      studyAreaPromise = shp(STUDY_AREA_SHP).then(function (geojson) {
-        return geojson;
-      });
+      studyAreaPromise = readShapefile(STUDY_AREA_SHP);
       return studyAreaPromise;
     }
 
@@ -2083,7 +2074,7 @@
     if (LEAFLET_OK && zoneMapEl) {
       var zBase = baseMaps();
       zoneMap = L.map(zoneMapEl, { center: STUDY_AREA_CENTER, zoom: 13, layers: [zBase["OpenStreetMap"]] });
-      L.control.layers(zBase, null, { collapsed: true }).addTo(zoneMap);
+      zoneControl = L.control.layers(zBase, null, { collapsed: true }).addTo(zoneMap);
       L.circleMarker(STUDY_AREA_CENTER, { radius: 6, color: "#b08968", fillOpacity: 0.9 }).addTo(zoneMap);
       L.circleMarker(AMBOHIMANGA_LOCATION, { radius: 7, color: "#c1121f", weight: 2.5, fillColor: "#c1121f", fillOpacity: 0.9 })
         .bindPopup("<strong>Ankadivory ditched site</strong><br>Commune of Ambohimanga<br>Location: 18.78\u00b0 S / 47.57\u00b0 E")
@@ -2105,6 +2096,26 @@
       }).catch(function () {
         var status = document.getElementById("zoneStatus");
         if (status) status.textContent = "Study area shapefile could not be loaded.";
+      });
+    }
+
+    /* ================= 3b. ADMINISTRATIVE BOUNDARY — AMBOHIMANGA ROVA COMMUNE (SHAPEFILE) ================= */
+    var ADMIN_SHP = REPO_RAW + "Processings%20/Vector_data/Ambohimanga_rova";
+    var ADMIN_STYLE = { color: "#6d4c41", weight: 2.5, fillColor: "#6d4c41", fillOpacity: 0.2 };
+
+    if (LEAFLET_OK && zoneMapEl) {
+      var adminStatus = document.getElementById("rovaStatus");
+      readShapefile(ADMIN_SHP).then(function (fc) {
+        var adminLayer = L.geoJSON(fc, { style: function () { return ADMIN_STYLE; } });
+        adminLayer.addTo(zoneMap);
+        if (zoneControl) zoneControl.addOverlay(adminLayer, "Administrative boundary (Ambohimanga Rova)");
+        var zoomRova = document.getElementById("zoomRova");
+        if (zoomRova) zoomRova.addEventListener("click", function () {
+          zoneMap.fitBounds(adminLayer.getBounds().pad(0.15));
+        });
+        if (adminStatus) adminStatus.textContent = "";
+      }).catch(function (e) {
+        if (adminStatus) adminStatus.textContent = "Administrative boundary could not be loaded (" + e.message + ").";
       });
     }
 
@@ -2777,6 +2788,126 @@
       });
     }
 
+    /* ================= 7b. NDVI 2025 PLÉIADES HIRI (GEOTIFF) ON THE SITE AREA ================= */
+    var NDVI_TIF_2025_URL = NDVI_DIR + "2025/Pl%C3%A9aides%20HIRI/NDVI_2025_Ankadivory.tif";
+    var NDVI_STOPS = [
+      [0, [68, 106, 146]], [0.15, [156, 122, 63]], [0.3, [217, 179, 108]], [0.45, [232, 230, 160]],
+      [0.6, [181, 204, 122]], [0.75, [122, 165, 86]], [0.9, [74, 124, 89]], [1, [46, 92, 58]]
+    ];
+    var NDVI_CLASSES = [
+      { label: "Water / built-up", range: "< 0" },
+      { label: "Bare soils", range: "0 to 0.2" },
+      { label: "Sparse vegetation", range: "0.2 to 0.4" },
+      { label: "Moderate vegetation", range: "0.4 to 0.6" },
+      { label: "Dense vegetation", range: "\u2265 0.6" }
+    ];
+
+    /* Couleur d'une valeur NDVI, interpolée sur la rampe de la légende */
+    function ndviRgb(v) {
+      var t = (v + 1) / 2;
+      for (var i = 1; i < NDVI_STOPS.length; i++) {
+        if (t <= NDVI_STOPS[i][0]) {
+          var a = NDVI_STOPS[i - 1];
+          var b = NDVI_STOPS[i];
+          var f = (t - a[0]) / (b[0] - a[0]);
+          return [0, 1, 2].map(function (c) { return Math.round(a[1][c] + (b[1][c] - a[1][c]) * f); });
+        }
+      }
+      return NDVI_STOPS[NDVI_STOPS.length - 1][1];
+    }
+
+    /* Classe de végétation d'une valeur NDVI (index dans NDVI_CLASSES) */
+    function ndviClassOf(v) {
+      if (v < 0) return 0;
+      if (v < 0.2) return 1;
+      if (v < 0.4) return 2;
+      if (v < 0.6) return 3;
+      return 4;
+    }
+
+    function ndviRenderCanvas(r) {
+      var canvas = document.createElement("canvas");
+      canvas.width = r.width;
+      canvas.height = r.height;
+      var ctx = canvas.getContext("2d");
+      var img = ctx.createImageData(r.width, r.height);
+      for (var i = 0; i < r.vals.length; i++) {
+        var v = r.vals[i];
+        var o = i * 4;
+        if (v >= -1 && v <= 1) {
+          var rgb = ndviRgb(v);
+          img.data[o] = rgb[0];
+          img.data[o + 1] = rgb[1];
+          img.data[o + 2] = rgb[2];
+          img.data[o + 3] = 230;
+        } else {
+          img.data[o + 3] = 0; // NoData ou valeur hors plage : transparent
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return canvas.toDataURL();
+    }
+
+    function ndviStatsFor(r) {
+      var valid = 0, sum = 0, min = Infinity, max = -Infinity;
+      var counts = [0, 0, 0, 0, 0];
+      for (var i = 0; i < r.vals.length; i++) {
+        var v = r.vals[i];
+        if (!(v >= -1 && v <= 1)) continue;
+        valid++;
+        sum += v;
+        if (v < min) min = v;
+        if (v > max) max = v;
+        counts[ndviClassOf(v)]++;
+      }
+      return { valid: valid, mean: sum / valid, min: min, max: max, counts: counts };
+    }
+
+    function ndviShowStats(r) {
+      var el = document.getElementById("ndviStats");
+      if (!el) return;
+      var s = ndviStatsFor(r);
+      if (s.valid === 0) {
+        el.textContent = "No valid NDVI value in this raster.";
+        return;
+      }
+      var haPerPixel = r.pixelAreaM2 / 10000;
+      var pixelSize = Math.sqrt(r.pixelAreaM2).toFixed(1);
+      var rows = NDVI_CLASSES.map(function (c, i) {
+        var n = s.counts[i];
+        return '<tr><td>' + c.label + '</td><td class="num-col">' + c.range + '</td><td class="num-col">' +
+          (100 * n / s.valid).toFixed(1) + '%</td><td class="num-col">' + (n * haPerPixel).toFixed(2) + '</td></tr>';
+      }).join("");
+      el.innerHTML =
+        '<p><strong>Mean NDVI:</strong> ' + s.mean.toFixed(2) +
+        ' \u00b7 <strong>Min:</strong> ' + s.min.toFixed(2) +
+        ' \u00b7 <strong>Max:</strong> ' + s.max.toFixed(2) +
+        ' \u00b7 <strong>Valid pixels:</strong> ' + s.valid +
+        ' \u00b7 <strong>Pixel size:</strong> ' + pixelSize + ' m' +
+        ' \u00b7 <strong>Analysed area:</strong> ' + (s.valid * haPerPixel).toFixed(2) + ' ha</p>' +
+        '<div class="table-wrap"><table class="res-table"><thead><tr>' +
+        '<th>Vegetation class</th><th class="num-col">NDVI range</th>' +
+        '<th class="num-col">Share of pixels</th><th class="num-col">Area (ha)</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+    }
+
+    if (LEAFLET_OK && ndviMapEl && typeof GeoTIFF !== "undefined" && typeof proj4 !== "undefined") {
+      var ndviTifStatus = document.getElementById("ndviTifStatus");
+      fetch(NDVI_TIF_2025_URL).then(function (resp) {
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        return resp.arrayBuffer();
+      }).then(parseKmeansTiff).then(function (raster) {
+        var layer = L.imageOverlay(ndviRenderCanvas(raster), raster.bounds, { opacity: 0.9 });
+        layer.addTo(ndviMap);
+        if (ndviBar) addToggle(ndviBar, { label: "NDVI 2025 \u2014 Pl\u00e9iades HIRI (GeoTIFF)", color: "#2e5c3a", visible: true }, layer, ndviMap);
+        ndviMap.fitBounds(raster.bounds);
+        ndviShowStats(raster);
+        if (ndviTifStatus) ndviTifStatus.textContent = "";
+      }).catch(function (e) {
+        if (ndviTifStatus) ndviTifStatus.textContent = "NDVI 2025 GeoTIFF could not be loaded (" + e.message + ").";
+      });
+    }
+
     /* ================= 8. COUNTERS ================= */
     var counters = Array.prototype.slice.call(document.querySelectorAll(".stat .value"));
     var countersDone = false;
@@ -2840,93 +2971,8 @@
     });
   })();
   </script>
-<style>
-/* ===== Very-high-resolution results ===== */
-.vhr-stage{position:relative;overflow:hidden;background:#fff;cursor:grab;user-select:none}
-.vhr-stage.grab{cursor:grabbing}
-.vhr-stage.box{cursor:crosshair}
-.vhr-stage img,.vhr-viewer .vhr-stage img{position:absolute;left:0;top:0;width:auto;height:auto;max-width:none;margin:0;border:0;border-radius:0;transform-origin:0 0;display:block;cursor:inherit}
-.vhr-inline{width:100%;max-width:980px;margin:.6rem auto;border-radius:10px;border:1px solid rgba(0,0,0,.12);aspect-ratio:1/1.04;touch-action:pan-y}
-.vhr-inline.zoomed{touch-action:none}
-.vhr-zrect{position:absolute;display:none;border:2px dashed #e0b400;background:rgba(255,235,0,.15);pointer-events:none;z-index:2}
-.vhr-ztools{display:inline-flex;align-items:center;gap:.3rem;margin-left:auto;flex-wrap:wrap}
-.vhr-ztools button{background:#fff;color:#1d2b22;border:1px solid rgba(0,0,0,.18);border-radius:8px;padding:.3rem .6rem;cursor:pointer;font:inherit;min-width:2.1rem;line-height:1.2}
-.vhr-ztools button:hover{background:#eef5ec}
-.vhr-ztools button.on{background:#7cc36b;border-color:#5aa64a;font-weight:700}
-.vhr-zpct{min-width:3.4rem;text-align:center;font-size:.85rem;font-variant-numeric:tabular-nums;opacity:.8}
-.vhr-hint{font-size:.8rem;opacity:.7;text-align:center;margin:0 0 .4rem}
-.vhr-lightbox{position:fixed;inset:0;background:rgba(12,18,14,.95);z-index:10000;display:none;flex-direction:column}
-.vhr-lightbox.on{display:flex}
-.vhr-lb-bar{display:flex;align-items:center;gap:.6rem;padding:.5rem .8rem;color:#fff;font-size:.88rem;flex-wrap:wrap}
-.vhr-lb-cap{flex:1;min-width:12rem}
-.vhr-lb-bar .vhr-zpct{color:#fff;opacity:1}
-.vhr-lb-stage{flex:1;touch-action:none}
-.vhr-map{height:580px;border-radius:10px;border:1px solid rgba(0,0,0,.12);margin:.4rem 0}
-.vhr-map .vhr-ovl{image-rendering:pixelated;image-rendering:crisp-edges}
-.vhr-opac{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem}
-.vhr-maplegend{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.82rem;margin:.4rem 0;align-items:center}
-.vhr-maplegend span{display:inline-flex;align-items:center;gap:.35rem}
-.vhr-maplegend i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.25)}
-.vhr-maplegend .vhr-grad{width:220px;height:14px;border-radius:3px;border:1px solid rgba(0,0,0,.25)}
-.vhr-sitelab{background:rgba(0,0,0,.55);color:#ffeb00;border:0;box-shadow:none;font-weight:700;font-size:12px}
-.vhr-caption{font-size:.9rem;opacity:.85;text-align:center;margin:.2rem 0 .4rem}
-.vhr-table-wrap{overflow-x:auto;margin:.8rem 0}
-.vhr-table{border-collapse:collapse;width:100%;font-size:.88rem}
-.vhr-table th,.vhr-table td{border-bottom:1px solid rgba(0,0,0,.12);padding:.35rem .5rem;text-align:center}
-.vhr-table th{background:rgba(47,93,63,.10)}
-.vhr-table td:first-child,.vhr-table th:first-child{text-align:left}
-.vhr-mean td{font-weight:700}
-.vhr-legend{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.82rem;margin:.4rem 0}
-.vhr-legend span{display:inline-flex;align-items:center;gap:.35rem}
-.vhr-legend i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.2)}
-</style>
-<script>
-/* ===== Interactive map of the results ===== */
-function vhrMakeMap(P,KEYS,DEF){
-  const el=document.getElementById(P); if(!el||typeof L==="undefined") return;
-  const QH="0000000802100d041a12062417082f1c0a39220c43270e4d2c105831126236146c35166a341868331a66321c64311e6230215f2f235d2e255b2d27592c29572b2b552a2d53292f5128314f27334d26354b253749243947233b45223d43213f411f413f1e433d1d453b1c47391b49371a4b35194d33184f3117512f16532d15552b145729135927125b25115d23105f210f621e0e641c0d661a0c68180b6a160a6c14096e1208701007720e06740c05760a047808037a06027c04017e020080000482020884040c8606108808148a0a188c0c1c8e0e2090102492122894142c9615309817349a19389c1b3c9e1d40a01f44a22148a4234ca62550a82754aa2958ac2b5cae2d60b02f64b23168b4336cb63570b83774ba3978bc3b7cbe3d80c03e83c14087c3428bc5448fc74693c94897cb4a9bcd4c9fcf4ea3d150a7d352abd554afd756b3d958b7db5abbdd5cbfdf5ec3e160c7e362cbe564cfe766d3e968d7eb69dbed6bdfef6de3f16fe7f371ebf573eff775f3f977f7fb79fbfd7bffff7dfffd7bfefa79fef877fdf575fdf373fdf071fcee6ffcec6dfbe96bfbe769fbe468fae266fae064fadd62f9db60f9d85ef8d65cf8d35af8d158f7cf56f7cc54f6ca52f6c750f6c54ef5c24cf5c04af4be48f4bb46f4b944f3b642f3b440f2b23ef2af3df2ad3bf1aa39f1a837f1a535f0a333f0a131ef9e2fef9c2def992bee9729ee9427ed9225ed9023ed8d21ec8b1fec881deb861beb8319eb8117ea7f15ea7c14ea7a12e97710e9750ee8730ce8700ae86e08e76b06e76904e66602e66400e76100e85e00e85b00e95800ea5400eb5100eb4e00ec4b00ed4800ee4500ef4200ef3e00f03b00f13800f23500f23200f32f00f42c00f52900f62600f62200f71f00f81c00f91900fa1600fa1300fb1000fc0c00fd0900fd0600fe0300ff0000fd0003fb0006f90009f6000cf4000ff20012f00015ee0018ec001aea001de80020e60023e30026e10029df002cdd002fdb0032d90035d70038d4003bd2003ed00041ce0044cc0046ca0049c8004cc6004fc40052c10055bf0058bd005bbb005e", QUANT=[]; for(let i=0;i<256;i++) QUANT.push([parseInt(QH.substr(i*6,2),16),parseInt(QH.substr(i*6+2,2),16),parseInt(QH.substr(i*6+4,2),16)]);
-  const LAB={ExG:"Vegetation index ExG",ACP1:"PCA — component 1",ACP2:"PCA — component 2",ACP3:"PCA — component 3",MNF1:"MNF — component 1",MNF2:"MNF — component 2",MNF3:"MNF — component 3",
-    CLUSTER:"CLUSTER classification (TerrSet)",ISOCLUST:"ISOCLUST classification (TerrSet)",CHGT_ARBRES:"Tree-cover change",KMEANS:"K-Means (10 classes)",KNN:"KNN supervised classification",MLP:"MLP neural network"};
-  const map=L.map(el,{maxZoom:22,zoomSnap:0.25,zoomDelta:0.5,wheelPxPerZoomLevel:90});
-  const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:19,maxZoom:22,attribution:"Imagery &copy; Esri, Maxar, Earthstar Geographics"});
-  const osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxNativeZoom:19,maxZoom:22,attribution:"&copy; OpenStreetMap contributors"});
-  sat.addTo(map); L.control.scale({imperial:false}).addTo(map);
-  const S=id=>document.getElementById(id), sSite=S(P+"Site"), sTrt=S(P+"Trt"), sDate=S(P+"Date"), op=S(P+"Opac"), base=S(P+"Base"), leg=S(P+"Legend");
-  let first=true, M=null, ovl=null, cur=null, cv=null, ctx=null;
-  base.onchange=()=>{if(base.value==="osm"){map.removeLayer(sat);osm.addTo(map);}else{map.removeLayer(osm);sat.addTo(map);} if(ovl) ovl.bringToFront();};
-  op.oninput=()=>{if(ovl) ovl.setOpacity(op.value/100);};
-  const fill=(sel,vals,lab)=>{const c=sel.value;sel.innerHTML="";vals.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=lab?lab(v):v;sel.appendChild(o);});if(vals.includes(c))sel.value=c;};
-  const legend=m=>{ if(m.kind==="class"){leg.innerHTML=m.classes.map(c=>'<span><i style="background:'+c[1]+'"></i>'+(m.numbered?c[0]+' · ':'')+c[2]+'</span>').join("");}
-    else{const st=[0,32,64,96,128,160,192,224,255].map(i=>"rgb("+QUANT[i].join(",")+")").join(",");
-      leg.innerHTML='<span>'+m.vmin.toFixed(2)+'</span><span class="vhr-grad" style="background:linear-gradient(90deg,'+st+')"></span><span>'+m.vmax.toFixed(2)+'</span><span style="opacity:.7">(linear stretch between the display minimum and maximum, TerrSet palette)</span>';}};
-  const show=(fit)=>{const m=M.sites[sSite.value][sTrt.value][sDate.value]; cur=m; if(ovl) map.removeLayer(ovl);
-    ovl=L.imageOverlay(m.url+"?v=20261222m",m.bounds,{opacity:op.value/100,className:"vhr-ovl",interactive:false}).addTo(map); ovl.bringToFront();
-    if(fit) map.fitBounds(m.bounds); legend(m);
-    cv=null; ctx=null; const im=new Image(); im.crossOrigin="anonymous"; im.onload=()=>{cv=document.createElement("canvas");cv.width=im.naturalWidth;cv.height=im.naturalHeight;ctx=cv.getContext("2d",{willReadFrequently:true});ctx.drawImage(im,0,0);}; im.src=m.url+"?v=20261222m";};
-  const onDate=()=>show(false), onTrt=()=>{fill(sDate,Object.keys(M.sites[sSite.value][sTrt.value]));show(false);},
-        onSite=()=>{fill(sTrt,Object.keys(M.sites[sSite.value]).filter(k=>!KEYS||KEYS.includes(k)),v=>LAB[v]||v);if(first&&DEF&&[...sTrt.options].some(o=>o.value===DEF)){sTrt.value=DEF;}first=false;fill(sDate,Object.keys(M.sites[sSite.value][sTrt.value]));show(true);};
-  map.on("click",e=>{ if(!cur||!ctx) return; const p=L.CRS.EPSG3857.project(e.latlng), g=cur.merc; const col=Math.floor((p.x-g[0])/g[2]), row=Math.floor((g[1]-p.y)/g[2]);
-    if(col<0||row<0||col>=g[3]||row>=g[4]) return; const d=ctx.getImageData(col,row,1,1).data; let txt;
-    if(cur.kind==="class"){let best=null,bd=1e9;cur.classes.forEach(c=>{const r=parseInt(c[1].substr(1,2),16),gg=parseInt(c[1].substr(3,2),16),b=parseInt(c[1].substr(5,2),16),dd=(r-d[0])**2+(gg-d[1])**2+(b-d[2])**2;if(dd<bd){bd=dd;best=c;}});
-      txt=best?("<b>"+best[2]+"</b> (value "+best[0]+")"):"–";}
-    else{let bi=0,bd=1e9;for(let i=0;i<256;i++){const q=QUANT[i],dd=(q[0]-d[0])**2+(q[1]-d[1])**2+(q[2]-d[2])**2;if(dd<bd){bd=dd;bi=i;}}
-      const v=cur.vmin+bi/255*(cur.vmax-cur.vmin); txt="<b>"+(LAB[sTrt.value]||sTrt.value)+"</b> ≈ "+v.toFixed(3)+(bi===0||bi===255?" (at the end of the display range)":"");}
-    L.popup().setLatLng(e.latlng).setContent(sSite.value+" · "+sDate.value+"<br>"+txt).openOn(map);});
-  fetch("VHR_results/map/overlays.json?v=20261223b").then(r=>r.json()).then(j=>{M=j;
-    Object.entries(M.outlines).forEach(([n,pts])=>{L.polygon(pts,{color:"#000",weight:4,fill:false,interactive:false}).addTo(map);
-      L.polygon(pts,{color:"#ffeb00",weight:2,fill:false,interactive:false}).addTo(map).bindTooltip(n,{permanent:true,direction:"right",offset:[14,0],className:"vhr-sitelab"});});
-    fill(sSite,Object.keys(M.sites)); sSite.onchange=onSite; sTrt.onchange=onTrt; sDate.onchange=onDate; onSite();
-    new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){map.invalidateSize();if(cur)map.fitBounds(cur.bounds);o.disconnect();}}).observe(el);});
-}
-vhrMakeMap("vhrMap");
-vhrMakeMap("vhrMlMap",["KMEANS","KNN","MLP"],"MLP");
-</script>
 </body>
 </html>
-
-
-
-
 
 
 
