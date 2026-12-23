@@ -364,7 +364,7 @@
         <div class="header-meta">
           <div>Students: <strong>Frery Alexis and Doumbia Matie</strong></div>
           <div>Academic year: <strong>2026 – 2027</strong></div>
-          <div>Course module: <strong>Remote Sensing (HGAAU39)</strong></div>
+          <div>Course modules: <strong>Remote Sensing (HGAAU39)</strong>, <strong>Knowledge-Based Spatial Modelling</strong>, <strong>Geospatial Data Processing</strong></div>
         </div>
       </div>
     </div>
@@ -2202,6 +2202,62 @@
         type: "royal",
         status: "candidate",
         source: "VHR processing (Site 2)"
+      },
+      {
+        // Site 3 : site de plaine (type family). Coordonnées = centre du contour VHR (overlays.json, 48 points),
+        // rayon = rayon d'un cercle de même surface (0,19 ha)
+        // 18°46'24.9" S, 47°32'09.6" E
+        name: "Site 3 (plain)",
+        coords: [-18.773590, 47.535995],
+        radius: 24,
+        type: "family",
+        status: "candidate",
+        source: "VHR processing (Site 3)"
+
+      },
+      {
+        // Site 4 : site de plaine (type family). Coordonnées = centre du contour VHR (overlays.json, 48 points),
+        // rayon = rayon d'un cercle de même surface (0.11 ha)
+        // 18°46'48.1" S, 47°32'48.1" E
+        name: "Site 4 (plain)",
+        coords: [-18.780028, 47.546686],
+        radius: 19,
+        type: "family",
+        status: "candidate",
+        source: "VHR processing (Site 4)"
+      },
+      {
+        // Site 5 : site de plaine (type family). Coordonnées = centre du contour VHR (overlays.json, 16 points),
+        // rayon = rayon d'un cercle de même surface (1.35 ha)
+        // 18°46'23.3" S, 47°31'22.8" E
+        name: "Site 5 (plain)",
+        coords: [-18.773150, 47.522995],
+        radius: 65,
+        type: "family",
+        status: "candidate",
+        source: "VHR processing (Site 5)"
+      },
+      {
+        // Site 6 : site de plaine (type family). Coordonnées = centre du contour VHR (overlays.json, 48 points),
+        // rayon = rayon d'un cercle de même surface (0.12 ha)
+        // 18°46'26.6" S, 47°32'06.6" E
+        name: "Site 6 (plain)",
+        coords: [-18.774044, 47.535177],
+        radius: 20,
+        type: "family",
+        status: "candidate",
+        source: "VHR processing (Site 6)"
+      },
+      {
+        // Site 7 : site de plaine (type family). Coordonnées = centre du contour VHR (overlays.json, 48 points),
+        // rayon = rayon d'un cercle de même surface (0.10 ha)
+        // 18°46'04.4" S, 47°31'45.9" E
+        name: "Site 7 (plain)",
+        coords: [-18.767891, 47.529427],
+        radius: 18,
+        type: "family",
+        status: "candidate",
+        source: "VHR processing (Site 7)"
       }
       // Autres sites détectés sur la même image : copier le modèle ci-dessous
       // { name: "Nom du site", coords: [latitude, longitude], radius: 100,
@@ -3082,9 +3138,3 @@ vhrMakeMap("vhrMlMap",["KMEANS","KNN","MLP"],"MLP");
 </script>
 </body>
 </html>
-
-
-
-
-
-          
