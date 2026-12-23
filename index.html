@@ -772,7 +772,7 @@
     <p class="subsection-intro">
       The study area is the fokontany of <strong>Ankadivory</strong>, in the
       Central Highlands of Madagascar (centre: <strong>-18.839199, 47.493650</strong>).
-      The map below shows its boundary (Ankadivory.shp shapefile).
+      The map below shows the administrative boundary of the Ambohimanga Rova commune (adm3, Ambohimanga_rova.shp shapefile). It can be switched on or off with the layer control at the top right of the map.
     </p>
     <div class="grid">
       <div class="card">
@@ -790,9 +790,9 @@
       <div class="card def-encart">
         <div class="num">KML</div>
         <h3>Files &amp; cartography</h3>
-        <p>Boundary of the study area, generated directly from the Ankadivory.shp shapefile.</p>
+        <p>Administrative boundary of the Ambohimanga Rova commune, generated directly from the Ambohimanga_rova.shp shapefile.</p>
         <p class="file-links">
-          <a id="kmlDownload" class="is-disabled" href="#" download="ankadivory_study_area.kml" aria-disabled="true">Download the study area (KML)</a>
+          <a id="kmlDownload" class="is-disabled" href="#" download="ambohimanga_rova_administrative_boundary.kml" aria-disabled="true">Download the administrative boundary (KML)</a>
           <a href="https://github.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-" target="_blank" rel="noopener">Shapefile and project data on GitHub</a>
         </p>
       </div>
@@ -801,6 +801,13 @@
     <div class="map-panel">
       <div id="zoneMap" class="map"></div>
       <p class="map-status" id="zoneStatus" role="status"></p>
+      <div class="legend" aria-label="Study area layers">
+        <span class="legend-item"><span class="legend-swatch" style="background:#6d4c41"></span>Administrative boundary: Ambohimanga Rova commune (Ambohimanga_rova.shp)</span>
+      </div>
+      <p class="map-status" id="rovaStatus" role="status"></p>
+      <div class="map-actions" style="margin-top: 0.6rem;">
+        <button type="button" class="chip" id="zoomRova">Zoom to the administrative boundary</button>
+      </div>
     </div>
 
     <h3 class="subsection-title">Detected sites — panorama of the studied ditched sites</h3>
@@ -816,6 +823,8 @@
       Ambohimanga</strong>: it is shown on the location maps as a red point
       at 18.78° S / 47.57° E. Each site is drawn as a circle at its real location, with a
       dashed outline while its detection is still a candidate interpretation.
+      In addition to the study sites, the project will also examine the ditched sites located
+      near them, so that their evolution can be compared with that of the study sites.
     </p>
     <div class="map-actions" style="margin: 1rem 0 0.4rem;">
       <label class="chip" for="sitesSel" style="cursor: default;">Select a site:</label>
@@ -1137,6 +1146,21 @@
       </div>
     </div>
 
+    <div class="grid">
+      <div class="card wide def-encart">
+        <div class="num">TIF</div>
+        <h3>NDVI 2025 — Pléiades HIRI (GeoTIFF), calculated on the site area</h3>
+        <p>
+          The NDVI computed from the Pléiades HIRI image of 2025 (NDVI_2025_Ankadivory.tif) gives
+          one value per pixel over the site area. It is shown as a layer of the NDVI map above, with
+          the same colour ramp as the legend, and the table below counts the pixels in each
+          vegetation class. The class limits (0, 0.2, 0.4 and 0.6) are a working assumption for this table.
+        </p>
+        <div id="ndviStats" role="status"></div>
+        <p class="map-status" id="ndviTifStatus" role="status"></p>
+      </div>
+    </div>
+
     <h3 class="subsection-title">The data used</h3>
     <p class="subsection-intro">
       Two complementary sensors are used: Sentinel-2 for spectral information
@@ -1444,7 +1468,6 @@
         <div class="legend" id="forestLegendRef" aria-label="Reference classification classes"></div>
       </div>
     </div>
-
     <!-- ===== VERY-HIGH-RESOLUTION PROCESSING OF THE DITCHED SITES ===== -->
     <h3 class="subsection-title" id="vhr-processing">Very-high-resolution processing of the ditched sites (0.3 m and 1 m)</h3>
     <p class="subsection-intro">To go below the 2 m of Pléiades and the 10 m of Sentinel-2, the Ankadivory site studied on the Pléiades image (Site 1) and the six ditched sites detected on the reference image (Sites 2 to 7) were also studied on sub-metric archive images (Esri World Imagery Wayback), on three dates: <strong>2016</strong> (image of 28/04/2017, 1 m — 28/07/2016 around sites 3 and 7), <strong>2020</strong> (28/02/2020, Maxar 0.3 m) and <strong>2026</strong> (04/04/2025, Pléiades Neo 0.3 m — 13/11/2022 for the southern part, site 4). For Site 1 (Ankadivory), the three images date from 28/07/2016 (1 m), 28/02/2020 (0.3 m) and 19/08/2022 (0.3 m, dry season). Each site is processed on a 600 m window; the yellow outline marks the ditched site. These images make the ditches and the individual tree crowns visible, which the 10 m Sentinel-2 pixels cannot show.</p>
@@ -1593,7 +1616,6 @@
         </p>
       </div>
     </div>
-  
     <!-- ===== MACHINE LEARNING ON THE VERY-HIGH-RESOLUTION IMAGES ===== -->
     <h3 class="subsection-title" id="vhr-machine-learning">Machine learning on the very-high-resolution images — K-Means, KNN and MLP</h3>
     <p class="subsection-intro">Land-cover classifications of the seven ditched sites (Site 1 being the Ankadivory site) on the three dates (21 images), complementing the K-Means classification of the zone and the KNN approach of the Data Fusion part. Training and control areas were drawn by photo-interpretation for each image; the control areas are never used for training. The classified maps were then loaded into TerrSet with their legend. The classified dates 2016 and 2026 are the inputs of the Markov chains and CA-Markov modelling described above.</p>
@@ -1905,7 +1927,6 @@
     /* ================= 0. CONFIG ================= */
     var REPO_RAW = "https://raw.githubusercontent.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-/main/";
     var CC_DIR = REPO_RAW + "Processings%20/Modified%20Data%20/Color%20Composite/";
-    var STUDY_AREA_SHP = REPO_RAW + "Ankadivory";
     var STUDY_AREA_CENTER = [-18.839199, 47.493650];
     // Location point given in the study: Ankadivory site, commune of Ambohimanga (18.78 S / 47.57 E)
     var AMBOHIMANGA_LOCATION = [-18.78, 47.57];
@@ -1916,6 +1937,7 @@
     var KMEANS_CRS = "EPSG:32738";
     if (typeof proj4 !== "undefined") {
       proj4.defs(KMEANS_CRS, "+proj=utm +zone=38 +south +datum=WGS84 +units=m +no_defs");
+      proj4.defs("EPSG:2154", "+proj=lcc +lat_0=46.5 +lon_0=3 +lat_1=49 +lat_2=44 +x_0=700000 +y_0=6600000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs");
     }
     var KMEANS_CLASS_NAMES = ["", "", "", "", "", "", "", "", "", "", "", ""];
 
@@ -1982,7 +2004,6 @@
     var GOOGLE_TERRAIN_URL = "https://mt{s}/vt/lyrs=p&x={x}&y={y}&z={z}";
     var OSM_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
     var OSM_ATTR = '&copy; OpenStreetMap contributors';
-    var STUDY_AREA_STYLE = { color: "#b08968", weight: 2.5, fillColor: "#b08968", fillOpacity: 0.15 };
 
     var LEAFLET_OK = typeof L !== "undefined";
 
@@ -2036,26 +2057,44 @@
 
     /* ================= 3. ZONE MAP + KML ================= */
     var zoneMap = null;
-    var studyAreaLayer = null;
-    var studyAreaPromise = null;
+    var zoneControl = null;
 
-    function loadStudyArea() {
-      if (studyAreaPromise) return studyAreaPromise;
-      if (typeof shp === "undefined") {
-        studyAreaPromise = Promise.reject(new Error("shapefile library not loaded"));
-        return studyAreaPromise;
+    /* Première paire de coordonnées d'une géométrie GeoJSON */
+    function firstCoord(c) {
+      return typeof c[0] === "number" ? c : firstCoord(c[0]);
+    }
+    /* Applique fn à chaque paire de coordonnées d'une géométrie GeoJSON */
+    function mapCoords(c, fn) {
+      if (typeof c[0] === "number") return fn(c);
+      return c.map(function (x) { return mapCoords(x, fn); });
+    }
+
+    /* Lit un shapefile (base sans extension) avec la bibliothèque shapefile (.shp + .dbf) et renvoie
+       une FeatureCollection en WGS84. Les shapefiles du projet sont en Lambert-93 (EPSG:2154). */
+    function readShapefile(base) {
+      if (typeof shapefile === "undefined") {
+        return Promise.reject(new Error("shapefile library not loaded"));
       }
-      studyAreaPromise = shp(STUDY_AREA_SHP).then(function (geojson) {
-        return geojson;
+      return shapefile.read(base + ".shp", base + ".dbf").then(function (fc) {
+        var feats = (fc.features || []).filter(function (f) { return f.geometry; });
+        if (feats.length === 0) throw new Error("no geometry in the shapefile");
+        var c0 = firstCoord(feats[0].geometry.coordinates);
+        if (Math.abs(c0[0]) > 180 || Math.abs(c0[1]) > 90) {
+          feats.forEach(function (f) {
+            f.geometry.coordinates = mapCoords(f.geometry.coordinates, function (c) {
+              return proj4("EPSG:2154", "EPSG:4326", [c[0], c[1]]);
+            });
+          });
+        }
+        return { type: "FeatureCollection", features: feats };
       });
-      return studyAreaPromise;
     }
 
     function geojsonToKml(geojson) {
       function esc(t) {
         return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       }
-      var kml = '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>' + esc("ankadivory_study_area") + "</name>";
+      var kml = '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>' + esc("ambohimanga_rova_administrative_boundary") + "</name>";
       function ringToKml(ring) {
         return ring.map(function (c) { return c[0].toFixed(7) + "," + c[1].toFixed(7) + ",0"; }).join(" ");
       }
@@ -2083,28 +2122,39 @@
     if (LEAFLET_OK && zoneMapEl) {
       var zBase = baseMaps();
       zoneMap = L.map(zoneMapEl, { center: STUDY_AREA_CENTER, zoom: 13, layers: [zBase["OpenStreetMap"]] });
-      L.control.layers(zBase, null, { collapsed: true }).addTo(zoneMap);
+      zoneControl = L.control.layers(zBase, null, { collapsed: true }).addTo(zoneMap);
       L.circleMarker(STUDY_AREA_CENTER, { radius: 6, color: "#b08968", fillOpacity: 0.9 }).addTo(zoneMap);
       L.circleMarker(AMBOHIMANGA_LOCATION, { radius: 7, color: "#c1121f", weight: 2.5, fillColor: "#c1121f", fillOpacity: 0.9 })
         .bindPopup("<strong>Ankadivory ditched site</strong><br>Commune of Ambohimanga<br>Location: 18.78\u00b0 S / 47.57\u00b0 E")
         .addTo(zoneMap);
-      loadStudyArea().then(function (geojson) {
-        studyAreaLayer = L.geoJSON(geojson, { style: function () { return STUDY_AREA_STYLE; } });
-        studyAreaLayer.addTo(zoneMap);
-        zoneMap.fitBounds(studyAreaLayer.getBounds().pad(0.15));
-        var status = document.getElementById("zoneStatus");
-        if (status) status.textContent = "";
+    }
+
+    /* ================= 3b. ADMINISTRATIVE BOUNDARY — AMBOHIMANGA ROVA COMMUNE (SHAPEFILE) ================= */
+    var ADMIN_SHP = REPO_RAW + "Processings%20/Vector_data/Ambohimanga_rova";
+    var ADMIN_STYLE = { color: "#6d4c41", weight: 2.5, fillColor: "#6d4c41", fillOpacity: 0.2 };
+
+    if (LEAFLET_OK && zoneMapEl) {
+      var adminStatus = document.getElementById("rovaStatus");
+      readShapefile(ADMIN_SHP).then(function (fc) {
+        var adminLayer = L.geoJSON(fc, { style: function () { return ADMIN_STYLE; } });
+        adminLayer.addTo(zoneMap);
+        zoneMap.fitBounds(adminLayer.getBounds().pad(0.05));
         var kmlLink = document.getElementById("kmlDownload");
         if (kmlLink) {
-          var kml = geojsonToKml(geojson);
-          var blob = new Blob([kml], { type: "application/vnd.google-earth.kml+xml" });
+          var kmlText = geojsonToKml(fc);
+          var blob = new Blob([kmlText], { type: "application/vnd.google-earth.kml+xml" });
           kmlLink.href = URL.createObjectURL(blob);
           kmlLink.classList.remove("is-disabled");
           kmlLink.setAttribute("aria-disabled", "false");
         }
-      }).catch(function () {
-        var status = document.getElementById("zoneStatus");
-        if (status) status.textContent = "Study area shapefile could not be loaded.";
+        if (zoneControl) zoneControl.addOverlay(adminLayer, "Administrative boundary (Ambohimanga Rova)");
+        var zoomRova = document.getElementById("zoomRova");
+        if (zoomRova) zoomRova.addEventListener("click", function () {
+          zoneMap.fitBounds(adminLayer.getBounds().pad(0.15));
+        });
+        if (adminStatus) adminStatus.textContent = "";
+      }).catch(function (e) {
+        if (adminStatus) adminStatus.textContent = "Administrative boundary could not be loaded (" + e.message + ").";
       });
     }
 
@@ -2777,6 +2827,126 @@
       });
     }
 
+    /* ================= 7b. NDVI 2025 PLÉIADES HIRI (GEOTIFF) ON THE SITE AREA ================= */
+    var NDVI_TIF_2025_URL = NDVI_DIR + "2025/Pl%C3%A9aides%20HIRI/NDVI_2025_Ankadivory.tif";
+    var NDVI_STOPS = [
+      [0, [68, 106, 146]], [0.15, [156, 122, 63]], [0.3, [217, 179, 108]], [0.45, [232, 230, 160]],
+      [0.6, [181, 204, 122]], [0.75, [122, 165, 86]], [0.9, [74, 124, 89]], [1, [46, 92, 58]]
+    ];
+    var NDVI_CLASSES = [
+      { label: "Water / built-up", range: "< 0" },
+      { label: "Bare soils", range: "0 to 0.2" },
+      { label: "Sparse vegetation", range: "0.2 to 0.4" },
+      { label: "Moderate vegetation", range: "0.4 to 0.6" },
+      { label: "Dense vegetation", range: "\u2265 0.6" }
+    ];
+
+    /* Couleur d'une valeur NDVI, interpolée sur la rampe de la légende */
+    function ndviRgb(v) {
+      var t = (v + 1) / 2;
+      for (var i = 1; i < NDVI_STOPS.length; i++) {
+        if (t <= NDVI_STOPS[i][0]) {
+          var a = NDVI_STOPS[i - 1];
+          var b = NDVI_STOPS[i];
+          var f = (t - a[0]) / (b[0] - a[0]);
+          return [0, 1, 2].map(function (c) { return Math.round(a[1][c] + (b[1][c] - a[1][c]) * f); });
+        }
+      }
+      return NDVI_STOPS[NDVI_STOPS.length - 1][1];
+    }
+
+    /* Classe de végétation d'une valeur NDVI (index dans NDVI_CLASSES) */
+    function ndviClassOf(v) {
+      if (v < 0) return 0;
+      if (v < 0.2) return 1;
+      if (v < 0.4) return 2;
+      if (v < 0.6) return 3;
+      return 4;
+    }
+
+    function ndviRenderCanvas(r) {
+      var canvas = document.createElement("canvas");
+      canvas.width = r.width;
+      canvas.height = r.height;
+      var ctx = canvas.getContext("2d");
+      var img = ctx.createImageData(r.width, r.height);
+      for (var i = 0; i < r.vals.length; i++) {
+        var v = r.vals[i];
+        var o = i * 4;
+        if (v >= -1 && v <= 1) {
+          var rgb = ndviRgb(v);
+          img.data[o] = rgb[0];
+          img.data[o + 1] = rgb[1];
+          img.data[o + 2] = rgb[2];
+          img.data[o + 3] = 230;
+        } else {
+          img.data[o + 3] = 0; // NoData ou valeur hors plage : transparent
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return canvas.toDataURL();
+    }
+
+    function ndviStatsFor(r) {
+      var valid = 0, sum = 0, min = Infinity, max = -Infinity;
+      var counts = [0, 0, 0, 0, 0];
+      for (var i = 0; i < r.vals.length; i++) {
+        var v = r.vals[i];
+        if (!(v >= -1 && v <= 1)) continue;
+        valid++;
+        sum += v;
+        if (v < min) min = v;
+        if (v > max) max = v;
+        counts[ndviClassOf(v)]++;
+      }
+      return { valid: valid, mean: sum / valid, min: min, max: max, counts: counts };
+    }
+
+    function ndviShowStats(r) {
+      var el = document.getElementById("ndviStats");
+      if (!el) return;
+      var s = ndviStatsFor(r);
+      if (s.valid === 0) {
+        el.textContent = "No valid NDVI value in this raster.";
+        return;
+      }
+      var haPerPixel = r.pixelAreaM2 / 10000;
+      var pixelSize = Math.sqrt(r.pixelAreaM2).toFixed(1);
+      var rows = NDVI_CLASSES.map(function (c, i) {
+        var n = s.counts[i];
+        return '<tr><td>' + c.label + '</td><td class="num-col">' + c.range + '</td><td class="num-col">' +
+          (100 * n / s.valid).toFixed(1) + '%</td><td class="num-col">' + (n * haPerPixel).toFixed(2) + '</td></tr>';
+      }).join("");
+      el.innerHTML =
+        '<p><strong>Mean NDVI:</strong> ' + s.mean.toFixed(2) +
+        ' \u00b7 <strong>Min:</strong> ' + s.min.toFixed(2) +
+        ' \u00b7 <strong>Max:</strong> ' + s.max.toFixed(2) +
+        ' \u00b7 <strong>Valid pixels:</strong> ' + s.valid +
+        ' \u00b7 <strong>Pixel size:</strong> ' + pixelSize + ' m' +
+        ' \u00b7 <strong>Analysed area:</strong> ' + (s.valid * haPerPixel).toFixed(2) + ' ha</p>' +
+        '<div class="table-wrap"><table class="res-table"><thead><tr>' +
+        '<th>Vegetation class</th><th class="num-col">NDVI range</th>' +
+        '<th class="num-col">Share of pixels</th><th class="num-col">Area (ha)</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+    }
+
+    if (LEAFLET_OK && ndviMapEl && typeof GeoTIFF !== "undefined" && typeof proj4 !== "undefined") {
+      var ndviTifStatus = document.getElementById("ndviTifStatus");
+      fetch(NDVI_TIF_2025_URL).then(function (resp) {
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        return resp.arrayBuffer();
+      }).then(parseKmeansTiff).then(function (raster) {
+        var layer = L.imageOverlay(ndviRenderCanvas(raster), raster.bounds, { opacity: 0.9 });
+        layer.addTo(ndviMap);
+        if (ndviBar) addToggle(ndviBar, { label: "NDVI 2025 \u2014 Pl\u00e9iades HIRI (GeoTIFF)", color: "#2e5c3a", visible: true }, layer, ndviMap);
+        ndviMap.fitBounds(raster.bounds);
+        ndviShowStats(raster);
+        if (ndviTifStatus) ndviTifStatus.textContent = "";
+      }).catch(function (e) {
+        if (ndviTifStatus) ndviTifStatus.textContent = "NDVI 2025 GeoTIFF could not be loaded (" + e.message + ").";
+      });
+    }
+
     /* ================= 8. COUNTERS ================= */
     var counters = Array.prototype.slice.call(document.querySelectorAll(".stat .value"));
     var countersDone = false;
@@ -2842,25 +3012,6 @@
   </script>
 <style>
 /* ===== Very-high-resolution results ===== */
-.vhr-stage{position:relative;overflow:hidden;background:#fff;cursor:grab;user-select:none}
-.vhr-stage.grab{cursor:grabbing}
-.vhr-stage.box{cursor:crosshair}
-.vhr-stage img,.vhr-viewer .vhr-stage img{position:absolute;left:0;top:0;width:auto;height:auto;max-width:none;margin:0;border:0;border-radius:0;transform-origin:0 0;display:block;cursor:inherit}
-.vhr-inline{width:100%;max-width:980px;margin:.6rem auto;border-radius:10px;border:1px solid rgba(0,0,0,.12);aspect-ratio:1/1.04;touch-action:pan-y}
-.vhr-inline.zoomed{touch-action:none}
-.vhr-zrect{position:absolute;display:none;border:2px dashed #e0b400;background:rgba(255,235,0,.15);pointer-events:none;z-index:2}
-.vhr-ztools{display:inline-flex;align-items:center;gap:.3rem;margin-left:auto;flex-wrap:wrap}
-.vhr-ztools button{background:#fff;color:#1d2b22;border:1px solid rgba(0,0,0,.18);border-radius:8px;padding:.3rem .6rem;cursor:pointer;font:inherit;min-width:2.1rem;line-height:1.2}
-.vhr-ztools button:hover{background:#eef5ec}
-.vhr-ztools button.on{background:#7cc36b;border-color:#5aa64a;font-weight:700}
-.vhr-zpct{min-width:3.4rem;text-align:center;font-size:.85rem;font-variant-numeric:tabular-nums;opacity:.8}
-.vhr-hint{font-size:.8rem;opacity:.7;text-align:center;margin:0 0 .4rem}
-.vhr-lightbox{position:fixed;inset:0;background:rgba(12,18,14,.95);z-index:10000;display:none;flex-direction:column}
-.vhr-lightbox.on{display:flex}
-.vhr-lb-bar{display:flex;align-items:center;gap:.6rem;padding:.5rem .8rem;color:#fff;font-size:.88rem;flex-wrap:wrap}
-.vhr-lb-cap{flex:1;min-width:12rem}
-.vhr-lb-bar .vhr-zpct{color:#fff;opacity:1}
-.vhr-lb-stage{flex:1;touch-action:none}
 .vhr-map{height:580px;border-radius:10px;border:1px solid rgba(0,0,0,.12);margin:.4rem 0}
 .vhr-map .vhr-ovl{image-rendering:pixelated;image-rendering:crisp-edges}
 .vhr-opac{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem}
@@ -2876,9 +3027,6 @@
 .vhr-table th{background:rgba(47,93,63,.10)}
 .vhr-table td:first-child,.vhr-table th:first-child{text-align:left}
 .vhr-mean td{font-weight:700}
-.vhr-legend{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.82rem;margin:.4rem 0}
-.vhr-legend span{display:inline-flex;align-items:center;gap:.35rem}
-.vhr-legend i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid rgba(0,0,0,.2)}
 </style>
 <script>
 /* ===== Interactive map of the results ===== */
@@ -2923,7 +3071,6 @@ vhrMakeMap("vhrMlMap",["KMEANS","KNN","MLP"],"MLP");
 </script>
 </body>
 </html>
-
 
 
 
