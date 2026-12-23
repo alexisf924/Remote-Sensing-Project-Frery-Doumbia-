@@ -772,7 +772,7 @@
     <p class="subsection-intro">
       The study area is the fokontany of <strong>Ankadivory</strong>, in the
       Central Highlands of Madagascar (centre: <strong>-18.839199, 47.493650</strong>).
-      The map below shows its boundary (Ankadivory.shp shapefile) and the administrative boundary of the Ambohimanga Rova commune (adm3, Ambohimanga_rova.shp shapefile). It can be switched on or off with the layer control at the top right of the map.
+      The map below shows the administrative boundary of the Ambohimanga Rova commune (adm3, Ambohimanga_rova.shp shapefile). It can be switched on or off with the layer control at the top right of the map.
     </p>
     <div class="grid">
       <div class="card">
@@ -790,9 +790,9 @@
       <div class="card def-encart">
         <div class="num">KML</div>
         <h3>Files &amp; cartography</h3>
-        <p>Boundary of the study area, generated directly from the Ankadivory.shp shapefile.</p>
+        <p>Administrative boundary of the Ambohimanga Rova commune, generated directly from the Ambohimanga_rova.shp shapefile.</p>
         <p class="file-links">
-          <a id="kmlDownload" class="is-disabled" href="#" download="ankadivory_study_area.kml" aria-disabled="true">Download the study area (KML)</a>
+          <a id="kmlDownload" class="is-disabled" href="#" download="ambohimanga_rova_administrative_boundary.kml" aria-disabled="true">Download the administrative boundary (KML)</a>
           <a href="https://github.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-" target="_blank" rel="noopener">Shapefile and project data on GitHub</a>
         </p>
       </div>
@@ -802,7 +802,6 @@
       <div id="zoneMap" class="map"></div>
       <p class="map-status" id="zoneStatus" role="status"></p>
       <div class="legend" aria-label="Study area layers">
-        <span class="legend-item"><span class="legend-swatch" style="background:#b08968"></span>Study area: Ankadivory (Ankadivory.shp)</span>
         <span class="legend-item"><span class="legend-swatch" style="background:#6d4c41"></span>Administrative boundary: Ambohimanga Rova commune (Ambohimanga_rova.shp)</span>
       </div>
       <p class="map-status" id="rovaStatus" role="status"></p>
@@ -1869,7 +1868,6 @@
     /* ================= 0. CONFIG ================= */
     var REPO_RAW = "https://raw.githubusercontent.com/alexisf924/Remote-Sensing-Project-Frery-Doumbia-/main/";
     var CC_DIR = REPO_RAW + "Processings%20/Modified%20Data%20/Color%20Composite/";
-    var STUDY_AREA_SHP = REPO_RAW + "Ankadivory";
     var STUDY_AREA_CENTER = [-18.839199, 47.493650];
     // Location point given in the study: Ankadivory site, commune of Ambohimanga (18.78 S / 47.57 E)
     var AMBOHIMANGA_LOCATION = [-18.78, 47.57];
@@ -1947,7 +1945,6 @@
     var GOOGLE_TERRAIN_URL = "https://mt{s}/vt/lyrs=p&x={x}&y={y}&z={z}";
     var OSM_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
     var OSM_ATTR = '&copy; OpenStreetMap contributors';
-    var STUDY_AREA_STYLE = { color: "#b08968", weight: 2.5, fillColor: "#b08968", fillOpacity: 0.15 };
 
     var LEAFLET_OK = typeof L !== "undefined";
 
@@ -2002,8 +1999,6 @@
     /* ================= 3. ZONE MAP + KML ================= */
     var zoneMap = null;
     var zoneControl = null;
-    var studyAreaLayer = null;
-    var studyAreaPromise = null;
 
     /* Première paire de coordonnées d'une géométrie GeoJSON */
     function firstCoord(c) {
@@ -2036,17 +2031,11 @@
       });
     }
 
-    function loadStudyArea() {
-      if (studyAreaPromise) return studyAreaPromise;
-      studyAreaPromise = readShapefile(STUDY_AREA_SHP);
-      return studyAreaPromise;
-    }
-
     function geojsonToKml(geojson) {
       function esc(t) {
         return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       }
-      var kml = '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>' + esc("ankadivory_study_area") + "</name>";
+      var kml = '<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>' + esc("ambohimanga_rova_administrative_boundary") + "</name>";
       function ringToKml(ring) {
         return ring.map(function (c) { return c[0].toFixed(7) + "," + c[1].toFixed(7) + ",0"; }).join(" ");
       }
@@ -2079,24 +2068,6 @@
       L.circleMarker(AMBOHIMANGA_LOCATION, { radius: 7, color: "#c1121f", weight: 2.5, fillColor: "#c1121f", fillOpacity: 0.9 })
         .bindPopup("<strong>Ankadivory ditched site</strong><br>Commune of Ambohimanga<br>Location: 18.78\u00b0 S / 47.57\u00b0 E")
         .addTo(zoneMap);
-      loadStudyArea().then(function (geojson) {
-        studyAreaLayer = L.geoJSON(geojson, { style: function () { return STUDY_AREA_STYLE; } });
-        studyAreaLayer.addTo(zoneMap);
-        zoneMap.fitBounds(studyAreaLayer.getBounds().pad(0.15));
-        var status = document.getElementById("zoneStatus");
-        if (status) status.textContent = "";
-        var kmlLink = document.getElementById("kmlDownload");
-        if (kmlLink) {
-          var kml = geojsonToKml(geojson);
-          var blob = new Blob([kml], { type: "application/vnd.google-earth.kml+xml" });
-          kmlLink.href = URL.createObjectURL(blob);
-          kmlLink.classList.remove("is-disabled");
-          kmlLink.setAttribute("aria-disabled", "false");
-        }
-      }).catch(function () {
-        var status = document.getElementById("zoneStatus");
-        if (status) status.textContent = "Study area shapefile could not be loaded.";
-      });
     }
 
     /* ================= 3b. ADMINISTRATIVE BOUNDARY — AMBOHIMANGA ROVA COMMUNE (SHAPEFILE) ================= */
@@ -2108,6 +2079,15 @@
       readShapefile(ADMIN_SHP).then(function (fc) {
         var adminLayer = L.geoJSON(fc, { style: function () { return ADMIN_STYLE; } });
         adminLayer.addTo(zoneMap);
+        zoneMap.fitBounds(adminLayer.getBounds().pad(0.05));
+        var kmlLink = document.getElementById("kmlDownload");
+        if (kmlLink) {
+          var kmlText = geojsonToKml(fc);
+          var blob = new Blob([kmlText], { type: "application/vnd.google-earth.kml+xml" });
+          kmlLink.href = URL.createObjectURL(blob);
+          kmlLink.classList.remove("is-disabled");
+          kmlLink.setAttribute("aria-disabled", "false");
+        }
         if (zoneControl) zoneControl.addOverlay(adminLayer, "Administrative boundary (Ambohimanga Rova)");
         var zoomRova = document.getElementById("zoomRova");
         if (zoomRova) zoomRova.addEventListener("click", function () {
@@ -2973,9 +2953,4 @@
   </script>
 </body>
 </html>
-
-
-
-
-
           
