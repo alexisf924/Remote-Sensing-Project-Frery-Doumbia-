@@ -2191,6 +2191,17 @@
         status: "candidate",
         source: "Pléiades 1A (25/04/2025)",
         imageId: PLEIADES_REFERENCE.id
+      },
+      {
+        // Site 2 : site royal. Coordonnées = centre du contour VHR (overlays.json, 22 points),
+        // rayon = rayon d'un cercle de même surface (4,46 ha)
+        // 18°46'30.8" S, 47°32'43.1" E
+        name: "Site 2 (royal)",
+        coords: [-18.775212, 47.545315],
+        radius: 120,
+        type: "royal",
+        status: "candidate",
+        source: "VHR processing (Site 2)"
       }
       // Autres sites détectés sur la même image : copier le modèle ci-dessous
       // { name: "Nom du site", coords: [latitude, longitude], radius: 100,
@@ -3071,9 +3082,6 @@ vhrMakeMap("vhrMlMap",["KMEANS","KNN","MLP"],"MLP");
 </script>
 </body>
 </html>
-
-
-
 
 
 
