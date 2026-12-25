@@ -1645,117 +1645,6 @@
       <p>Overall accuracy with the 9 detailed classes, and with 5 broad classes (trees / low vegetation / bare soil / built-up / water). With RGB images only, the classes that look alike (green rice fields and grass, flooded rice fields and dark shrubland) are often confused; the values are orders of magnitude, as there are only one or two control areas per class.</p>
       <div class="vhr-table-wrap"><table class="vhr-table"><thead><tr><th>Image</th><th>KNN – 9 classes</th><th>MLP – 9 classes</th><th>KNN – 5 classes</th><th>MLP – 5 classes</th><th>MLP kappa</th></tr></thead><tbody><tr><td>Site 1 – 2016</td><td>46 %</td><td>47 %</td><td>62 %</td><td>68 %</td><td>0.39</td></tr><tr><td>Site 1 – 2020</td><td>43 %</td><td>42 %</td><td>80 %</td><td>76 %</td><td>0.33</td></tr><tr><td>Site 1 – 2026</td><td>36 %</td><td>39 %</td><td>59 %</td><td>63 %</td><td>0.30</td></tr><tr><td>Site 2 – 2016</td><td>82 %</td><td>81 %</td><td>87 %</td><td>86 %</td><td>0.78</td></tr><tr><td>Site 2 – 2020</td><td>31 %</td><td>42 %</td><td>47 %</td><td>53 %</td><td>0.32</td></tr><tr><td>Site 2 – 2026</td><td>66 %</td><td>72 %</td><td>82 %</td><td>82 %</td><td>0.68</td></tr><tr><td>Site 3 – 2016</td><td>29 %</td><td>30 %</td><td>60 %</td><td>56 %</td><td>0.14</td></tr><tr><td>Site 3 – 2020</td><td>51 %</td><td>55 %</td><td>71 %</td><td>70 %</td><td>0.47</td></tr><tr><td>Site 3 – 2026</td><td>59 %</td><td>61 %</td><td>75 %</td><td>75 %</td><td>0.53</td></tr><tr><td>Site 4 – 2016</td><td>53 %</td><td>54 %</td><td>63 %</td><td>64 %</td><td>0.45</td></tr><tr><td>Site 4 – 2020</td><td>35 %</td><td>37 %</td><td>51 %</td><td>52 %</td><td>0.27</td></tr><tr><td>Site 4 – 2026</td><td>58 %</td><td>59 %</td><td>62 %</td><td>61 %</td><td>0.52</td></tr><tr><td>Site 5 – 2016</td><td>63 %</td><td>47 %</td><td>67 %</td><td>54 %</td><td>0.34</td></tr><tr><td>Site 5 – 2020</td><td>55 %</td><td>55 %</td><td>59 %</td><td>61 %</td><td>0.47</td></tr><tr><td>Site 5 – 2026</td><td>57 %</td><td>60 %</td><td>74 %</td><td>77 %</td><td>0.52</td></tr><tr><td>Site 6 – 2016</td><td>52 %</td><td>61 %</td><td>69 %</td><td>76 %</td><td>0.52</td></tr><tr><td>Site 6 – 2020</td><td>56 %</td><td>64 %</td><td>85 %</td><td>91 %</td><td>0.55</td></tr><tr><td>Site 6 – 2026</td><td>68 %</td><td>59 %</td><td>74 %</td><td>73 %</td><td>0.51</td></tr><tr><td>Site 7 – 2016</td><td>36 %</td><td>45 %</td><td>39 %</td><td>48 %</td><td>0.32</td></tr><tr><td>Site 7 – 2020</td><td>62 %</td><td>67 %</td><td>80 %</td><td>83 %</td><td>0.60</td></tr><tr><td>Site 7 – 2026</td><td>42 %</td><td>50 %</td><td>58 %</td><td>61 %</td><td>0.40</td></tr><tr class='vhr-mean'><td>Mean (21 images)</td><td>52 %</td><td>54 %</td><td>67 %</td><td>68 %</td><td>0.45</td></tr></tbody></table></div>
     </div>
-
-    <!-- ===== CA-MARKOV RESULTS ===== -->
-    <h3 class="subsection-title" id="camarkov-results">CA-Markov modelling — results (2016–2026, scenarios to 2076)</h3>
-    <p class="subsection-intro">The CA-Markov model was run at two scales. The main model covers the whole study zone (9.5 × 5.5 km) with Sentinel-2 at 10 m over eleven dry seasons (2016–2026), which gives consistent maps from one year to the next and enough years to test the climate. A second, exploratory model uses the very-high-resolution classes (0.3–1 m) of the seven ditched sites. Both models were checked against an independent date before being used for projections, and the projections are presented as scenarios, not as forecasts.</p>
-    <p class="subsection-intro">The approach follows five steps: <strong>(1)</strong> map the land cover of every year with Sentinel-2, using the very-high-resolution classes of the sites as training examples; <strong>(2)</strong> build the CA-Markov model, which says how much land changes (Markov chain), where it is most likely to change (suitability) and how changes spread to neighbouring cells (cellular automaton); <strong>(3)</strong> check the model against an independent date before any projection; <strong>(4)</strong> test whether the climate, other explanatory variables or another suitability method improve it; <strong>(5)</strong> project three scenarios from 2031 to 2076.</p>
-    <div class="grid">
-      <div class="card def-encart"><div class="num">1</div><h3>Land-cover series</h3><p>Sentinel-2 L2A images of July–September (the heart of the dry season, the same window every year) are combined into one cloud-free median image per year, 2016 to 2026. A classifier trained on the very-high-resolution classes of the sites (tree-crown mask and MLP classes, aggregated to 10 m) maps three classes: trees, low vegetation and rice fields, bare soil and built-up. Its accuracy on sites left out of the training is 65 % (kappa 0.33). As about a quarter of the cells change class from one year to the next, mostly through classification error, the maps are averaged over three years: 2016–2018, 2020–2022 and 2024–2026.</p></div>
-      <div class="card def-encart"><div class="num">2</div><h3>Model</h3><p>The Markov transition matrix, converted to an annual matrix, gives the quantity of each change. Its location follows a suitability surface (logistic regression on the neighbourhood, the distance to each class, elevation and slope from the Copernicus 30 m elevation model) multiplied by a 5 × 5 contiguity filter recomputed every year, as in the TerrSet CA_MARKOV module.</p></div>
-      <div class="card def-encart"><div class="num">3</div><h3>Climate variables</h3><p>Monthly rainfall CHIRPS v3 (1991–2026) and temperature NASA POWER give, for every year: the standardised rainfall index of the rainy season (SPI, November–April), the length of the dry season (Gaussen dry months, P &lt; 2T) and the maximum temperature of the hot season (October–March). Their effect on the annual tree losses and gains was measured on the ten annual transitions, with a correction for the number of images per year. Burned areas (MODIS, 500 m) were tested but detect almost nothing over the zone and were not used.</p></div>
-      <div class="card def-encart"><div class="num">4</div><h3>Very-high-resolution model</h3><p>For each site (600 m window), the MLP classes grouped into four classes, with the trees taken from the tree-crown mask, are modelled from 2016 to 2026. The image dates fall in different seasons (wet season in February 2020) and come from different sensors, so this model is exploratory; its climate scenarios use a simple assumption (tree losses and regrowth proportional to the rainfall of the rainy season) instead of a measured effect.</p></div>
-    </div>
-    <div class="card def-encart">
-      <div class="num">✓</div>
-      <h3>Validation against an independent date</h3>
-      <p>Calibrated on the first period, each model simulates the last date, which is compared with the observed map. A model is only useful if it does better than the <strong>no-change map</strong> (the earlier map kept as it is), the reference test in land-change modelling.</p>
-      <div class="vhr-table-wrap"><table class="vhr-table"><thead><tr><th>Model</th><th>Test</th><th>Simulated map: agreement / kappa</th><th>No-change map: agreement / kappa</th><th>Figure of merit</th></tr></thead><tbody>
-        <tr><td>Sentinel-2, whole zone</td><td>2017 → 2021 calibrates, 2025 simulated</td><td>71.8 % / 0.46</td><td>76.0 % / 0.54</td><td>23 %</td></tr>
-        <tr><td>Very-high-resolution classes, 7 sites</td><td>2016 → 2020 calibrates, 2026 simulated</td><td>kappa −0.04 to 0.23</td><td>kappa −0.03 to 0.26</td><td>16 to 31 %</td></tr>
-      </tbody></table></div>
-      <p class="vhr-caption">Neither model beats the no-change map; for Sentinel-2 this holds even when the comparison is made on 30 m or 100 m cells. The real changes over 2016–2026 are small compared with the error of the input maps (65 to 68 % accuracy), so keeping the map unchanged is already right for most cells. The figures of merit (agreement on the changes themselves) are within the usual range of land-change models.</p>
-    </div>
-    <div class="card def-encart">
-      <div class="num">☂</div>
-      <h3>Climate of the period and measured effect</h3>
-      <p>Normals 1992–2020: about 1,400 mm of rain in the rainy season, about 100 mm in the dry season, 5.5 dry months and 26.1 °C of maximum temperature in the hot season. The period includes two marked droughts, 2017 (SPI −2.0) and 2025 (SPI −1.7, also the hottest year, 27.7 °C), and one wet year, 2019 (SPI +1.4).</p>
-      <div class="vhr-table-wrap"><table class="vhr-table"><thead><tr><th>Climate variable</th><th>Effect on annual tree losses (p)</th><th>Effect on annual tree gains (p)</th></tr></thead><tbody>
-        <tr><td>Rainfall of the rainy season (SPI)</td><td>0.97</td><td>0.79</td></tr>
-        <tr><td>Length of the dry season (Gaussen)</td><td>0.58</td><td>0.97</td></tr>
-        <tr><td>Maximum temperature of the hot season</td><td>0.37</td><td>0.24</td></tr>
-      </tbody></table></div>
-      <p class="vhr-caption">No climate variable has a significant effect (p &lt; 0.05) on the tree dynamics of 2016–2026. With ten annual transitions the test can miss a moderate effect: the effect is not detected rather than absent. The dry and wet scenarios therefore use the bounds of the 95 % confidence interval of the measured effect, applied to the mean index of the driest and of the wettest third of the rainy seasons since 1992.</p>
-    </div>
-    <div class="card def-encart">
-      <div class="num">±</div>
-      <h3>Robustness tests: more variables and another suitability method</h3>
-      <p>Ten further variables that could explain where trees appear or disappear were added to the suitability surface: distance to roads, to paths, to waterways and to buildings, building density, distance to villages, population (WorldPop 2020), distance to the Royal Hill of Ambohimanga, topographic wetness index and slope orientation (northness). The logistic regression was also replaced by a Random Forest, which can capture non-linear effects and interactions between variables. Each version was run through the same validation (2017 → 2021 calibrates, 2025 simulated).</p>
-      <div class="vhr-table-wrap"><table class="vhr-table"><thead><tr><th>Suitability model</th><th>Agreement</th><th>Kappa</th><th>Figure of merit</th></tr></thead><tbody>
-        <tr><td>Logistic regression, initial variables (model used)</td><td>71.8 %</td><td>0.460</td><td>23.2 %</td></tr>
-        <tr><td>Logistic regression, + 10 variables</td><td>71.8 %</td><td>0.461</td><td>23.3 %</td></tr>
-        <tr><td>Random Forest, initial variables</td><td>71.8 %</td><td>0.460</td><td>23.2 %</td></tr>
-        <tr><td>Random Forest, + 10 variables</td><td>71.9 %</td><td>0.464</td><td>23.5 %</td></tr>
-        <tr><td>No-change map (reference)</td><td>76.0 %</td><td>0.535</td><td>–</td></tr>
-      </tbody></table></div>
-      <p class="vhr-caption">None of these versions improves the model in a meaningful way, and none beats the no-change map. The Random Forest places 89 % of the simulated changes at the same cells as the logistic regression. The strongest factor remains the distance to existing trees, followed by the share of trees in the neighbourhood: new trees mostly appear next to existing ones. The simpler model (logistic regression, initial variables) is therefore kept, and the results do not depend on the choice of method.</p>
-    </div>
-    <div class="card def-encart">
-      <div class="num">%</div>
-      <h3>Tree cover of the whole zone — observed and projected (Sentinel-2)</h3>
-      <div class="vhr-table-wrap"><table class="vhr-table"><thead><tr><th>Observed</th><th>2016–2018</th><th>2020–2022</th><th>2024–2026</th></tr></thead><tbody>
-        <tr><td>Share of trees</td><td>8.9 %</td><td>8.9 %</td><td>10.4 %</td></tr>
-      </tbody></table></div>
-      <div class="vhr-table-wrap"><table class="vhr-table"><thead><tr><th>Scenario</th><th>2031</th><th>2036</th><th>2046</th><th>2056</th><th>2066</th><th>2076</th></tr></thead><tbody>
-        <tr><td>Trend</td><td>11.1 %</td><td>11.6 %</td><td>12.1 %</td><td>12.4 %</td><td>12.6 %</td><td>12.7 %</td></tr>
-        <tr><td>Dry</td><td>9.6 %</td><td>9.2 %</td><td>8.7 %</td><td>8.5 %</td><td>8.4 %</td><td>8.3 %</td></tr>
-        <tr><td>Wet</td><td>13.6 %</td><td>15.6 %</td><td>18.3 %</td><td>19.9 %</td><td>20.9 %</td><td>21.5 %</td></tr>
-      </tbody></table></div>
-      <p class="vhr-caption">About 65 % of the cells wooded in 2016–2018 are still wooded in 2024–2026: losses and regrowth largely balance each other at the scale of the zone. In every scenario the curves flatten over time and approach a balance (about 12.8 % of trees in the trend scenario, 8.3 % in the dry one and 22 % in the wet one): this is a property of the Markov chain, which assumes that the transition rates of 2017–2025 stay the same for fifty years. Beyond ten years the projections are exploratory scenarios (“if the trends of 2017–2025 continued…”), not forecasts: they cannot be checked against observations.</p>
-    </div>
-    <div class="card def-encart">
-      <div class="num">◎</div>
-      <h3>Inside the ditches and around them (observed, Sentinel-2)</h3>
-      <p>Only the three largest sites cover enough 10 m cells for this comparison (136 to 446 cells inside the outline); the ring is the band of 250 m around the ditch.</p>
-      <div class="vhr-table-wrap"><table class="vhr-table"><thead><tr><th>Site</th><th>Trees inside: 2016–2018 → 2020–2022 → 2024–2026</th><th>Trees in the 250 m ring: same periods</th></tr></thead><tbody>
-        <tr><td>Site 1</td><td>10.4 % → 29.7 % → 34.9 %</td><td>6.7 % → 3.5 % → 6.1 %</td></tr>
-        <tr><td>Site 2</td><td>15.5 % → 9.2 % → 10.8 %</td><td>5.6 % → 4.8 % → 3.5 %</td></tr>
-        <tr><td>Site 5</td><td>22.1 % → 13.2 % → 9.6 %</td><td>24.8 % → 18.6 % → 18.3 %</td></tr>
-      </tbody></table></div>
-      <p class="vhr-caption">At Sites 2 and 5 the trees decrease inside the ditch as much as around it. At Site 1 the increase inside the ditch is not confirmed by the 0.3 m images, which show a decrease. The projections inside the ditches are not shown: on so few cells they change too much from one scenario to another to be reliable.</p>
-    </div>
-    <div class="card def-encart">
-      <div class="num">VHR</div>
-      <h3>Exploratory model of the sites — share of tree crowns</h3>
-      <div class="vhr-table-wrap"><table class="vhr-table"><thead><tr><th>Site</th><th>2016</th><th>2026</th><th>2036 trend</th><th>2036 dry</th><th>2036 wet</th></tr></thead><tbody>
-        <tr><td>Site 1</td><td>8.7 %</td><td>5.1 %</td><td>3.6 %</td><td>2.5 %</td><td>5.3 %</td></tr>
-        <tr><td>Site 2</td><td>13.8 %</td><td>5.6 %</td><td>4.1 %</td><td>2.8 %</td><td>5.9 %</td></tr>
-        <tr><td>Site 3</td><td>4.2 %</td><td>4.7 %</td><td>3.7 %</td><td>2.8 %</td><td>4.9 %</td></tr>
-        <tr><td>Site 4</td><td>12.7 %</td><td>4.3 %</td><td>3.5 %</td><td>2.4 %</td><td>5.1 %</td></tr>
-        <tr><td>Site 5</td><td>17.4 %</td><td>8.2 %</td><td>6.0 %</td><td>4.2 %</td><td>8.2 %</td></tr>
-        <tr><td>Site 6</td><td>8.5 %</td><td>3.8 %</td><td>2.8 %</td><td>2.0 %</td><td>3.8 %</td></tr>
-        <tr><td>Site 7</td><td>9.9 %</td><td>5.6 %</td><td>4.5 %</td><td>3.3 %</td><td>6.1 %</td></tr>
-      </tbody></table></div>
-      <p class="vhr-caption">Share of the 600 m window. The 2026 column is the most recent image of each site (2022 for Sites 1 and 4). At Site 4 the built-up area of the projection (about 10 %) comes from the short 2016–2022 interval between two different seasons and should not be read as real urban growth.</p>
-    </div>
-    <div class="card def-encart map-encart vhr-mapcard" id="vhr-cm-map-card">
-      <div class="num">MAP</div>
-      <h3>Interactive map — CA-Markov projections</h3>
-      <p>Choose <strong>Whole zone (Sentinel-2)</strong> for the observed land cover of the three periods and the projections of the main model (2031 to 2076, three scenarios), or a <strong>site</strong> for the exploratory very-high-resolution model. Change the <strong>transparency</strong> to compare with the image underneath, and <strong>click a cell</strong> to read its class.</p>
-      <div class="map-actions" style="margin:.8rem 0;">
-        <select id="vhrCmMapSite" class="chip" aria-label="Site or zone"></select>
-        <select id="vhrCmMapTrt" class="chip" aria-label="Layer"></select>
-        <select id="vhrCmMapDate" class="chip" aria-label="Date"></select>
-        <label class="vhr-opac">Transparency <input id="vhrCmMapOpac" type="range" min="0" max="100" value="100"></label>
-        <select id="vhrCmMapBase" class="chip" aria-label="Background"><option value="sat">Satellite image</option><option value="osm">Street map</option></select>
-      </div>
-      <div id="vhrCmMap" class="vhr-map"></div>
-      <div id="vhrCmMapLegend" class="vhr-maplegend"></div>
-    </div>
-    <div class="card def-encart">
-      <div class="num">!</div>
-      <h3>What the CA-Markov shows</h3>
-      <ul>
-        <li><strong>No net loss of tree cover at the scale of the zone</strong> between 2016 and 2026 (8.9 % → 10.4 %): losses and regrowth balance each other.</li>
-        <li><strong>The landscape is dominated by persistence.</strong> The real changes are smaller than the error of the maps, which is why the no-change map does better than the model.</li>
-        <li><strong>No climate effect is detected</strong> over the period, despite the droughts of 2017 and 2025: the tree dynamics seem driven more by land use (clearing, plantations, fallows) than by the year-to-year climate. This remains to be checked in the field.</li>
-        <li><strong>The result does not depend on the method.</strong> Ten more explanatory variables and a Random Forest suitability model give the same validation scores as the simple model.</li>
-        <li><strong>Long-term projections are scenarios.</strong> If the trends of 2017–2025 continued, the tree cover of the zone would level off at about 12–13 %; it would fall slightly to about 8 % under drier conditions and could double under wetter ones. These figures show the range of possible paths, not a prediction.</li>
-        <li><strong>The protective role of the ditches (Hypothesis 3) is not demonstrated</strong>: at Sites 2 and 5 the trees decrease inside the ditches as much as around them.</li>
-        <li><strong>The two scales differ.</strong> Around the hilltop sites, the 0.3–1 m images show a loss of individual tree crowns (median of the seven windows from 9.9 % in 2016 to 5.1 % in 2026), while the 10 m tree cover of the whole zone is stable or slightly increasing: isolated trees can disappear on the hills while groves or plantations progress elsewhere.</li>
-      </ul>
-      <p class="vhr-caption">Perspectives: field control points to improve the input maps, a longer series (Landsat since the 1990s) to capture slower changes and test the climate over more years, and land-use data (local fires, eucalyptus plantations), probably the main drivers of the changes.</p>
-    </div>
   </section>
 
   <!-- ===== DATA FUSION ===== -->
@@ -3212,9 +3101,7 @@ function vhrMakeMap(P,KEYS,DEF){
   const el=document.getElementById(P); if(!el||typeof L==="undefined") return;
   const QH="0000000802100d041a12062417082f1c0a39220c43270e4d2c105831126236146c35166a341868331a66321c64311e6230215f2f235d2e255b2d27592c29572b2b552a2d53292f5128314f27334d26354b253749243947233b45223d43213f411f413f1e433d1d453b1c47391b49371a4b35194d33184f3117512f16532d15552b145729135927125b25115d23105f210f621e0e641c0d661a0c68180b6a160a6c14096e1208701007720e06740c05760a047808037a06027c04017e020080000482020884040c8606108808148a0a188c0c1c8e0e2090102492122894142c9615309817349a19389c1b3c9e1d40a01f44a22148a4234ca62550a82754aa2958ac2b5cae2d60b02f64b23168b4336cb63570b83774ba3978bc3b7cbe3d80c03e83c14087c3428bc5448fc74693c94897cb4a9bcd4c9fcf4ea3d150a7d352abd554afd756b3d958b7db5abbdd5cbfdf5ec3e160c7e362cbe564cfe766d3e968d7eb69dbed6bdfef6de3f16fe7f371ebf573eff775f3f977f7fb79fbfd7bffff7dfffd7bfefa79fef877fdf575fdf373fdf071fcee6ffcec6dfbe96bfbe769fbe468fae266fae064fadd62f9db60f9d85ef8d65cf8d35af8d158f7cf56f7cc54f6ca52f6c750f6c54ef5c24cf5c04af4be48f4bb46f4b944f3b642f3b440f2b23ef2af3df2ad3bf1aa39f1a837f1a535f0a333f0a131ef9e2fef9c2def992bee9729ee9427ed9225ed9023ed8d21ec8b1fec881deb861beb8319eb8117ea7f15ea7c14ea7a12e97710e9750ee8730ce8700ae86e08e76b06e76904e66602e66400e76100e85e00e85b00e95800ea5400eb5100eb4e00ec4b00ed4800ee4500ef4200ef3e00f03b00f13800f23500f23200f32f00f42c00f52900f62600f62200f71f00f81c00f91900fa1600fa1300fb1000fc0c00fd0900fd0600fe0300ff0000fd0003fb0006f90009f6000cf4000ff20012f00015ee0018ec001aea001de80020e60023e30026e10029df002cdd002fdb0032d90035d70038d4003bd2003ed00041ce0044cc0046ca0049c8004cc6004fc40052c10055bf0058bd005bbb005e", QUANT=[]; for(let i=0;i<256;i++) QUANT.push([parseInt(QH.substr(i*6,2),16),parseInt(QH.substr(i*6+2,2),16),parseInt(QH.substr(i*6+4,2),16)]);
   const LAB={ExG:"Vegetation index ExG",ACP1:"PCA — component 1",ACP2:"PCA — component 2",ACP3:"PCA — component 3",MNF1:"MNF — component 1",MNF2:"MNF — component 2",MNF3:"MNF — component 3",
-    CLUSTER:"CLUSTER classification (TerrSet)",ISOCLUST:"ISOCLUST classification (TerrSet)",CHGT_ARBRES:"Tree-cover change",KMEANS:"K-Means (10 classes)",KNN:"KNN supervised classification",MLP:"MLP neural network",
-    S2LC:"Sentinel-2 land cover (3-year average)",CAS2_TREND:"CA-Markov Sentinel-2 — trend scenario",CAS2_DRY:"CA-Markov Sentinel-2 — dry scenario",CAS2_WET:"CA-Markov Sentinel-2 — wet scenario",
-    CAMLP_TREND:"CA-Markov VHR classes — trend scenario",CAMLP_DRY:"CA-Markov VHR classes — dry scenario",CAMLP_WET:"CA-Markov VHR classes — wet scenario"};
+    CLUSTER:"CLUSTER classification (TerrSet)",ISOCLUST:"ISOCLUST classification (TerrSet)",CHGT_ARBRES:"Tree-cover change",KMEANS:"K-Means (10 classes)",KNN:"KNN supervised classification",MLP:"MLP neural network"};
   const map=L.map(el,{maxZoom:22,zoomSnap:0.25,zoomDelta:0.5,wheelPxPerZoomLevel:90});
   const sat=L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:19,maxZoom:22,attribution:"Imagery &copy; Esri, Maxar, Earthstar Geographics"});
   const osm=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxNativeZoom:19,maxZoom:22,attribution:"&copy; OpenStreetMap contributors"});
@@ -3240,15 +3127,14 @@ function vhrMakeMap(P,KEYS,DEF){
     else{let bi=0,bd=1e9;for(let i=0;i<256;i++){const q=QUANT[i],dd=(q[0]-d[0])**2+(q[1]-d[1])**2+(q[2]-d[2])**2;if(dd<bd){bd=dd;bi=i;}}
       const v=cur.vmin+bi/255*(cur.vmax-cur.vmin); txt="<b>"+(LAB[sTrt.value]||sTrt.value)+"</b> ≈ "+v.toFixed(3)+(bi===0||bi===255?" (at the end of the display range)":"");}
     L.popup().setLatLng(e.latlng).setContent(sSite.value+" · "+sDate.value+"<br>"+txt).openOn(map);});
-  fetch("VHR_results/map/overlays.json?v=20261224a").then(r=>r.json()).then(j=>{M=j;
+  fetch("VHR_results/map/overlays.json?v=20261223b").then(r=>r.json()).then(j=>{M=j;
     Object.entries(M.outlines).forEach(([n,pts])=>{L.polygon(pts,{color:"#000",weight:4,fill:false,interactive:false}).addTo(map);
       L.polygon(pts,{color:"#ffeb00",weight:2,fill:false,interactive:false}).addTo(map).bindTooltip(n,{permanent:true,direction:"right",offset:[14,0],className:"vhr-sitelab"});});
-    fill(sSite,Object.keys(M.sites).filter(s=>!KEYS||Object.keys(M.sites[s]).some(k=>KEYS.includes(k)))); sSite.onchange=onSite; sTrt.onchange=onTrt; sDate.onchange=onDate; onSite();
+    fill(sSite,Object.keys(M.sites)); sSite.onchange=onSite; sTrt.onchange=onTrt; sDate.onchange=onDate; onSite();
     new IntersectionObserver((en,o)=>{if(en[0].isIntersecting){map.invalidateSize();if(cur)map.fitBounds(cur.bounds);o.disconnect();}}).observe(el);});
 }
-vhrMakeMap("vhrMap",["ExG","ACP1","ACP2","ACP3","MNF1","MNF2","MNF3","CLUSTER","ISOCLUST","CHGT_ARBRES","KMEANS","KNN","MLP"]);
+vhrMakeMap("vhrMap");
 vhrMakeMap("vhrMlMap",["KMEANS","KNN","MLP"],"MLP");
-vhrMakeMap("vhrCmMap",["S2LC","CAS2_TREND","CAS2_DRY","CAS2_WET","CAMLP_TREND","CAMLP_DRY","CAMLP_WET"],"CAS2_TREND");
 </script>
 </body>
 </html>
