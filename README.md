@@ -11,7 +11,13 @@ The folder "Processings" contains all unprocessed master data and processed data
 - The folder "WebGIS" contain the link to access in real time to the web page of the project and the HTML file of the website 
 
 - The folder "Informations" contain the Word documents with the informations of the project and the workflow of the project with the Diagram of the methodology and the explication of the methodology
+### Processing
 
+| Part | Processing Type |
+| :--- | :--- |
+| **1. [Remote Sensing](./remote_sensing)** | vegetation spectral indices, PCA, and MNF. |
+| **2. [Data Analysis](./data_analysis)** | Algorithms of Clustering (Isocluster , K-Means) , Machine Learning algorithm of unsupervised classification (K-Means , K-Nearest Neighbors) and supervised classification (Random Forest) , Deep Learning algorithm of classification (Multi-layer Perceptron) and Deep Learning algorithm of prediction |
+| **3. Data Fusion** | Using of data like pluviometric data , population data , topographic data , Land surface temperature data  |
 ### Data Download
 
 To fetch only the data file or folder using Git (without downloading the full repository history):
