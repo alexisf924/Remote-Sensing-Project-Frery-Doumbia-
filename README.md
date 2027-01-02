@@ -15,6 +15,8 @@ The folder "Processings" contains all unprocessed master data and processed data
 
 ## About
 
+## About
+
 ### Sources and License
 
 | Item | Origin / Details | License | Link |
@@ -24,6 +26,17 @@ The folder "Processings" contains all unprocessed master data and processed data
 | Pléiades 1A & 1B (2025) | Airbus DS / CNES — 2025 acquisitions | Specific license (e.g., academic, commercial, or sample) | [Pléiades Documentation](https://www.airbus.com/) |
 | WorldPop data (2016 and 2026) | WorldPop (University of Southampton) — 2016 and 2026 demographic grids | CC BY 4.0 | [WorldPop Portal](https://www.worldpop.org/) |
 | GHSL data | European Commission / JRC — *Global Human Settlement Layer* (layer/epoch to be specified) | CC BY 4.0 | [GHSL Portal](https://human-settlement.emergency.copernicus.eu/) |
+| MODIS data (2016, 2020, and 2026) | NASA / USGS — *Moderate Resolution Imaging Spectroradiometer* (product to be specified, e.g., LST, NDVI) | NASA Open Data (public domain / free to use) | [NASA Earthdata MODIS](https://www.earthdata.nasa.gov/data/instruments/modis) |
 | ECOSTRESS data (2016, 2020, and 2026) | NASA / JPL — thermal products (dry season and rest of the year) | NASA Open Data (public domain / free to use) | [ECOSTRESS Portal](https://ecostress.jpl.nasa.gov/) |
 | CHIRPS rainfall data | Climate Hazards Center (UC Santa Barbara) — precipitation estimates (version/period to be specified) | Public domain / CC BY 4.0 (depending on version) | [CHIRPS Portal](https://www.chc.ucsb.edu/data/chirps3) |
 | SRTM 30m topographic data | NASA / USGS — *Shuttle Radar Topography Mission* (~30 m / 1 arc-second resolution) | NASA Open Data (public domain / free to use) | [NASA Earthdata SRTM](https://www.earthdata.nasa.gov/topics/land-surface/shuttle-radar-topography-mission-srtm) |
+
+> **Attribution:**
+> - **VHR Imagery (Wayback 2016/2017, 2020, 2026):** Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community — accessed via [ArcGIS Living Atlas World Imagery Wayback](https://livingatlas.arcgis.com/wayback/).
+> - Contains Pléiades 1A/1B data — © CNES 2025, Distribution Airbus DS. All rights reserved.
+> - Demographic data from **WorldPop** (2016, 2026), University of Southampton, used under the **CC BY 4.0** license.
+> - Data from the **Global Human Settlement Layer (GHSL)**, European Commission / Joint Research Centre (JRC), used under the **CC BY 4.0** license.
+> - **MODIS** data (2016, 2020, 2026) provided by **NASA / USGS** via LP DAAC (public domain / free to use).
+> - **ECOSTRESS** data (2016, 2020, 2026 — dry season and rest of the year) provided by **NASA / JPL** via LP DAAC.
+> - **CHIRPS** rainfall data provided by the **Climate Hazards Center (UC Santa Barbara)** (public domain / CC BY 4.0 depending on the version).
+> - **SRTM 30m** topographic data provided by **NASA / USGS** (public domain / free to use).
