@@ -31,6 +31,8 @@ To fetch only the data file or folder using Git (without downloading the full re
 
 # Link for the access of the website
 - The access at the webGIS is possible with this link : https://alexisf924.github.io/Frery_Alexis_Doumbia_Matie_Gadal_Sebastien_Aix_Marseille_Universite_UMR_ESPACE_2026/
+## About
+
 ### Sources and License
 
 | Item | Origin / Details | License | Link |
@@ -38,6 +40,7 @@ To fetch only the data file or folder using Git (without downloading the full re
 | Main project code | Repository authors | MIT | [LICENSE](./LICENSE) |
 | VHR imagery — Wayback (2016/2017, 2020, 2026) | Esri Living Atlas — World Imagery Wayback (47.535, -18.774, zoom 16) | Esri Master License Agreement (terms of use apply) | [2016/2017](https://livingatlas.arcgis.com/wayback/#active=3201&mapCenter=47.535%2C-18.774%2C16) · [2020](https://livingatlas.arcgis.com/wayback/#active=19187&mapCenter=47.535%2C-18.774%2C16) · [2026](https://livingatlas.arcgis.com/wayback/#active=3692&mapCenter=47.535%2C-18.774%2C16) |
 | Pléiades 1A & 1B (2025) | Airbus DS / CNES — 2025 acquisitions | Specific license (e.g., academic, commercial, or sample) | [Pléiades Documentation](https://www.airbus.com/) |
+| ESA WorldCover (2020 and 2021) | ESA — Global land cover products at 10 m resolution based on Sentinel-1 and Sentinel-2 | CC BY 4.0 | [WorldCover Portal](https://esa-worldcover.org/) |
 | WorldPop data (2016 and 2026) | WorldPop (University of Southampton) — 2016 and 2026 demographic grids | CC BY 4.0 | [WorldPop Portal](https://www.worldpop.org/) |
 | GHSL data | European Commission / JRC — *Global Human Settlement Layer* (layer/epoch to be specified) | CC BY 4.0 | [GHSL Portal](https://human-settlement.emergency.copernicus.eu/) |
 | MODIS data (2016, 2020, and 2026) | NASA / USGS — *Moderate Resolution Imaging Spectroradiometer* (product to be specified, e.g., LST, NDVI) | NASA Open Data (public domain / free to use) | [NASA Earthdata MODIS](https://www.earthdata.nasa.gov/data/instruments/modis) |
@@ -48,6 +51,7 @@ To fetch only the data file or folder using Git (without downloading the full re
 > **Attribution:**
 > - **VHR Imagery (Wayback 2016/2017, 2020, 2026):** Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community — accessed via [ArcGIS Living Atlas World Imagery Wayback](https://livingatlas.arcgis.com/wayback/).
 > - Contains Pléiades 1A/1B data — © CNES 2025, Distribution Airbus DS. All rights reserved.
+> - **ESA WorldCover (2020, 2021):** © ESA WorldCover project 2020 / 2021 — global 10 m land cover products derived from Sentinel-1 and Sentinel-2 data, used under the **CC BY 4.0** license.
 > - Demographic data from **WorldPop** (2016, 2026), University of Southampton, used under the **CC BY 4.0** license.
 > - Data from the **Global Human Settlement Layer (GHSL)**, European Commission / Joint Research Centre (JRC), used under the **CC BY 4.0** license.
 > - **MODIS** data (2016, 2020, 2026) provided by **NASA / USGS** via LP DAAC (public domain / free to use).
