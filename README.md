@@ -10,12 +10,12 @@ The project was carried out by Matie Doumbia and Alexis Frery under the supervis
 - **`Processings/`** — Unprocessed master data and processed outputs (indices, ratios, composites, PCA, MNF, classification, and prediction models)
 - **`WebGIS/`** — Real-time web page access link and HTML file
 - **`Informations/`** — Word documents, methodology diagram, workflow, and explanations
-
 | Part | Processing Type |
 | :--- | :--- |
 | **1. [Remote Sensing (HGAAU39)](./Processings)** | Master data pre-processing, NDVI indices, CTVI ratio, color composites, PCA (Principal Component Analysis), and MNF (Minimum Noise Fraction). |
 | **2. [Geospatial Data Processing](./Processings)** | Spatial data geoprocessing, GEOBIA, multi-site comparison (Ankadivory vs. Ambohimanga Rova reference sites), unsupervised classification (K-Means, Isoclust, KNN), and supervised classification (Random Forest, Multi-Layer Perceptron). |
-| **3. [Knowledge-Based Spatial Modelling (HGAAU38)](./Processings)** | 2016–2026 deforestation & Land Use evolution analysis, 2056 projection (and 20/30/40/50-year horizons), Markov Chains, CA-Markov, plus synthesis in [`WebGIS/`](./WebGIS) and [`Informations/`](./Informations). |
+| **3. [Knowledge-Based Spatial Modelling (HGAAU38)](./Processings)** | 2016–2026 deforestation & Land Use evolution analysis, 2056 projection (and 20/30/40/50-year horizons), Markov Chains, CA-Markov, plus synthesis in [`WebGIS/`](./WebGIS). |
+| **4. [Informations](https://github.com/alexisf924/Frery_Alexis_Doumbia_Matie_Gadal_Sebastien_Aix_Marseille_Universite_UMR_ESPACE_2026/tree/main/Informations)** | Project documentation (Word documents), methodology diagram, workflow, and detailed explanations. |
 
 ### Data Download
 
