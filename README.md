@@ -10,4 +10,4 @@ The folder "Processings" contains all unprocessed master data and processed data
 
 - The folder "Informations" contain the Word documents with the informations of the project and the workflow of the project with the Diagram of the methodology and the explication of the methodology  
 
-- The access at the webGIS is possible with this link : https://alexisf924.github.io/Remote-Sensing-Project-Frery-Doumbia-/
+- The access at the webGIS is possible with this link : https://alexisf924.github.io/Frery_Alexis_Doumbia_Matie_Gadal_Sebastien_Aix_Marseille_Universite_UMR_ESPACE_2026/
