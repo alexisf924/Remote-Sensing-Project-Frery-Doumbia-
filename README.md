@@ -17,7 +17,7 @@ The folder "Processings" contains all unprocessed master data and processed data
 | :--- | :--- |
 | **1. [Remote Sensing](./remote_sensing)** | vegetation spectral indices, PCA, and MNF. |
 | **2. [Data Analysis](./data_analysis)** | Algorithms of Clustering (Isocluster , K-Means) , Machine Learning algorithm of unsupervised classification (K-Means , K-Nearest Neighbors) and supervised classification (Random Forest) , Deep Learning algorithm of classification (Multi-layer Perceptron) and Deep Learning algorithm of prediction , Tree_cover changing |
-| **3. Data Fusion** | Using of data like pluviometric data , population data , topographic data , Land surface temperature data  |
+| **3. Data Fusion** | Using of data like pluviometric data , population data , topographic data , Land surface temperature data,  |
 ### Data Download
 
 To fetch only the data file or folder using Git (without downloading the full repository history):
