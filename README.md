@@ -1,6 +1,6 @@
 # Frery_Alexis_Doumbia_Matie_Gadal_Sebastien_Aix_Marseille_Universite_UMR_ESPACE_2026
 
-This is the page of the project of the detection of the "Ditched sites" in Madagascar more precisely in the site of Ankadivory  and the ditched sites nearest in the district of Ambohimanga Rova using Remote Sensing , Statistics and GEOBIA to detect the evolution of the Forest in the zone of the  ditched sites "Ditched sites" in the units of Knoweldge (Remote Sensing ,Spatial Data Geoprocessing and  Based-Knoweldge Spatial Modelling) to detect the differents  forms of  evolution of the deforestation in this site between 2016 and 2026 and predict the possible evolution of this deforestation in the 20 , 30 , 40 and 50 years with Deep Learning architectures of prediction  like Markov Chains and CA-Markov and the evolution of the Land Use between 2016 and 2056 with the deforestation in the zone  .
+This is the page of the project of the detection of the "Ditched sites" in Madagascar more precisely in the site of Ankadivory  and the ditched sites nearest in the district of Ambohimanga Rova using Remote Sensing , Statistics and GEOBIA to detect the evolution of the Forest in the zone of the  ditched sites "Ditched sites" in the units of Knoweldge (Remote Sensing ,Spatial Data Geoprocessing and  Based-Knoweldge Spatial Modelling) to detect the differents  forms of  evolution of the deforestation in this site between 2016 and 2026 and predict the possible evolution of this deforestation in the 20 , 30 , 40 and 50 years with Deep Learning architectures of prediction  like Markov Chains and CA-Markov and the evolution of the Land Use between 2016 and 2026 and for 2056 with the deforestation in the zone  .
 
 THe project was carried out by Matie Doumbia and Alexis Frery with the supervision of the Professor Sébastien Gadal (UMR ESPACE)
 
@@ -11,13 +11,14 @@ The folder "Processings" contains all unprocessed master data and processed data
 - The folder "WebGIS" contain the link to access in real time to the web page of the project and the HTML file of the website 
 
 - The folder "Informations" contain the Word documents with the informations of the project and the workflow of the project with the Diagram of the methodology and the explication of the methodology
-### Processings
 
-| Part | Processing Type |
+- | Part | Content |
 | :--- | :--- |
 | **1. [Remote Sensing](./remote_sensing)** | vegetation spectral indices, PCA, and MNF. |
 | **2. [Data Analysis](./data_analysis)** | Algorithms of Clustering (Isocluster , K-Means) , Machine Learning algorithm of unsupervised classification (K-Means , K-Nearest Neighbors) and supervised classification (Random Forest) , Deep Learning algorithm of classification (Multi-layer Perceptron) and Deep Learning algorithm of prediction , Tree_cover changing |
 | **3. Data Fusion** | Using of data like pluviometric data , population data , topographic data , Land surface temperature data,  |
+
+
 ### Data Download
 
 To fetch only the data file or folder using Git (without downloading the full repository history):
