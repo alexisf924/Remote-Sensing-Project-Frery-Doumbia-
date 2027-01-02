@@ -9,7 +9,7 @@ The folder "Processings" contains all unprocessed master data and processed data
 - The folder "WebGIS" contain the link to access in real time to the web page of the project and the HTML file of the website 
 
 - The folder "Informations" contain the Word documents with the informations of the project and the workflow of the project with the Diagram of the methodology and the explication of the methodology  
-
+# Link for the access of the website
 - The access at the webGIS is possible with this link : https://alexisf924.github.io/Frery_Alexis_Doumbia_Matie_Gadal_Sebastien_Aix_Marseille_Universite_UMR_ESPACE_2026/
 ## À propos
 
