@@ -1,6 +1,8 @@
 # Frery_Alexis_Doumbia_Matie_Gadal_Sebastien_Aix_Marseille_Universite_UMR_ESPACE_2026
 
-This is the page of the project of the detection of the "Ditched sites" in Madagascar more precisely in the site of Ankadivory  and the site nearest in the district of Ambohimanga Rova using Remote Sensing , Statistics and GEOBIA to detect the evolution of the Forest in the zone of the  ditched sites "Ditched sites" in the units of Knoweldges (Remote Sensing  , Spatial Data Geoprocessing and  Based-Knoweldge Spatial Modelling) to detect the differents  forms of  evolution of the deforestation in this site between 2016 and 2026 and predict the possible evolution of this deforestation in the 20 , 30 , 40 and 50 years with Deep Learning  architectures like Markov Chains and CA-Markov 
+This is the page of the project of the detection of the "Ditched sites" in Madagascar more precisely in the site of Ankadivory  and the site nearest in the district of Ambohimanga Rova using Remote Sensing , Statistics and GEOBIA to detect the evolution of the Forest in the zone of the  ditched sites "Ditched sites" in the units of Knoweldges (Remote Sensing ,Spatial Data Geoprocessing and  Based-Knoweldge Spatial Modelling) to detect the differents  forms of  evolution of the deforestation in this site between 2016 and 2026 and predict the possible evolution of this deforestation in the 20 , 30 , 40 and 50 years with Deep Learning  architectures like Markov Chains and CA-Markov 
+
+THe project was carried out by Matie Doumbia and Alexis Frery in the supervision of the Professor Sébastien Gadal (UMR ESPACE)
 
 - The work will be divided into three parts: Remote Sensing for the  Course module "Remote Sensing" (HGAAU39), Geospatial Data Processing for the course module "Geospatial Data Processing" () and Geographical Knowledge for the course module "Based-Knoweldge Spatial Modelling" (HGAAU38)
 
