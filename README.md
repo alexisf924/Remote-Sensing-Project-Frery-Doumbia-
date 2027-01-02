@@ -11,7 +11,7 @@ The folder "Processings" contains all unprocessed master data and processed data
 - The folder "WebGIS" contain the link to access in real time to the web page of the project and the HTML file of the website 
 
 - The folder "Informations" contain the Word documents with the informations of the project and the workflow of the project with the Diagram of the methodology and the explication of the methodology
-### Processing
+### Processings
 
 | Part | Processing Type |
 | :--- | :--- |
