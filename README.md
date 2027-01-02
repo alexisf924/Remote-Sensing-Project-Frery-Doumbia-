@@ -1,4 +1,4 @@
-# Remote-Sensing-Project-Frery-Doumbia-
+# Frery_Alexis_Doumbia_Matie_Gadal_Sebastien_Aix_Marseille_Universite_UMR_ESPACE_2026
 
 This is the page of the project of the detection of the "Ditched sites" in Madagascar more precisely in the site of Ankadivory  and the site nearest in the district of Ambohimanga Rova using Remote Sensing , Statistics and GEOBIA to detect the evolution of the Forest in the zone of the "Ditched sites" in the units of Knoweldges (Remote Sensing  , Spatial Data Geoprocessing and  Based-Knoweldge Spatial Modelling) to detect the differents  forms of  evolution of the deforestation in this site between 2016 and 2026 and predict the possible evolution of this deforestation in the 20 , 30 , 40 and 50 with Deep Learning like Markov Chains and CA-Markov 
 
