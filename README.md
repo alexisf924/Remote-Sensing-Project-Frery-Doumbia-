@@ -13,15 +13,17 @@ The folder "Processings" contains all unprocessed master data and processed data
 - The access at the webGIS is possible with this link : https://alexisf924.github.io/Frery_Alexis_Doumbia_Matie_Gadal_Sebastien_Aix_Marseille_Universite_UMR_ESPACE_2026/
 ## À propos
 
-### Sources and Licence
+## About
 
-| Élément | Origine / Détails | Licence | Lien |
+### Sources and License
+
+| Item | Origin / Details | License | Link |
 | :--- | :--- | :--- | :--- |
-| Code principal du projet | Auteurs du dépôt | MIT | [LICENSE](./LICENSE) |
-| Données VHR (génériques) | Fournisseur / capteur à préciser (ex. 0,3–1 m) | Licence spécifique (commerciale, académique ou ouverte) | [Documentation / Catalogue](#) |
-| Pléiades 1A & 1B (2025) | Airbus DS / CNES — acquisitions 2025 | Licence spécifique (ex. académique, commerciale ou échantillon) | [Documentation Pléiades](https://www.airbus.com/) |
-| Données WorldPop (2016 et 2026) | WorldPop (University of Southampton) — grilles démographiques 2016 et 2026 | CC BY 4.0 | [Portail WorldPop](https://www.worldpop.org/) |
-| Données GHSL | Commission européenne / JRC — *Global Human Settlement Layer* (couche/époque à préciser) | CC BY 4.0 | [Portail GHSL](https://human-settlement.emergency.copernicus.eu/) |
-| Données ECOSTRESS (2016, 2020 et 2026) | NASA / JPL — produits thermiques (saison sèche et reste de l'année) | NASA Open Data (domaine public / libre d'utilisation) | [Portail ECOSTRESS](https://ecostress.jpl.nasa.gov/) |
-| Pluviométrie CHIRPS | Climate Hazards Center (UC Santa Barbara) — estimations de précipitations (version/période à préciser) | Domaine public / CC BY 4.0 (selon version) | [Portail CHIRPS](https://www.chc.ucsb.edu/data/chirps3) |
-| Données topographiques SRTM 30m | NASA / USGS — *Shuttle Radar Topography Mission* (résolution ~30 m / 1 arc-seconde) | NASA Open Data (domaine public / libre d'utilisation) | [Portail Earthdata SRTM](https://www.earthdata.nasa.gov/topics/land-surface/shuttle-radar-topography-mission-srtm) |
+| Main project code | Repository authors | MIT | [LICENSE](./LICENSE) |
+| VHR imagery — Wayback (2016/2017, 2020, 2026) | Esri Living Atlas — World Imagery Wayback (47.535, -18.774, zoom 16) | Esri Master License Agreement (terms of use apply) | [2016/2017](https://livingatlas.arcgis.com/wayback/#active=3201&mapCenter=47.535%2C-18.774%2C16) · [2020](https://livingatlas.arcgis.com/wayback/#active=19187&mapCenter=47.535%2C-18.774%2C16) · [2026](https://livingatlas.arcgis.com/wayback/#active=3692&mapCenter=47.535%2C-18.774%2C16) |
+| Pléiades 1A & 1B (2025) | Airbus DS / CNES — 2025 acquisitions | Specific license (e.g., academic, commercial, or sample) | [Pléiades Documentation](https://www.airbus.com/) |
+| WorldPop data (2016 and 2026) | WorldPop (University of Southampton) — 2016 and 2026 demographic grids | CC BY 4.0 | [WorldPop Portal](https://www.worldpop.org/) |
+| GHSL data | European Commission / JRC — *Global Human Settlement Layer* (layer/epoch to be specified) | CC BY 4.0 | [GHSL Portal](https://human-settlement.emergency.copernicus.eu/) |
+| ECOSTRESS data (2016, 2020, and 2026) | NASA / JPL — thermal products (dry season and rest of the year) | NASA Open Data (public domain / free to use) | [ECOSTRESS Portal](https://ecostress.jpl.nasa.gov/) |
+| CHIRPS rainfall data | Climate Hazards Center (UC Santa Barbara) — precipitation estimates (version/period to be specified) | Public domain / CC BY 4.0 (depending on version) | [CHIRPS Portal](https://www.chc.ucsb.edu/data/chirps3) |
+| SRTM 30m topographic data | NASA / USGS — *Shuttle Radar Topography Mission* (~30 m / 1 arc-second resolution) | NASA Open Data (public domain / free to use) | [NASA Earthdata SRTM](https://www.earthdata.nasa.gov/topics/land-surface/shuttle-radar-topography-mission-srtm) |
